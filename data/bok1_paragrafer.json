@@ -1,0 +1,2149 @@
+{
+  "paragrafer": [
+    {
+      "id": 1,
+      "titel": "Droppen faller mot 1215",
+      "plats": "Ankarstationen Pelagos · Djuphall 4",
+      "tid": "T−00:00:12 före nedslag · Mål: 14 juni 1215",
+      "kartpunkt": "ankarplats",
+      "bild": "assets/bilder/omslag_bok1.jpg",
+      "bildtext": "Regnet över Wychford — där mörk materia-oceanen vägrar läka.",
+      "text": "Koppargallret i din tunga dykarhjälm immar till i takt med din andning. Runt dig i Pelagos djuphall surrar kondensorerna när fysikerna samlar en tät droppe av **mörk materia** kring plattformen. Trycket stiger mot bröstplåten precis som när en gammal djuphavsdykare sänks ned i ett svart hav.\n\nGenom intercomen hör du teknikerns röst skrapa svagt: *”Koordinater låsta: Wychford vid floden Ouse, juni 1215. Fem dagar före Runnymede. Krusning 01 pulserar starkt under klostret S:t Jude. Tänk på att inte driva dig in i utmattning — vi kan inte dra upp dig förrän ankarfönstret öppnas om tolv timmar.”*\n\nGolvet under dina blytyngda stövlar löses upp. Du faller rakt igenom ett regn av stjärnstoft och iskallt vatten — ned i det ständigt närvarande tidshavet. Nu gäller det att styra droppen in i en ren landning innan gravitationsskiftet kastar dig ur kurs.",
+      "val": [
+        {
+          "text": "Kalibrera ventilerna och styr landningen med kall beräkning",
+          "notis": "Landningsslag · LOG (Svårighet 9) · Bonus för Fysiker, Matematiker, Tekniker",
+          "prov": {
+            "rubrik": "Tidslandning (Drop Accuracy)",
+            "beskrivning": "Du justerar mörk materia-flödet under fallet för att träffa videhultet öster om Wychford utan skador.",
+            "trait": "LOG",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "fysiker",
+              "matematiker",
+              "tekniker"
+            ],
+            "lyckad_goto": 2,
+            "misslyckad_goto": 3,
+            "lyckad_notis": "Droppen slår ned mjukt i det regnvåta videhultet.",
+            "misslyckad_notis": "Densiteten kränger i sista sekund och kastar dig hårt mot marken."
+          }
+        },
+        {
+          "text": "Slappna av i axlarna och känn strömmen i oceanen för att glida in i epoken",
+          "notis": "Landningsslag · PSY (Svårighet 9) · Bonus för Mystiker, Psykolog",
+          "prov": {
+            "rubrik": "Intuitiv tidslandning",
+            "beskrivning": "I stället för att kämpa mot gravitationen följer du droppens naturliga fall.",
+            "trait": "PSY",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "mystiker",
+              "psykolog"
+            ],
+            "lyckad_goto": 2,
+            "misslyckad_goto": 3,
+            "lyckad_notis": "Du känner tidshavet sluta sig mjukt omkring dig.",
+            "misslyckad_notis": "En sidoström från Krusning 01 sliter i dräkten vid nedslaget."
+          }
+        },
+        {
+          "text": "Spänn kroppen i dykardräkten och parera nedslaget fysiskt",
+          "notis": "Landningsslag · FYS (Svårighet 9) · Bonus för Säkerhet, Läkare",
+          "prov": {
+            "rubrik": "Kontrollerad kraschlandning",
+            "beskrivning": "Du tar emot gravitationens slag med knän och stövlar när 1215 materialiseras.",
+            "trait": "FYS",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "sakerhet",
+              "lakare"
+            ],
+            "lyckad_goto": 2,
+            "misslyckad_goto": 3,
+            "lyckad_notis": "Du rullar upp på fötter bland våta ormbunkar utan en skråma.",
+            "misslyckad_notis": "Dykardräkten slår i en stengärdsgård och sliter på dina krafter."
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titel": "Ren landning i videhultet",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "14 juni 1215 · Skymning i regn",
+      "kartpunkt": "ankarplats",
+      "text": "En tyst, tät våg av kyla slår ut genom gräset och försvinner i nästa andetag. Du står stadigt på våt lerjord under hängande videgrenar. Regnet från en riktig, jordisk sommarkväll trummar mot din kopparhjälm. Genom visiret syns inga spår av tidslinjebrott omkring dig — oceanen har redan börjat läka ditt nedslag.\n\nDu vrider upp hjälmlåsen, andas in doften av våt mylla, vedrök och hästspillning och drar snabbt på dig din grova yllekjortel över fältutrustningen. Dykardräkten och den ihopfällda ankarbojen sänker du i en urholkad alstubbe täckt med mossa och ris. Mässingskronometern innanför kragen visar att fönstret för uppstigning öppnas vid gryningen om tolv timmar.",
+      "effekter": {
+        "dykloggsmarke": "REN_LANDNING",
+        "ge_ledtrad": {
+          "id": "krusning_baring",
+          "rubrik": "Krusning 01 — Bäring från videhultet",
+          "plats": "Videhultet",
+          "text": "Resonansen från den oläkta krusningen pulserar svagt nordväst mot klostret S:t Jude vid floden Ouse."
+        }
+      },
+      "val": [
+        {
+          "text": "Följ den leriga kärrestigen mot Wychfords stenbro",
+          "goto": 4
+        },
+        {
+          "text": "Kalibrera dina instrument en extra minut för att kartlägga krusningens exakta riktning",
+          "notis": "Särskilt val för Fysiker, Matematiker eller Tekniker",
+          "krav": {
+            "aspekt": [
+              "fysiker",
+              "matematiker",
+              "tekniker"
+            ]
+          },
+          "goto": 5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titel": "Hård landning i slagregnet",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "14 juni 1215 · Skymning i regn",
+      "kartpunkt": "ankarplats",
+      "text": "Gravitationen skiftar en halv sekund för tidigt. Du slår hårt ned bland brännässlor och våta stenar; en kort blå gnista av mörk materia fräser över grenarna innan den dör ut i regnet. Det ringer i öronen och skuldran värker när du skruvar av den tunga kopparhjälmen.\n\nMed darrande fingrar gömmer du dykardräkten och ankarbojen under en kullfallen ek och kränger på dig din 1200-talskjortel. Det kostade på krafterna — men än värre: längre ned längs skogsbrynet hörs en hund skälla och en hes mansröst ropa ut i mörkret.",
+      "effekter": {
+        "fatigue": 1,
+        "dykloggsmarke": "HÅRD_LANDNING",
+        "ge_ledtrad": {
+          "id": "krusning_baring",
+          "rubrik": "Krusning 01 — Bäring från videhultet",
+          "plats": "Videhultet",
+          "text": "Trots den hårda landningen känner du en dov dragning nordväst mot klostret S:t Jude vid floden Ouse."
+        }
+      },
+      "val": [
+        {
+          "text": "Kliv lugnt ut på stigen och låtsas vara en resande skrivare som gått vilse i ovädret",
+          "goto": 6
+        },
+        {
+          "text": "Smyg undan genom buskaget ned mot flodstranden innan mannen och hunden når dig",
+          "notis": "FYS-prov (Svårighet 9)",
+          "prov": {
+            "rubrik": "Undvik herdens hund",
+            "beskrivning": "Du hukar dig i det våta snåret och försöker ta dig ned mot floden utan att avslöja gömstället.",
+            "trait": "FYS",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 4,
+            "misslyckad_goto": 6,
+            "lyckad_notis": "Hunden tappar spåret i slagregnet och du når landsvägen osett.",
+            "misslyckad_notis": "En gren knäcks under din stövel — hunden kastar sig fram mot dig."
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titel": "Stenbron över floden Ouse",
+      "plats": "Wychfords utkant · Stenbron",
+      "tid": "14 juni 1215 · Tidig kväll",
+      "kartpunkt": "ankarplats",
+      "text": "Regnet häller ned från en blygrå junihimmel. Framför dig reser sig Wychfords smala stenbro med fyra valv över den uppsvällda floden Ouse. På andra sidan glöder facklor och talglampor bakom korsvirkeshusens luckor. Högt uppe på kullen till höger reser sig en bastant normandisk stenborg, och en halv fjärdingsväg längre österut längs flodkröken syns klostret S:t Judes mörka klocktorn.\n\nVid brons fäste står två dyblöta knektar i korta ringbrynjor och granskar varje bonde som driver får eller kärror in i staden. En tredje man — en mager herde med en lervåt hund — skyndar förbi dig och muttrar något om *”konstiga blixtar i skogen och baronernas ryttare söderifrån”*.",
+      "val": [
+        {
+          "text": "Gå självsäkert över bron och möt brovakternas frågor med din täckmantel",
+          "goto": 7
+        },
+        {
+          "text": "Byt några lågmälda ord med herden för att ta tempen på läget i Wychford",
+          "goto": 8
+        },
+        {
+          "text": "Vada under det yttersta brovalvet i skymningen för att slippa vakternas blickar",
+          "notis": "FYS-prov (Svårighet 10)",
+          "prov": {
+            "rubrik": "Korsa flodbrinken osedd",
+            "beskrivning": "Strömmen är strid och stenarna hala av alger.",
+            "trait": "FYS",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 12,
+            "misslyckad_goto": 9,
+            "lyckad_notis": "Du tar dig ljudlöst upp vid garveriet på andra sidan.",
+            "misslyckad_notis": "Du slinter i lervällingen och drar till dig vakternas rop."
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titel": "Eko av främmande brons",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "14 juni 1215 · Skymning",
+      "kartpunkt": "ankarplats",
+      "text": "Du lutar dig mot alstubben och tar en ren avläsning medan regnet rinner av din huva. Mönstret på mätaren får dig att dra efter andan: Krusning 01 är inte en naturlig tidsrepa. Den oscillerar i en regelbunden, konstgjord sinusvåg — exakt som en gammaldags ankarresonator, men på en frekvens som inte tillhör Ankarstationen Pelagos.\n\nNågon annan — någon som förstår mörk materia — har medvetet planterat ett föremål nere under klostret S:t Jude för att hålla 1215 års tidslinje öppen.",
+      "effekter": {
+        "dykloggsmarke": "FRÄMMANDE_SIGNATUR",
+        "ge_ledtrad": {
+          "id": "konstgjord_puls",
+          "rubrik": "Konstgjord resonanspuls",
+          "plats": "Videhultet",
+          "text": "Krusning 01 hålls öppen av en främmande sändare som inte använder Pelagos frekvensband."
+        }
+      },
+      "val": [
+        {
+          "text": "Packa undan mätaren och ge dig iväg mot Wychfords stenbro",
+          "goto": 4
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titel": "Herden vid skogsbrynet",
+      "plats": "Videhultet · Skogsbrynet",
+      "tid": "14 juni 1215 · Skymning",
+      "kartpunkt": "ankarplats",
+      "text": "En lurvig vallhund rusar fram och stannar två steg från dina stövlar med rest ragg. Strax bakom kommer en senig medelålders herde med en knölpåk i näven. Han kisar mot din grå vadmalskappa.\n\n”Såg du det blå skenet bakom alarna?” flämtar han på grov mellersta-engelska. ”Först kom munkarnas galna klocka i kryptan, nu slår blixten ned utan åska. Vem är du egentligen — en av baronernas spejare?”",
+      "val": [
+        {
+          "text": "Lugna honom på felfri 1200-talsdialekt och fråga ut honom om munkarnas klocka",
+          "notis": "Tidsförklädnad · KOM (Svårighet 9) · Bonus för Kommunikatör, Antropolog, Historiker",
+          "prov": {
+            "rubrik": "Lugna herden",
+            "beskrivning": "Du anpassar röstläge, gester och gudsåberopande efter 1215 års landsbygd.",
+            "trait": "KOM",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "kommunikator",
+              "antropolog",
+              "historiker"
+            ],
+            "lyckad_goto": 8,
+            "misslyckad_goto": 9,
+            "lyckad_notis": "Herden sänker påken och tecknar korset innan han svarar.",
+            "misslyckad_notis": "Ett modernt tonfall slinker igenom; herden backar misstänksamt mot bron."
+          }
+        },
+        {
+          "text": "Kasta en silverpenny i leran framför hans fötter och be honom glömma att han såg dig",
+          "goto": 4
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titel": "Tullkontrollen vid bron",
+      "plats": "Wychford · Stenbron",
+      "tid": "14 juni 1215 · Tidig kväll",
+      "kartpunkt": "ankarplats",
+      "text": "Den bredaxlade knekten vid brons norra fäste höjer sin hillebard tvärs över vägen. ”Stanna, främling! Sir Guy de Varenne har stängt vägarna för okända resenärer sedan baronerna tågade mot London. Vad är ditt ärende i Wychford i sådant hundväder?”\n\nHans ögon glider över dina stövlar och din väska. På 1200-talet kan en alltför ren söm eller ett felaktigt svar dra in dig i borgens fängelsehåla.",
+      "val": [
+        {
+          "text": "Svara som en lärd resande skrivare på väg till klostret S:t Jude med brev från Winchester",
+          "notis": "Tidsförklädnad · KUN (Svårighet 10) · Bonus för Historiker, Kommunikatör, Politiker",
+          "prov": {
+            "rubrik": "Passera brovakten",
+            "beskrivning": "Du nämner rätt biskop, rätt helgondag och håller blicken respektfullt sänkt.",
+            "trait": "KUN",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "historiker",
+              "kommunikator",
+              "politiker"
+            ],
+            "lyckad_goto": 10,
+            "misslyckad_goto": 9,
+            "lyckad_notis": "Knekten grymtar och vinkar förbi dig mot torget.",
+            "misslyckad_notis": "Knekten fnyser: han tror inte ett ord och ropar på sin sergeant."
+          }
+        },
+        {
+          "text": "Visa fram ditt rekommendationsbrev eller förfalskade sigill med världsvan myndighet",
+          "notis": "Särskilt val för Kommunikatör eller Politiker",
+          "krav": {
+            "aspekt": [
+              "kommunikator",
+              "politiker"
+            ]
+          },
+          "goto": 10
+        },
+        {
+          "text": "Betala dubbel brotull i silver och beröm Sir Guys vaksamhet",
+          "goto": 10
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titel": "Herdens viskning om kryptan",
+      "plats": "Wychfords utkant",
+      "tid": "14 juni 1215 · Tidig kväll",
+      "kartpunkt": "ankarplats",
+      "text": "Herden sänker rösten och sneglar mot klostrets mörka silhuett. ”För fyra nätter sedan sjönk vattnet i klostrets översvämmade källare för ett ögonblick, och munkarna fann en gammal grönaktig bronsklocka som sjunger utan kläpp. Dagen efter red en blek främling i grå kappa in i byn — en som inte visste vad en skäppa havre kostar men som gav abboten guld för att få se källaren.”\n\nHan spottar i gräset. ”Vill du veta mer så sätt dig på *Den Drunknade Hjorten* innanför bron, eller prata med smeden Maren vid kvarndammen. Hon lagar borgens lås och hör allt.”",
+      "effekter": {
+        "ge_ledtrad": {
+          "id": "gra_framlingen",
+          "rubrik": "Den grå främlingen",
+          "plats": "Wychfords utkant",
+          "text": "En annan tidsresenär i grå kappa anlände för tre dagar sedan och köpte sig tillträde till S:t Judes översvämmade krypta."
+        }
+      },
+      "val": [
+        {
+          "text": "Tacka herden och gå över stenbron in i Wychford",
+          "goto": 7
+        },
+        {
+          "text": "Följ flodstranden direkt mot Marens smedja för att undvika brovakten",
+          "goto": 12
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "titel": "Misstankar vid brons fäste",
+      "plats": "Wychford · Stenbron",
+      "tid": "14 juni 1215 · Kväll",
+      "kartpunkt": "ankarplats",
+      "text": "Din förklaring haltar, och vakten tar ett steg närmare så lyktskenet faller rakt i ditt ansikte. ”Du låter varken som en man från Winchester eller en riktig kristen skrivare”, väser han. ”Följ med upp till borgen så får fogden syna din väska!”\n\nHan sträcker ut en pansarklädd hand mot din axel. En hel vaktpatrull skymtar bakom honom på torget.",
+      "effekter": {
+        "tackmantel": "Ifrågasatt"
+      },
+      "val": [
+        {
+          "text": "Vrid dig ur greppet och försvinn in i de smala gränderna ned mot garveriet",
+          "notis": "Svårt prov · FYS (Svårighet 11) + Kaostärning",
+          "prov": {
+            "rubrik": "Skaka av dig brovakten",
+            "beskrivning": "Regnvåta kullerstenar och mörka prång mellan korsvirkeshusen.",
+            "trait": "FYS",
+            "svarighet": 11,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 12,
+            "misslyckad_goto": 11,
+            "lyckad_notis": "Du kastar dig över en gärdsgård och tappar förföljarna i mörkret.",
+            "misslyckad_notis": "Du halkar i rännstenen och två knektar trycker ned dig i leran."
+          }
+        },
+        {
+          "text": "Vänd på situationen med iskall psykologisk skärpa — påstå att du bär en varning om smitta från söder",
+          "notis": "KRE-prov (Svårighet 11) · Bonus för Psykolog, Läkare, Kommunikatör",
+          "prov": {
+            "rubrik": "Bluffa vakten med pestskräck",
+            "beskrivning": "Du hostar kort, håller fram en näsduk och nämner feber bland baronernas soldater.",
+            "trait": "KRE",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "psykolog",
+              "lakare",
+              "kommunikator"
+            ],
+            "lyckad_goto": 10,
+            "misslyckad_goto": 11,
+            "lyckad_notis": "Vakterna ryggar baklänges som brända och skriker åt dig att försvinna in i stan.",
+            "misslyckad_notis": "Knekten genomskådar skådespelet och griper tag i din krage."
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "titel": "In i Wychford",
+      "plats": "Wychford · Torgbacken",
+      "tid": "14 juni 1215 · Kväll",
+      "kartpunkt": "vardshus",
+      "text": "Du lämnar stenbron bakom dig och kliver in i det blöta, sorlande Wychford. Facklor fräser i järnhållare utanför värdshuset *Den Drunknade Hjorten*, vars tunga ekdörr släpper ut doft av sur ale, våt ull och stekt fläsk. Längre ned längs floden glöder ässjan hos smeden Maren som ett ensamt rött öga i mörkret.\n\nUpp mot kullen blänker fönstren i Sir Guy de Varennes borg, och bortom fruktträdgårdarna reser sig klostret S:t Jude — där luften tycks darra svagt under ditt bröstben varje gång regnet tilltar.",
+      "val": [
+        {
+          "text": "Gå in i staden och välj din första anhalt",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "titel": "I vaktstugans mörker",
+      "plats": "Wychford · Brovaktens kur",
+      "tid": "14 juni 1215 · Kväll",
+      "kartpunkt": "borg",
+      "text": "Två starka nävar sliter av dig din kappa och knuffar in dig i den låga stenvaktstugan invid porten. De har ännu inte upptäckt mässingskronometern i ditt innerfoder, men vakten säger att sergeanten kommer om tio minuter för att föra dig upp till Sir Guy. Regnet piskar mot den lilla, gallerförsedda gluggen och ett tungt blybeslaget lås håller ekdörren stängd.",
+      "effekter": {
+        "fatigue": 1,
+        "tackmantel": "Avslöjad"
+      },
+      "val": [
+        {
+          "text": "Dyrka det enkla 1200-talslåset innan sergeanten återvänder",
+          "notis": "TEK-prov (Svårighet 9) · Bonus för Tekniker, Säkerhet",
+          "prov": {
+            "rubrik": "Dyrka vaktstugans lås",
+            "beskrivning": "Medeltida järnlås har grova fjädrar som ger efter för en säker hand.",
+            "trait": "TEK",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "tekniker",
+              "sakerhet"
+            ],
+            "lyckad_goto": 12,
+            "misslyckad_goto": 73,
+            "lyckad_notis": "Kolvfjädern klickar upp och du slinker ut i regnmörkret.",
+            "misslyckad_notis": "Dyrken slinter just som dörren slås upp av sergeanten."
+          }
+        },
+        {
+          "text": "Ropa på den unge vakten utanför och övertala honom att du har hemligt bud till Sir Guy personligen",
+          "notis": "KOM-prov (Svårighet 10) · Bonus för Politiker, Kommunikatör, Psykolog",
+          "prov": {
+            "rubrik": "Begär direkt audiens hos Sir Guy",
+            "beskrivning": "Du använder din skarpaste auktoritet för att förvandla arresteringen till en inbjudan.",
+            "trait": "KOM",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "politiker",
+              "kommunikator",
+              "psykolog"
+            ],
+            "lyckad_goto": 29,
+            "misslyckad_goto": 73,
+            "lyckad_notis": "Vakten tvekar, muttrar en ed och eskorterar dig upp till borgens stora sal.",
+            "misslyckad_notis": "Vakten skrattar rått och vrider om regeln för natten."
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "titel": "Bakgatan vid garveriet",
+      "plats": "Wychford · Flodbrinken",
+      "tid": "14 juni 1215 · Kväll",
+      "kartpunkt": "smedja",
+      "text": "Du klättrar upp på den skuggiga sidan av garveriets brygga och skakar vattnet ur ärmarna. Stanken av barklag och våta hudar håller stadsvakterna på avstånd. Härifrån leder smala brädgångar rakt upp mot torget och värdshuset, eller några tiotal steg längs flodkröken ned till den lysande ässjan vid kvarndammen.",
+      "val": [
+        {
+          "text": "Gå ned till den glödande smedjan vid flodkröken",
+          "goto": 22
+        },
+        {
+          "text": "Smyg upp mot Wychfords torg och välj nästa steg",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "titel": "Wychfords torg i regnmörkret",
+      "plats": "Wychford · Torget",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "Regnet rinner i skummande rännilar över torgets kullerstenar. Kring dig öppnar sig fyra tydliga vägar in i mysteriet kring **Krusning 01**. Din kronometer påminner tyst om att natten redan lider — varje omväg kan ge ovärderliga nycklar, men du måste nå kryptan under S:t Jude innan gryningen.",
+      "val": [
+        {
+          "text": "Stig in på värdshuset Den Drunknade Hjorten för att lyssna på normander och resenärer",
+          "notis": "Tidsförklädnad, rykten och ev. allierade",
+          "goto": 14
+        },
+        {
+          "text": "Besök smeden Maren vid flodkröken",
+          "notis": "Verktyg, bronsfragment och vägen genom flodslussen",
+          "goto": 22
+        },
+        {
+          "text": "Gå uppför kullen mot Sir Guy de Varennes fogdeborg",
+          "notis": "Passbrev, intriger och borgens arkiv",
+          "goto": 28
+        },
+        {
+          "text": "Gå rakt österut längs floden mot klostret S:t Jude och kryptan",
+          "notis": "Direkt mot Krusning 01:s centrum",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "titel": "Värdshuset Den Drunknade Hjorten",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "När du skjuter upp ekdörren slår en tät vägg av vedrök, sur öl, våta ullkappor och högljutt skratt emot dig. Vid det långa bordet närmast härden sitter ett halvdussin normandiska knektar i spetsiga järnhuvor och tärningsspelar. I hörnet sitter en sårad bågskytt och biter samman käkarna över en infekterad axel.\n\nFlera blickar dröjer sig kvar vid dig när du skakar regnet ur huvan. En rundnätt normandisk sergeant med ärrad överläpp höjer sitt tennstop och ropar på anglo-normandisk franska: *”Hallå där, främling! Vilken herre tjänar du i denna gudsglömda månad — kungen i Windsor eller baronerna i London?”*\n\nHela rummet tystnar en sekund. Precis som instruktörerna på Pelagos alltid varnar: att smälta in på ett 1200-talsvärdshus är en av de svåraste utmaningarna en Dykare möter.",
+      "val": [
+        {
+          "text": "Svara ledigt på rätt tidsenlig dialekt och smält in bland normanderna vid långbordet",
+          "notis": "Svårt prov · Tidsförklädnad · KOM (Svårighet 10) + Kaostärning",
+          "prov": {
+            "rubrik": "Smält in på 1200-talsvärdshuset",
+            "beskrivning": "Du väger varje ord, gest och skål för att passera som en infödd människa av år 1215.",
+            "trait": "KOM",
+            "svarighet": 10,
+            "kaos": true,
+            "aspekt_bonus": [
+              "historiker",
+              "kommunikator",
+              "antropolog"
+            ],
+            "lyckad_goto": 15,
+            "misslyckad_goto": 16,
+            "lyckad_notis": "Knektarna brister ut i skratt och slår med knogarna i ekbordet.",
+            "misslyckad_notis": "Ett enda ord låter fel — sergeanten ställer ned stopet med en smäll."
+          }
+        },
+        {
+          "text": "Håll låg profil, hälsa tyst med ett traditionellt korstecken och sätt dig hos den sårade bågskytten i skuggan",
+          "notis": "Tidsförklädnad · EST eller KUN · Bonus för Antropolog, Läkare, Mystiker",
+          "prov": {
+            "rubrik": "Diskret inträde i hörnet",
+            "beskrivning": "Du använder epokens kroppsspråk och undviker att dra till dig knektarnas intresse.",
+            "trait": "EST",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "antropolog",
+              "lakare",
+              "mystiker"
+            ],
+            "lyckad_goto": 17,
+            "misslyckad_goto": 16,
+            "lyckad_notis": "Knektarna tappar intresset och återgår till sina tärningar.",
+            "misslyckad_notis": "Din tystnad väcker bara sergeantens misstänksamhet ännu mer."
+          }
+        },
+        {
+          "text": "Lägg en silverpenny på disken och bjud hela långbordet på en kanna ale",
+          "notis": "Säkrare väg om du vill undvika svår konfrontation",
+          "goto": 15
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "titel": "Vid knektarnas långbord",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "”Jag tjänar bara en torr eldstad och ett fullt stop, herre — kungar och baroner må bråka om pergament bäst de vill!” svarar du med precis rätt blandning av ödmjukhet och skämtlynne.\n\nSergeanten Rolf slår sig på knäna och garvar. ”En klok själ i galna tider!” Han drar fram en pall åt dig. Efter två muggar tunnt öl lossnar tungorna kring bordet. En yngre knekt lutar sig fram och viskar att Sir Guy i morgon bitti tänker konfiskera *”den sjungande bronsklockan”* nere i S:t Judes översvämmade krypta — samma sak som den underlige grå främlingen i går natt försökte köpa av abboten.\n\n”Fast abboten vägrade släppa ned fler efter att skrivarmunken Aldric svor på att regndropparna där nere flög *uppåt*”, mumlar knekten och korsar sig.",
+      "effekter": {
+        "dykloggsmarke": "VÄRDSHUSETS_FÖRTROENDE",
+        "ge_ledtrad": {
+          "id": "knektarnas_plan",
+          "rubrik": "Sir Guys morgonräd mot kryptan",
+          "plats": "Den Drunknade Hjorten",
+          "text": "Sir Guy de Varenne planerar att bryta sig in i S:t Judes krypta vid gryningen. Skrivarmunken Aldric är den ende som har nyckeln till flodslussen."
+        }
+      },
+      "val": [
+        {
+          "text": "Gå bort och se till den sårade bågskytten i hörnet",
+          "goto": 17
+        },
+        {
+          "text": "Köp en flaska varm kryddmjöd av värden Godwin och lyssna efter fler rykten",
+          "goto": 19
+        },
+        {
+          "text": "Res dig med en artig hälsning och lämna värdshuset",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "titel": "Spricka i täckmanteln",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "En felaktig böjning — eller kanske ditt sätt att hålla händerna — får sergeanten Rolf att smalna med ögonen. Han reser sig långsamt, knuffar undan bänken och kliver rakt framför dig. Handen vilar på fästet till hans korta svärd.\n\n”Du talar som en främling, men inte som en fransman”, väser han. ”I går natt satt en annan underlig typ i grå kappa här och ställde frågor om klostret. Är ni i maskopi med kättare?”\n\nTvå andra knektar kliver upp bakom dig och blockerar ytterdörren.",
+      "effekter": {
+        "dykloggsmarke": "AVSLÖJAD_PÅ_VÄRDSHUSET",
+        "tackmantel": "Ifrågasatt"
+      },
+      "val": [
+        {
+          "text": "Läs hans rädsla och vänd misstanken mot den grå främlingen — påstå att du skickats att jaga denne",
+          "notis": "PSY-prov (Svårighet 11) · Bonus för Psykolog, Politiker, Kommunikatör",
+          "prov": {
+            "rubrik": "Avväpna sergeanten psykologiskt",
+            "beskrivning": "Du utnyttjar hans skrock och plikt mot Sir Guy för att bli hans allierade i stället för hans fånge.",
+            "trait": "PSY",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "psykolog",
+              "politiker",
+              "kommunikator"
+            ],
+            "lyckad_goto": 18,
+            "misslyckad_goto": 20,
+            "lyckad_notis": "Rolf tvekar, sänker handen från svärdet och lyssnar girigt.",
+            "misslyckad_notis": "Rolf spottar på golvet och ger tecken åt sina män att gripa dig."
+          }
+        },
+        {
+          "text": "Vält ett ölkrus i ansiktet på närmaste knekt och kasta dig ut genom köksdörren",
+          "notis": "Svårt prov · FYS (Svårighet 11) + Kaostärning",
+          "prov": {
+            "rubrik": "Slagsmål och flykt genom köket",
+            "beskrivning": "Du bryter dig ur ringen mellan bänkar och rykande grytor.",
+            "trait": "FYS",
+            "svarighet": 11,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 21,
+            "misslyckad_goto": 11,
+            "lyckad_notis": "Du slår igen köksdörren bakom dig och försvinner ut i regnet.",
+            "misslyckad_notis": "En knekt sätter krokben och du drags mot brovaktens kur."
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "titel": "Den sårade bågskytten",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "I hörnet vid trappan sitter en ung engelsk bågskytt vid namn Wat med ena armen i en smutsig bindel. Febern glänser i hans panna. Han muttrar ilsket om att han skadade axeln när Sir Guys män försökte bända upp den gamla flodslussen under klostret S:t Jude tidigare i veckan.\n\n”Det var inget vanligt järn i den luckan”, stönar han. ”Och vattnet där nere luktade som åska.”",
+      "val": [
+        {
+          "text": "Rengör och förbind såret med antiseptika och modern fältmedicin förklädd som örtsalva",
+          "notis": "Särskilt val för Läkare (ger direkt förtroende och gåva)",
+          "krav": {
+            "aspekt": [
+              "lakare"
+            ]
+          },
+          "goto": 19
+        },
+        {
+          "text": "Hjälp honom lägga om bandaget med varmt vatten och kunskap om sårvård",
+          "notis": "KUN-prov (Svårighet 9)",
+          "prov": {
+            "rubrik": "Lindring för bågskytten",
+            "beskrivning": "Du tvättar såret varsamt med brännvin och rent linne.",
+            "trait": "KUN",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "lakare",
+              "antropolog"
+            ],
+            "lyckad_goto": 19,
+            "misslyckad_goto": 13,
+            "lyckad_notis": "Wat andas ut av lättnad och viskar ett viktigt tips som tack.",
+            "misslyckad_notis": "Han grimaserar av smärta och viftar trött bort dig."
+          }
+        },
+        {
+          "text": "Låt honom vila och återvänd ut till Wychfords torg",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "titel": "Skör vapenvila",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "”Den grå främlingen är just den jag följer spåren efter”, säger du lågmält med blicken låst i Rolfs. ”Han bär på en kättersk metallkonst som kan dra olycka över hela Sir Guys län.”\n\nRolf rynkar pannan, men rädslan i hans ögon avslöjar att han redan sett något vid klostret han inte kan förklara. Han släpper svärdsfästet och kliver åt sidan. ”Då råder jag dig att tala med smeden Maren vid flodkröken eller skaffa ett sigillbrev från Sir Guy innan du visar dig vid S:t Jude. I morgon bitti bränner vi ut vad som än gömmer sig där nere.”",
+      "effekter": {
+        "tackmantel": "Intakt",
+        "ge_ledtrad": {
+          "id": "knektarnas_plan",
+          "rubrik": "Sir Guys morgonräd mot kryptan",
+          "plats": "Den Drunknade Hjorten",
+          "text": "Sergeanten Rolf bekräftar att fogden tänker tömma S:t Judes krypta vid gryningen."
+        }
+      },
+      "val": [
+        {
+          "text": "Nicka kort och återvänd ut på torget",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "titel": "Kryddmjöd och brunnsschaktet",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "Både värdshusvärden Godwin och bågskytten Wat mjuknar av din hjälp. Wat lutar sig fram och ritar en enkel skiss i spilld öl på bordet: ”Om du vill in under S:t Jude utan att abboten eller Sir Guys vakter ser dig — leta upp det gamla övervuxna **brunnsschaktet** i klostrets örtagård. Det går rakt ned i källarens sidovalv.”\n\nGodwin skjuter över en varm keramikflaska fylld med stark, honungskryddad mjöd: ”För kylan, resenär. Regnet ger sig inte före gryningen.”",
+      "effekter": {
+        "ge_foremal": "Varm kryddmjöd (flaska)",
+        "ge_ledtrad": {
+          "id": "brunnsschaktet",
+          "rubrik": "Brunnsschaktet i örtagården",
+          "plats": "Den Drunknade Hjorten",
+          "text": "Ett gammalt, övervuxet brunnsschakt i S:t Judes örtagård leder rakt ned i den översvämmade kryptan förbi både vakter och munkar."
+        }
+      },
+      "val": [
+        {
+          "text": "Tacka och ge dig ut i regnmörkret på torget",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "titel": "Nödutgången bakom öltunnorna",
+      "plats": "Wychford · Den Drunknade Hjorten",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "vardshus",
+      "text": "Rolf köper inte din historia. ”Ta fast honom!” ryter han. Stolar välter och ett tennstop flyger förbi ditt öra. Du ser en smal passage bakom öltunnorna som leder ut mot bakgården och stallet.",
+      "effekter": {
+        "tackmantel": "Avslöjad"
+      },
+      "val": [
+        {
+          "text": "Kasta dig bakom tunnorna och pressa dig ut genom stalluckan",
+          "notis": "KRE-prov (Svårighet 10)",
+          "prov": {
+            "rubrik": "Smit ut genom stalluckan",
+            "beskrivning": "Du sliter ned en hylla med lerkrus i knektarnas väg och siktar mot nattluften.",
+            "trait": "KRE",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 21,
+            "misslyckad_goto": 11,
+            "lyckad_notis": "Krash! Lerskärvorna hejdar förföljarna tillräckligt länge för att du ska komma ut.",
+            "misslyckad_notis": "Två knektar hinner upp dig på stallbacken."
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "titel": "Regngränder bakom värdshuset",
+      "plats": "Wychford · Bakgränderna",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "Du springer tre kvarter i det piskande regnet tills ropen bakom dig tystnar i natten. Andfådd lutar du dig mot en fuktig stenmur. Klockan tickar vidare på din kronometer. Två vägar ligger nära: den ensamma smedjan vid flodkröken, eller den mörka vägen direkt mot klostret S:t Jude.",
+      "val": [
+        {
+          "text": "Sök skydd och hjälp i Marens smedja vid flodkröken",
+          "goto": 22
+        },
+        {
+          "text": "Gå raka vägen längs flodstranden mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "titel": "Marens smedja vid flodkröken",
+      "plats": "Wychford · Marens smedja",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "Värmen från ässjan är en välsignelse efter det iskalla regnet. Vid städet står **Maren**, en senig, sotfläckad kvinna i fyrtioårsåldern med skarpa grå ögon och armar starka som ekstockar. Trots den sena timmen hamrar hon inte på hästskor — i tången framför henne vilar en smal, glänsande **skärva av mörk brons**.\n\nHon tystnar när du stiger över tröskeln och lägger tången ifrån sig utan ett spår av rädsla. ”Smedjan är stängd för knektar och tullmän”, säger hon stadigt. ”Men du ser varken ut som det ena eller det andra. Kom du för att fråga om låset till klostrets flodsluss — eller om den här biten metall som vägrar bli röd ens i vitglödande kol?”",
+      "val": [
+        {
+          "text": "Be att få undersöka den märkliga bronsskärvan närmare",
+          "notis": "TEK-prov (Svårighet 9) · Bonus för Tekniker, Fysiker, Matematiker",
+          "prov": {
+            "rubrik": "Analysera bronsskärvan",
+            "beskrivning": "Du granskar legeringens struktur, kylmärken och omöjligt skarpa gravyr.",
+            "trait": "TEK",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "tekniker",
+              "fysiker",
+              "matematiker"
+            ],
+            "lyckad_goto": 23,
+            "misslyckad_goto": 24,
+            "lyckad_notis": "Du känner genast igen legeringen: högtemperatur-brons blandad med mörk materia-binder!",
+            "misslyckad_notis": "Metallen känns egendomligt kall, men du hinner inte tyda märket innan Maren drar undan den."
+          }
+        },
+        {
+          "text": "Tala öppet och respektfullt som hantverkare till hantverkare för att vinna hennes förtroende",
+          "notis": "KOM-prov (Svårighet 9) · Bonus för Kommunikatör, Antropolog, Estetik",
+          "prov": {
+            "rubrik": "Vinn Marens förtroende",
+            "beskrivning": "Maren avskyr lismande lögner men respekterar raka ord och yrkesskicklighet.",
+            "trait": "KOM",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "kommunikator",
+              "antropolog"
+            ],
+            "lyckad_goto": 25,
+            "misslyckad_goto": 24,
+            "lyckad_notis": "Maren nickar gillande och pekar på en nyss smidd järnbygel i hörnet.",
+            "misslyckad_notis": "Maren blir fåordig och håller dig på armlängds avstånd."
+          }
+        },
+        {
+          "text": "Erbjud henne att laga hennes trasiga bälgventil med ditt moderna fältverktyg (tidsanpassat)",
+          "notis": "Särskilt val för Tekniker",
+          "krav": {
+            "aspekt": [
+              "tekniker"
+            ]
+          },
+          "goto": 25
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "titel": "Den främmande legeringen",
+      "plats": "Wychford · Marens smedja",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "När du vänder bronsskärvan mot eldljuset syns mikroskopiska, laserskurna linjer längs brottkanten — och två små grekiska bokstäver invid ett åttkantigt sigill: **ΑΛ** (Alexandria). Detta är inte smitt på 1200-talet, och inte heller på Ankarstationen Pelagos.\n\nMaren studerar ditt ansiktsuttryck med obehaglig skärpa. ”Du känner igen den”, säger hon lågt. ”En munk tappade skärvan här i går när han bad mig smida en ny hasp till flodslussen under S:t Jude. Han var vettskrämd — sade att en främling i grå kappa låst in något som sjunger nere i vattnet.”",
+      "effekter": {
+        "dykloggsmarke": "FRÄMMANDE_SIGNATUR",
+        "ge_ledtrad": {
+          "id": "brons_alexandria",
+          "rubrik": "Gravyren ΑΛ på bronsfragmentet",
+          "plats": "Marens smedja",
+          "text": "Skärvan från kryptan bär mikroskopiska spår av modern bearbetning och en grekisk kod som tycks syfta på Alexandria."
+        }
+      },
+      "val": [
+        {
+          "text": "Be Maren om ett verktyg för att öppna flodslussen under klostret",
+          "goto": 25
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "titel": "Kyligt samtal vid ässjan",
+      "plats": "Wychford · Marens smedja",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "Maren drar tillbaka bronsskärvan och lägger den i sitt läderförkläde. ”Du frågar mer än du svarar, främling. Jag vill inte ha fogdens knektar på min tröskel igen.”\n\nÄndå ser du hur hennes blick dröjer vid en tjock järnbygel på bänken — och på din myntpung.",
+      "val": [
+        {
+          "text": "Betala henne två silverpennies för järnbygeln och information om flodslussen",
+          "goto": 26
+        },
+        {
+          "text": "Lämna smedjan och återvänd mot torget eller klostret",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "titel": "Marens smidda kofot",
+      "plats": "Wychford · Marens smedja",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "Maren betraktar dig ett ögonblick, som om hon anade att du kommer längre bortifrån än någon engelsk grevskapsgräns. Sedan tar hon fram en kort, massiv **smidd kofot** ur vattenkaret och räcker över den.\n\n”Flodslussen under S:t Judes östra mur har ett ruttet ekfäste under vattenlinjen”, säger hon lågt. ”Har du inte Broder Aldrics järnnyckel kan du bända upp spärren med den här. Och ta med dig den här om regnet suger musten ur dig — smedens egen kryddmjöd.”\n\nNär du stoppar undan verktyget råkar en glimt av din mässingskronometer synas under rockkragen. Maren blinkar inte ens, bara viskar: *”Släck det där sjungande otyget där nere, vem du än är.”*",
+      "effekter": {
+        "dykloggsmarke": "MARENS_HJÄLP",
+        "ge_foremal": [
+          "Marens smidda kofot",
+          "Varm kryddmjöd (flaska)"
+        ],
+        "ge_ledtrad": {
+          "id": "flodslussen_svaghet",
+          "rubrik": "Flodslussens ruttna fäste",
+          "plats": "Marens smedja",
+          "text": "Under vattenlinjen vid S:t Judes östra mur går flodslussen att bända upp med Marens kofot om man saknar nyckeln."
+        }
+      },
+      "val": [
+        {
+          "text": "Gå direkt längs flodstranden mot klostret S:t Jude",
+          "goto": 35
+        },
+        {
+          "text": "Återvänd upp till torget i Wychford",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "titel": "Köpslagan i regnet",
+      "plats": "Wychford · Marens smedja",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "smedja",
+      "text": "Silverpennies klingar mot städet. Maren väger dem kort i handflatan och skjuter sedan över en stark, nysmidd **kofot**. ”Flodslussen ligger vid klostrets östra mur. Mer än så vet jag inte — och säg inte var du fick järnet.”",
+      "effekter": {
+        "ge_foremal": "Marens smidda kofot"
+      },
+      "val": [
+        {
+          "text": "Gå mot klostret S:t Jude längs floden",
+          "goto": 35
+        },
+        {
+          "text": "Gå tillbaka till torget",
+          "goto": 13
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "titel": "Skuggan på kyrkogårdsmuren",
+      "plats": "Wychford · Stigen mot borgen",
+      "tid": "14 juni 1215 · Sen kväll",
+      "kartpunkt": "borg",
+      "text": "Halvvägs uppför backen mot borgen stelnar du till. På den låga muren kring sockenkyrkan står en smal silhuett i regnvåt grå kappa och ser ned mot klostret S:t Jude. Ett blekt, havsgrönt sken glimmar till vid personens handled — exakt som ljuset från en kronometer — innan gestalten glider ned på andra sidan muren och försvinner i mörkret.\n\nDin puls slår hårt. Du är definitivt inte ensam Dykare i juni 1215.",
+      "effekter": {
+        "ge_ledtrad": {
+          "id": "skuggdykaren_sedd",
+          "rubrik": "Skuggdykaren vid kyrkmuren",
+          "plats": "Wychfords backe",
+          "text": "Du skymtade en främmande tidsdykare i grå kappa med en havsgrön kronometer på väg mot klostret."
+        }
+      },
+      "val": [
+        {
+          "text": "Fortsätt uppför kullen till fogdeborgens port",
+          "goto": 28
+        },
+        {
+          "text": "Vänd omedelbart om och genskjut skepnaden vid klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "titel": "Wychfords fogdeborg",
+      "plats": "Wychford · Borgporten",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "Den fyrkantiga normandiska stenborgen reser sig dyster mot nattmolnen. Två väpnare med facklor vaktar fällgallret. Inne på borggården skrapar stridshästar med hovarna i leran — Sir Guy de Varenne gör sig uppenbarligen redo för en tidig avmarsch.\n\nEtt passbrev med Sir Guys röda hjortsigill skulle öppna portarna till klostret S:t Jude utan strid. Men borgen är välbevakad.",
+      "val": [
+        {
+          "text": "Begär audiens hos Sir Guy som sändebud och spela på hans oro kring baronernas uppror",
+          "notis": "KOM-prov (Svårighet 11) · Bonus för Politiker, Kommunikatör, Historiker",
+          "prov": {
+            "rubrik": "Övertala borgportens vakter",
+            "beskrivning": "Du åberopar normandisk rang, politiska nyheter från London och brådskande ärende kring klostret.",
+            "trait": "KOM",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "politiker",
+              "kommunikator",
+              "historiker"
+            ],
+            "lyckad_goto": 29,
+            "misslyckad_goto": 32,
+            "lyckad_notis": "Fällgallret skramlar och du förs in till stora salen.",
+            "misslyckad_notis": "Vakten fnyser och motar bort dig från porten."
+          }
+        },
+        {
+          "text": "Klättra upp längs den murgröneklädda sidomuren mot skrivkammarens fönster",
+          "notis": "Svårt prov · FYS (Svårighet 11) + Kaostärning",
+          "prov": {
+            "rubrik": "Inbrott i borgens skrivkammare",
+            "beskrivning": "Våta stenar och murgröna fyra meter ovanför borggårdens vakter.",
+            "trait": "FYS",
+            "svarighet": 11,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 31,
+            "misslyckad_goto": 32,
+            "lyckad_notis": "Du svingar dig ljudlöst in genom det halvöppna blyglasfönstret.",
+            "misslyckad_notis": "En sten lossnar med ett brak och vakterna höjer facklorna."
+          }
+        },
+        {
+          "text": "Avstå från borgen och bege dig i stället mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "titel": "Inför Sir Guy de Varenne",
+      "plats": "Wychfords borg · Stora salen",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "Stora salen luktar rökig ekved och fuktig hund. **Sir Guy de Varenne** — en mager, stålhård normandisk riddare i grön vapenrock — står lutad över ett kartbord med pergament från Windsor och Runnymede.\n\n”Tala fort”, säger han kallt. ”Kung Johan har snart inget val än att böja sig för baronerna, och mitt i allt detta sägs klostret S:t Jude sitta på en hednisk bronsrelik som får vattnet att sjuda. Vad vet du om saken?”",
+      "val": [
+        {
+          "text": "Övertyga honom med diplomatisk skärpa att låta dig inspektera kryptan i hans namn redan i natt",
+          "notis": "KOM-prov (Svårighet 11) · Bonus för Politiker, Historiker, Psykolog",
+          "prov": {
+            "rubrik": "Vinn Sir Guys passbrev",
+            "beskrivning": "Du lovar att pröva om reliken är gudsverk eller djävulstyg innan gryningen.",
+            "trait": "KOM",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "politiker",
+              "historiker",
+              "psykolog"
+            ],
+            "lyckad_goto": 30,
+            "misslyckad_goto": 33,
+            "lyckad_notis": "Sir Guy slår sitt röda hjortsigill i varmt vax och räcker över brevet.",
+            "misslyckad_notis": "Sir Guy litar inte på dig och beordrar sina knektar att kasta ut dig."
+          }
+        },
+        {
+          "text": "Använd dina historiska kunskaper om 1215 års maktspel för att ge honom ett ovärderligt politiskt råd i utbyte mot fri lejd",
+          "notis": "Särskilt val för Historiker eller Politiker",
+          "krav": {
+            "aspekt": [
+              "historiker",
+              "politiker"
+            ]
+          },
+          "goto": 30
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "titel": "Fogdens röda hjortsigill",
+      "plats": "Wychfords borg · Stora salen",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "Sir Guy betraktar dig länge i eldskenet, sedan nickar han tvärt. ”Hellre att en lärd främling synar kryptan före mina män än att knektarna drabbas av skrock och panik i gryningen.” Han trycker sin tunga järnring i rött vax på ett vikt pergament.\n\n”Visa detta för Abboten Hugo. Men om du bedrar mig — eller om du har samröre med den grå främlingen som smög kring murarna i går — hänger jag dig före soluppgången.”",
+      "effekter": {
+        "dykloggsmarke": "FOGDENS_LEJD",
+        "ge_foremal": "Fogdens passbrev"
+      },
+      "val": [
+        {
+          "text": "Lämna borgen och skynda ned mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "titel": "Skrivkammaren i mörker",
+      "plats": "Wychfords borg · Skrivkammaren",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "Du landar mjukt på ett kallt stengolv i fogdens tomma skrivkammare. På pulpeten ligger ett nyss påbörjat passbrev — och en liten blydosa som luktar bränt vax. Intill ligger ett skrynkligt brev från Abboten Hugo på S:t Jude:\n\n> *Till Sir Guy: Främlingen i grå mantel kallade sig ’Väktare av Havet’. Han sänkte ett lysande bronsrör i kryptans vatten och talade om en stad i Egypten som brann före Kristi födelse. Skicka vakter före gryningen!*\n\nEtt färdigstämplat blankt passbrev ligger precis bredvid sigillstämpeln.",
+      "effekter": {
+        "dykloggsmarke": "FOGDENS_LEJD",
+        "ge_foremal": "Fogdens passbrev",
+        "ge_ledtrad": {
+          "id": "abbotens_brev",
+          "rubrik": "Abbot Hugos varningsbrev",
+          "plats": "Borgens skrivkammare",
+          "text": "Den grå främlingen kallade sig 'Väktare av Havet', sänkte ett bronsrör i kryptan och nämnde en brinnande stad i Egypten (Alexandria!)."
+        }
+      },
+      "val": [
+        {
+          "text": "Ta passbrevet, glid ljudlöst ut genom fönstret och skynda mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "titel": "Avvisad vid borgkullen",
+      "plats": "Wychford · Borgbacken",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "Vakternas hillebarder slår ihop med en metallisk smäll, och en fackla kastas nästan efter dig i regnet. Du backar snabbt nedför lerbacken innan porten slås upp på allvar. Din kronometer visar att mindre än halva natten återstår — du måste ta dig till klostret S:t Jude nu.",
+      "val": [
+        {
+          "text": "Gå ned längs floden till Marens smedja för verktyg",
+          "goto": 22
+        },
+        {
+          "text": "Sök kort lä i sockenkyrkans port och kalibrera dina instrument innan du går till klostret",
+          "goto": 34
+        },
+        {
+          "text": "Skynda direkt österut mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "titel": "Sir Guys misstro",
+      "plats": "Wychfords borg · Borggården",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "borg",
+      "text": "”Fina ord, men du bär inget märke från vare sig kyrka eller krona”, fräser Sir Guy. ”Släng ut personen genom porten — och om jag ser dig vid klostret före mina män, fängslas du som spion!”\n\nTvå knektar föser dig bryskt ut i slagregnet. En kort stund senare skymtar du en ensam figur i grå kappa på kyrkogårdsmuren längre ned mot floden.",
+      "effekter": {
+        "tackmantel": "Ifrågasatt"
+      },
+      "val": [
+        {
+          "text": "Följ efter den grå skepnaden ned mot klostret S:t Jude",
+          "goto": 27
+        },
+        {
+          "text": "Gå direkt mot klostret via flodstigen",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "titel": "Andhämtning i kyrkporten",
+      "plats": "Wychford · Sockenkyrkan",
+      "tid": "14 juni 1215 · Natt",
+      "kartpunkt": "kloster",
+      "text": "Du söker lä några minuter under sockenkyrkans tunga ekvalv, torkar regnet ur ögonen och granskar dina instrument. Det svaga surrandet från mörk materia-oceanen känns nu som en tunn metallsmak på tungan. Klostret S:t Jude ligger bara ett par stenkast längre fram i mörkret.",
+      "val": [
+        {
+          "text": "Gå vidare mot klostret S:t Jude",
+          "goto": 35
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "titel": "Klostret S:t Jude vid floden Ouse",
+      "plats": "Klostret S:t Jude · Yttre muren",
+      "tid": "15 juni 1215 · Midnatt",
+      "kartpunkt": "kloster",
+      "text": "Klostret S:t Jude hukar i en krök av floden Ouse, omgivet av höga, mossiga stenmurar och en vildvuxen örtagård. Klocktornet sträcker sig upp i regnmolnen som en mörk mast. Ju närmare du kommer, desto tydligare blir det märkliga fenomenet: i vattenpölarna längs muren faller enstaka regndroppar **saktare än de borde**, som om tiden själv tvekade innan den slog i stenen.\n\nVid klosterporten brinner en fladdrande oljelampa, och en svag sång hörs från kapellet där munkarna ber midnattsmässa. Tre vägar in i klostret och ned mot den översvämmade kryptan visar sig.",
+      "val": [
+        {
+          "text": "Knacka på klosterporten och fråga efter skrivarmunken Broder Aldric",
+          "goto": 36
+        },
+        {
+          "text": "Visa upp Fogdens passbrev vid porten och kräv tillträde till skrivstugan",
+          "notis": "Kräver Fogdens passbrev",
+          "krav": {
+            "foremal": "Fogdens passbrev"
+          },
+          "goto": 37
+        },
+        {
+          "text": "Klättra över örtagårdsmuren och sök upp det gamla brunnsschaktet",
+          "notis": "FYS-prov (Svårighet 10) · Leder direkt mot kryptan",
+          "prov": {
+            "rubrik": "Över örtagårdsmuren",
+            "beskrivning": "Våt kalksten och taggiga rosenbuskar på insidan av klostermuren.",
+            "trait": "FYS",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 48,
+            "misslyckad_goto": 40,
+            "lyckad_notis": "Du glider ljudlöst ned bland blöta salviabuskar i örtagården.",
+            "misslyckad_notis": "En lös takpanna rasar i backen — en munk lyfter lyktan i korsgången."
+          }
+        },
+        {
+          "text": "Gå ned till flodslussen vid den östra muren för att bryta dig in underifrån",
+          "goto": 43
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "titel": "Portluckan vid S:t Jude",
+      "plats": "Klostret S:t Jude · Portvalvet",
+      "tid": "15 juni 1215 · Efter midnatt",
+      "kartpunkt": "kloster",
+      "text": "Den lilla järnluckan i klosterporten glider upp. Ett blekt, oroligt munkansikte skymtar i skenet från ett vaxljus. ”Klostret är stängt för natten, vandrare. Abboten har förbjudit alla besök efter... efter det som hänt i källaren.”",
+      "val": [
+        {
+          "text": "Tala med djup kunskap om benediktinordens regel om gästfrihet och bed om skydd för natten",
+          "notis": "KUN-prov (Svårighet 10) · Bonus för Historiker, Mystiker, Antropolog",
+          "prov": {
+            "rubrik": "Åberopa S:t Benedikts regel",
+            "beskrivning": "Du citerar på korrekt klosterlatin om att ta emot främlingen som Kristus själv.",
+            "trait": "KUN",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "historiker",
+              "mystiker",
+              "antropolog"
+            ],
+            "lyckad_goto": 38,
+            "misslyckad_goto": 40,
+            "lyckad_notis": "Portvakten korsar sig skamset och drar undan ekregeln.",
+            "misslyckad_notis": "Portvakten slår igen luckan: 'Kom tillbaka i morgon bitti!'"
+          }
+        },
+        {
+          "text": "Viska att du vet varför regndropparna faller saktare kring klostret och kan stilla kryptan",
+          "notis": "PSY-prov (Svårighet 10) · Bonus för Mystiker, Psykolog, Fysiker",
+          "prov": {
+            "rubrik": "Tala till munkens rädsla",
+            "beskrivning": "Du visar stillsamt lugn inför det oförklarliga.",
+            "trait": "PSY",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "mystiker",
+              "psykolog",
+              "fysiker"
+            ],
+            "lyckad_goto": 38,
+            "misslyckad_goto": 40,
+            "lyckad_notis": "Munken ryggar till — men öppnar porten på glänt och för dig mot skrivstugan.",
+            "misslyckad_notis": "Munken viskar 'häxeri!' och slår igen luckan."
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "titel": "I fogdens namn",
+      "plats": "Klostret S:t Jude · Korsgången",
+      "tid": "15 juni 1215 · Efter midnatt",
+      "kartpunkt": "kloster",
+      "text": "När portvakten ser Sir Guy de Varennes röda hjortsigill på pergamentet bleknar han och skjuter omedelbart undan regeln. Utan att väcka den vresige Abboten Hugo visar han dig snabbt genom den regnvåta korsgången upp till skrivstugan, där ett ensamt talgljus ännu brinner bakom en smal ekdörr.\n\n”Broder Aldric har fört anteckningar över kryptan i tjugo år”, viskar portvakten. ”Tala med honom innan abboten hör oss.”",
+      "val": [
+        {
+          "text": "Stig in i skrivstugan och möt Broder Aldric",
+          "goto": 38
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "titel": "Broder Aldric i skrivstugan",
+      "plats": "Klostret S:t Jude · Skrivstugan",
+      "tid": "15 juni 1215 · Efter midnatt",
+      "kartpunkt": "kloster",
+      "text": "Skrivstugan luktar gallbläck, fårskinn och gammalt bivax. Vid det yttersta pulpetet sitter **Broder Aldric**, en ung munk med svarta bläckfläckar på knogarna och vidöppna, feberklara ögon. Framför honom ligger en uppslagen krönika — och i marginalen har någon ritat en **exakt geometrisk spiral omgärdad av fyra koncentriska ringar**: Dykarkårens gamla hydrografiska symbol för ett tidsankare!\n\nAldric rycker till när du stiger in, men sjunker sedan ned på pallen. ”Ännu en av er?” viskar han med darrande röst. ”Den förste kom i grå kappa i går natt. Han bar en järnhjälm utan ögonhål i sin sadelväska och betalade abboten guld för att gå ned i de gamla romerska källarvalven under kyrkan. Sedan dess... sjunger stenen. Och vattnet i kryptan slutar inte stiga.”",
+      "val": [
+        {
+          "text": "Försäkra Aldric med ärlighet och värme att du är här för att ställa allt till rätta och skydda klostret",
+          "notis": "KOM-prov (Svårighet 9) · Bonus för Psykolog, Kommunikatör, Mystiker, Historiker",
+          "prov": {
+            "rubrik": "Vinn Broder Aldrics förtroende",
+            "beskrivning": "Aldric bär nyckeln till flodslussen — och sanningen om vad främlingen lämnade efter sig.",
+            "trait": "KOM",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "psykolog",
+              "kommunikator",
+              "mystiker",
+              "historiker"
+            ],
+            "lyckad_goto": 39,
+            "misslyckad_goto": 41,
+            "lyckad_notis": "Aldric drar fram en tung järnnyckel ur sin kåpa.",
+            "misslyckad_notis": "Aldric vacklar i skräck just som steg hörs i trappan utanför."
+          }
+        },
+        {
+          "text": "Granska den geometriska spiralen i krönikans marginal för att tyda Skuggdykarens beräkning",
+          "notis": "LOG-prov (Svårighet 10) · Bonus för Matematiker, Fysiker",
+          "prov": {
+            "rubrik": "Tyda marginalens tidsformel",
+            "beskrivning": "Spiralen innehåller inte bara en symbol utan en fasförskjutningsnyckel.",
+            "trait": "LOG",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "matematiker",
+              "fysiker"
+            ],
+            "lyckad_goto": 42,
+            "misslyckad_goto": 39,
+            "lyckad_notis": "Du knäcker resonansfrekvensen — det kommer att göra förseglingen i kryptan betydligt säkrare!",
+            "misslyckad_notis": "Formeln är ofullständig, men Aldric ser att du förstår tecknen och litar på dig."
+          }
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "titel": "Kryptnyckeln och varningen",
+      "plats": "Klostret S:t Jude · Skrivstugan",
+      "tid": "15 juni 1215 · Kl. 01:00",
+      "kartpunkt": "kloster",
+      "text": "Broder Aldric pressar en tung, ärgad **järnnyckel** i din handflata. ”Det här öppnar flodslussen vid östra muren — och lönndörren i benhuset bakom altaret. Den grå främlingen sade att han skulle komma tillbaka när ’vatten och moln står i jämvikt’ — vilket måste vara i natt! Och Abboten Hugo har skickat bud till Sir Guys knektar.”\n\nJust då skrapar tunga stövlar ute på klostergården och en gäll röst ropar: *”Sök igenom skrivstugan! Portvakten släppte in en främling!”*",
+      "effekter": {
+        "dykloggsmarke": "ALDRICS_ALLIERAD",
+        "ge_foremal": "Aldrics kryptnyckel",
+        "ge_ledtrad": {
+          "id": "aldrics_vittnesmal",
+          "rubrik": "Skuggdykarens återkomst",
+          "plats": "Klostrets skrivstuga",
+          "text": "Skuggdykaren planerar att återvända till kryptan i natt. Broder Aldric gav dig nyckeln till både flodslussen och benhuset."
+        }
+      },
+      "val": [
+        {
+          "text": "Slink ned genom lönndörren i benhuset med Aldrics kryptnyckel",
+          "goto": 46
+        },
+        {
+          "text": "Klättra ut på korsgångens tak, ned i örtagården och ta brunnsschaktet",
+          "goto": 48
+        },
+        {
+          "text": "Skynda ut till flodslussen vid den östra muren",
+          "goto": 43
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "titel": "Stängda portar och vaksamma munkar",
+      "plats": "Klostret S:t Jude · Yttre muren",
+      "tid": "15 juni 1215 · Efter midnatt",
+      "kartpunkt": "kloster",
+      "text": "Munkarna släpper inte in dig frivilligt, och en lykta sveper misstänksamt längs klostermurens krön. Du kryper ihop bakom en våt pilhäck medan regnet skvalar. Två diskreta vägar ned i kryptan återstår fortfarande: flodslussen nere vid strandbrinken, eller att smyga in via örtagårdens gamla brunnsschakt när lyktan dragit förbi.",
+      "val": [
+        {
+          "text": "Smyg ned längs strandkanten till flodslussen",
+          "goto": 43
+        },
+        {
+          "text": "Vänta tills lyktan försvinner och ta dig över muren till örtagårdens brunnsschakt",
+          "goto": 48
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "titel": "Abbot Hugos ingripande",
+      "plats": "Klostret S:t Jude · Skrivstugan",
+      "tid": "15 juni 1215 · Kl. 01:00",
+      "kartpunkt": "kloster",
+      "text": "Dörren till skrivstugan slås upp med en skräll. **Abboten Hugo**, bred över axlarna och röd i ansiktet av vrede, står på tröskeln flankerad av två lejda knektar med spjut. ”Ut ur mitt kloster, kättare — eller följ med till fogdens torn!”\n\nBroder Aldric möter din blick i en halv sekund och knuffar omärkligt ned en tung nyckel från sitt pulpet så den glider över golvet mot dina stövlar.",
+      "val": [
+        {
+          "text": "Fånga upp nyckeln, släck talgljuset med en svepande rörelse och kasta dig mot trappan till benhuset",
+          "notis": "KRE-prov (Svårighet 10) + Kaostärning",
+          "prov": {
+            "rubrik": "Släck ljuset och bryt dig loss",
+            "beskrivning": "Mörker faller på ett ögonblick i skrivstugan medan knektarna famlar efter dig.",
+            "trait": "KRE",
+            "svarighet": 10,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet",
+              "kommunikator"
+            ],
+            "lyckad_goto": 46,
+            "misslyckad_goto": 47,
+            "lyckad_notis": "Du griper nyckeln i mörkret och kastar dig ned för benhustrappan!",
+            "misslyckad_notis": "En knekt griper din mantel; du sliter dig loss men blir utmattad och tappar nyckeln."
+          }
+        },
+        {
+          "text": "Konfrontera Abboten Hugo med isande auktoritet och avslöja att Sir Guys män kommer hit i gryningen",
+          "notis": "KOM-prov (Svårighet 11) · Bonus för Politiker, Historiker, Psykolog",
+          "prov": {
+            "rubrik": "Utmana Abboten Hugo",
+            "beskrivning": "Du får abboten att frukta fogdens beslagtagande av klostret mer än dig.",
+            "trait": "KOM",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "politiker",
+              "historiker",
+              "psykolog"
+            ],
+            "lyckad_goto": 39,
+            "misslyckad_goto": 47,
+            "lyckad_notis": "Abboten stelnar till, beordrar knektarna att backa och låter Aldric tala med dig.",
+            "misslyckad_notis": "Abboten skriker åt vakterna att slå ned dig — du tvingas fly ut genom fönstret."
+          }
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "titel": "Fasförskjutningens nyckel",
+      "plats": "Klostret S:t Jude · Skrivstugan",
+      "tid": "15 juni 1215 · Kl. 01:00",
+      "kartpunkt": "kloster",
+      "text": "Medan Broder Aldric häpet ser på förstår du hela mönstret i marginalens spiral: den främmande resonatorn nere i kryptan är stämd i **motfas** mot Jordens lokala gravitationsfält. Om man bryter den yttre ringen i stället för kärnan kan man kollapsa krusningen rent — utan att slita sönder tidslinjen!\n\nAldric lägger sin tunga järnnyckel i din hand. ”Gå nu, innan abboten och fogdens knektar når trappan!”",
+      "effekter": {
+        "dykloggsmarke": [
+          "ALDRICS_ALLIERAD",
+          "FRÄMMANDE_SIGNATUR"
+        ],
+        "ge_foremal": "Aldrics kryptnyckel",
+        "ge_ledtrad": {
+          "id": "motfas_nyckel",
+          "rubrik": "Motfas-försegling",
+          "plats": "Klostrets skrivstuga",
+          "text": "Genom att bryta resonatorns yttre ring i stället för kärnan kan Krusning 01 stängas rent utan rekyl."
+        }
+      },
+      "val": [
+        {
+          "text": "Skynda ned i benhuset med nyckeln",
+          "goto": 46
+        },
+        {
+          "text": "Ta vägen ut till flodslussen vid östra muren",
+          "goto": 43
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "titel": "Flodslussen vid östra muren",
+      "plats": "Klostret S:t Jude · Flodslussen",
+      "tid": "15 juni 1215 · Kl. 01:30",
+      "kartpunkt": "krypta",
+      "text": "Nere vid klostrets östra mur sjunker ett lågt stenvalv rakt ned i floden Ouse. Ett tungt järngaller täckt med sjögräs och rost spärrar öppningen. Vattnet strömmar ut inifrån kryptan — men känns konstigt ljummet och gnistrar med ytterst svaga, havsblå krusningar där regnet träffar ytan.",
+      "val": [
+        {
+          "text": "Lås upp slussgallret tyst med Aldrics kryptnyckel",
+          "notis": "Kräver Aldrics kryptnyckel — säker passage",
+          "krav": {
+            "foremal": "Aldrics kryptnyckel"
+          },
+          "goto": 44
+        },
+        {
+          "text": "Bänd upp det ruttna ekfästet under vattenlinjen med Marens smidda kofot",
+          "notis": "Kräver Marens smidda kofot · FYS (Svårighet 9)",
+          "krav": {
+            "foremal": "Marens smidda kofot"
+          },
+          "prov": {
+            "rubrik": "Bryt upp flodslussen",
+            "beskrivning": "Du kilar in kofoten i det blöta virket och trycker till med full kroppstyngd.",
+            "trait": "FYS",
+            "svarighet": 9,
+            "foremal_bonus": "Marens smidda kofot",
+            "lyckad_goto": 44,
+            "misslyckad_goto": 45,
+            "lyckad_notis": "Träet ger vika med ett dämpat knak och gallret svänger inåt.",
+            "misslyckad_notis": "Gallret ger vika först efter en tung, utmattande kraftansträngning."
+          }
+        },
+        {
+          "text": "Dyrka det rostiga vattenlåset med dina händer och verktyg",
+          "notis": "Svårt prov · TEK (Svårighet 12) + Kaostärning",
+          "prov": {
+            "rubrik": "Dyrka slusslåset under vattnet",
+            "beskrivning": "Dina fingrar domnar i det strömmande flodvattnet medan du känner efter låskolven.",
+            "trait": "TEK",
+            "svarighet": 12,
+            "kaos": true,
+            "aspekt_bonus": [
+              "tekniker"
+            ],
+            "lyckad_goto": 44,
+            "misslyckad_goto": 45,
+            "lyckad_notis": "Låset ger efter och du glider in i valvet!",
+            "misslyckad_notis": "Du tvingas pressa dig genom en trång spricka vid sidan — iskallt och utmattande."
+          }
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "titel": "Genom vattenvalvet",
+      "plats": "Kryptan under S:t Jude · Slussgången",
+      "tid": "15 juni 1215 · Kl. 01:45",
+      "kartpunkt": "krypta",
+      "text": "Du vadar in i den välvda slussgången med vatten upp till midjan. Ljudet från regnet utanför dör plötsligt bort och ersätts av en djup, sjungande baston som känns i tänderna — precis som när Pelagos sänker en dykklocka i mörk materia-oceanen.\n\nLängre in i mörkret glöder ett svalt, havsgrönt sken mot de romerska tegelvalven.",
+      "val": [
+        {
+          "text": "Kliv fram mot den gamla golvmosaiken där gravitationsvågen slår ut över kryptan",
+          "goto": 51
+        },
+        {
+          "text": "Vada ljudlöst fram längs väggen mot ljuset i den översvämmade kryptan",
+          "goto": 53
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "titel": "Kallt genombrott",
+      "plats": "Kryptan under S:t Jude · Slussgången",
+      "tid": "15 juni 1215 · Kl. 01:45",
+      "kartpunkt": "krypta",
+      "text": "Det rostiga järnet rispar din jacka och flodvattnet sköljer iskallt över bröstet innan du lyckas pressa dig in i valvet. Du kippar efter andan och känner utmattningen tynga i lemmarna — men du är inne, och framför dig skimrar det overkliga skenet från Krusning 01.",
+      "effekter": {
+        "fatigue": 1
+      },
+      "val": [
+        {
+          "text": "Samla dig och gå in i den översvämmade kryptan",
+          "goto": 53
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "titel": "Benhusets spiraltrappa",
+      "plats": "Klostret S:t Jude · Benhuset",
+      "tid": "15 juni 1215 · Kl. 01:30",
+      "kartpunkt": "krypta",
+      "text": "Lönndörren bakom högaltaret öppnar sig med ett lågt skrapande. Trappan leder brant nedåt förbi rader av urgamla kalkstensnischer. Luften blir tätare för varje steg — precis som inne i en tidsdroppe — och längst ned skvalpar svart flodvatten mot nedersta trappsteget.\n\nFramför dig hörs dämpade röster nere i valvet. Någon är redan där nere före dig.",
+      "val": [
+        {
+          "text": "Smyg ned de sista stegen utan ett ljud för att spana på vem som är i kryptan",
+          "notis": "FYS-prov (Svårighet 9) · Bonus för Säkerhet",
+          "prov": {
+            "rubrik": "Smyg ned i kryptan",
+            "beskrivning": "De våta stegen är hala som såpa i mörkret.",
+            "trait": "FYS",
+            "svarighet": 9,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 54,
+            "misslyckad_goto": 53,
+            "lyckad_notis": "Du når en skyddad pelare med full överblick över kryptan.",
+            "misslyckad_notis": "Din stövel kluckar i vattnet och drar blickarna mot trappan."
+          }
+        },
+        {
+          "text": "Gå rakt ned i skenet från kryptan",
+          "goto": 53
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "titel": "Flykten över klostertaket",
+      "plats": "Klostret S:t Jude · Örtagården",
+      "tid": "15 juni 1215 · Kl. 01:30",
+      "kartpunkt": "kloster",
+      "text": "Du kastar dig ut genom det låga skrivstugefönstret, glider nedför det våta blytaket och landar tungt i örtagårdens leriga gångar. Rop ekar från korsgången, och du har slitit hårt på dina reserver — men här i mörkret mellan salviahäckarna skymtar den låga stenkransen kring det gamla brunnsschaktet.",
+      "effekter": {
+        "fatigue": 1
+      },
+      "val": [
+        {
+          "text": "Klättra snabbt ned i brunnsschaktet innan munkarna når örtagården",
+          "goto": 48
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "titel": "Det gamla brunnsschaktet",
+      "plats": "Klostret S:t Jude · Örtagården",
+      "tid": "15 juni 1215 · Kl. 01:35",
+      "kartpunkt": "kloster",
+      "text": "Under en raserad eklucka öppnar sig ett smalt, mossa-klätt brunnsschakt rakt ned i djupet. Fem meter ned skymtar ett svagt havsgrönt sken som reflekteras mot vattenytan. Gamla rostiga järnsteg sitter inmurade i stenarna — några saknas, andra knakar oroväckande i mörkret.",
+      "val": [
+        {
+          "text": "Klättra varsamt nedför de hala järnstegen mot kryptan",
+          "notis": "Svårt prov · FYS (Svårighet 10) + Kaostärning",
+          "prov": {
+            "rubrik": "Nedstigning i brunnsschaktet",
+            "beskrivning": "Regnvatten rinner över de rostiga järnkramporna medan du söker fotfäste.",
+            "trait": "FYS",
+            "svarighet": 10,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet",
+              "tekniker"
+            ],
+            "lyckad_goto": 49,
+            "misslyckad_goto": 50,
+            "lyckad_notis": "Du når den översvämmade kryptans sidovalv helt osedd!",
+            "misslyckad_notis": "Ett järnsteg brister — du faller de sista två metrarna rakt ned i det kalla vattnet."
+          }
+        },
+        {
+          "text": "Välj den säkrare men långsammare omvägen ned till flodslussen",
+          "goto": 43
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "titel": "Sidovalvet i tystnad",
+      "plats": "Kryptan under S:t Jude · Sidovalvet",
+      "tid": "15 juni 1215 · Kl. 01:50",
+      "kartpunkt": "krypta",
+      "text": "Du släpper dig ljudlöst ned på en torr stenkant i ett sidovalv strax intill kryptans stora kammare. Ingen har hört dig. Framför dig — genom en båge av romerskt tegel — ser du själva hjärtat av **Krusning 01**.",
+      "val": [
+        {
+          "text": "Spana tyst fram bakom tegelpelaren",
+          "goto": 54
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "titel": "Plasket i mörkret",
+      "plats": "Kryptan under S:t Jude · Sidovalvet",
+      "tid": "15 juni 1215 · Kl. 01:50",
+      "kartpunkt": "krypta",
+      "text": "Järnkrampan går rakt av i din hand. Du slår ned i midjedjupt vatten med ett dånande plask som ekar mellan de låga stenvalven. Kylan och smällen tar andan ur dig, och längre in i kryptan tystnar en röst mitt i en mening.",
+      "effekter": {
+        "fatigue": 1,
+        "clumsy_kaos": 1
+      },
+      "val": [
+        {
+          "text": "Ta dig upp på fötter och möt det som väntar i huvudkammaren",
+          "goto": 53
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "titel": "Gravitationsvågen",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:00",
+      "kartpunkt": "krypta",
+      "text": "När du stiger in över den gamla romerska golvmosaiken skälver vattnet som av en djup åskknall. Regnvattnet som sipprar ned från valven stannar plötsligt i luften likt tusen små glaspärlor — och stiger sakta uppåt i tunna trådar mot taket. Oceanen av mörk materia försöker läka, men något håller såret spänt som en bågsträng.",
+      "val": [
+        {
+          "text": "Pressa dig vidare mot altaret i kammarens mitt",
+          "goto": 55
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "titel": "Skuggdykarens lapp",
+      "plats": "Kryptan under S:t Jude · Altarnischen",
+      "tid": "15 juni 1215 · Kl. 02:05",
+      "kartpunkt": "krypta",
+      "text": "Inkilad i en torr fog bakom det romerska altaret finner du ett vikt blad av supertunn metallfolie — helt omöjligt på 1200-talet. I det svaga havsgröna skenet läser du en kort, etsad koordinatorad:\n\n> *KRUSNING 01: FÖRANKRAD. NÄSTA SÅR: 31°12'N 29°54'E · ALEXANDRIA · 48 F.KR. — HAVET SKALL MINNAS OSS.*\n\nDu stoppar snabbt metallfolien i innerfickan. Pelagos hade rätt — de sex krusningarna är en koordinerad attack mot själva tidshavet.",
+      "effekter": {
+        "dykloggsmarke": [
+          "SKUGGDYKARENS_SPÅR",
+          "FRÄMMANDE_SIGNATUR"
+        ],
+        "ge_foremal": "Skuggdykarens lapp",
+        "ge_ledtrad": {
+          "id": "alexandria_koordinater",
+          "rubrik": "Koordinater: Alexandria 48 f.Kr.",
+          "plats": "Kryptan under S:t Jude",
+          "text": "Skuggdykarens nästa krusning är förberedd i Alexandria år 48 f.Kr. (Dyk II)."
+        }
+      },
+      "val": [
+        {
+          "text": "Vänd dig mot bronsresonatorn i kammarens mitt",
+          "goto": 55
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "titel": "Den översvämmade kryptan",
+      "plats": "Kryptan under S:t Jude · Huvudkammaren",
+      "tid": "15 juni 1215 · Kl. 02:00",
+      "kartpunkt": "krypta",
+      "text": "Kammaren under klostret är äldre än både normanderna och saxarna — ett tusenårigt romerskt badvalv nu fyllt med knädjupt, svart vatten. Mitt på ett halvt nedsänkt stenaltare står **Bronsresonatorn**: en handstor, omöjligt bearbetad cylinder av mörk brons omgiven av tre roterande ringar som avger ett svalt, havsgrönt sken. Varje sekund slår en synlig krusning ut över vattnet och fryser fallande droppar i luften.\n\nOch du är inte ensam. En högväxt gestalt i regnvåt grå kappa och en gammal, repad **dykarhjälm i ärgad koppar** hängande över axeln står böjd över altaret. När vattnet skvalpar kring dina stövlar vänder sig **Skuggdykaren** blixtsnabbt om — och i samma ögonblick hörs fackelrop och klirrande järn från klostertrappan bakom dig: Sir Guy de Varenne har anlänt före gryningen!",
+      "val": [
+        {
+          "text": "Utmana Skuggdykaren med skarp blick och kräv att få veta vem som håller krusningarna öppna",
+          "goto": 56
+        },
+        {
+          "text": "Utnyttja förvirringen när knektarnas facklor närmar sig och sök efter spår vid altarnischen",
+          "goto": 52
+        },
+        {
+          "text": "Rusa rakt mot Bronsresonatorn innan Skuggdykaren hinner låsa frekvensen",
+          "goto": 57
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "titel": "Skuggdykaren vid altaret",
+      "plats": "Kryptan under S:t Jude · Pelargången",
+      "tid": "15 juni 1215 · Kl. 02:00",
+      "kartpunkt": "krypta",
+      "text": "Osedd bakom en romersk tegelpelare iakttar du scenen i kammarens mitt. På stenaltaret står **Bronsresonatorn** — en handstor, pulserande bronscylinder vars tre ringar snurrar utan synlig kraft och får vattnet runt om att sjunga och lyfta sig i små svävande droppar.\n\nFramför altaret står en främmande **Dykare i grå kappa** med en repad kopparhjälm över axeln. Personen sticker just in ett tunt metallblad i en torr nisch bakom altaret och mumlar på din egen framtida dialekt: *”Första ankaret håller. Nu väntar Alexandria.”*\n\nJust då skär fackelsken ned genom benhustrappan — Sir Guy de Varenne och hans knektar kliver ned i vattnet med dragna svärd! Skuggdykaren rycker till och drar en egen ankarboj ur bältet för att fly upp i oceanen.",
+      "val": [
+        {
+          "text": "Smyg fram till altarnischen, knip metallfolien och granska resonatorn medan knektarna distraherar Skuggdykaren",
+          "goto": 52
+        },
+        {
+          "text": "Kliv fram och ställ dig mellan Skuggdykaren och resonatorn",
+          "goto": 56
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "titel": "Kaos under valven",
+      "plats": "Kryptan under S:t Jude · Altaret",
+      "tid": "15 juni 1215 · Kl. 02:10",
+      "kartpunkt": "krypta",
+      "text": "Facklor fräser över det svarta vattnet när **Sir Guy de Varenne** och tre knektar störtar ned från trappan. ”Där är kättarna! Grip dem — och ta den sjungande reliken!”\n\nSkuggdykaren möter din blick ett enda ögonblick, med en kall, sorgsen beslutsamhet. ”Pelagos förstår ingenting”, ropar denne genom bruset. ”Oceanen får inte radera allt vi varit! Försegla den här om du kan — vi ses i Alexandria!”\n\nEn blixt av tät mörk materia slår ihop kring Skuggdykaren. Med ett dovt sug som när vatten dras upp mot molnen försvinner gestalten ur 1215 — men lämnar **Bronsresonatorn** vidöppen och överhettad på altaret! Kammaren skakar, vattnet kokar kallt, och Sir Guys knektar vadar rakt mot dig.",
+      "val": [
+        {
+          "text": "Försegla Bronsresonatorn vetenskapligt genom att bryta motfas-ringen",
+          "notis": "Svårt prov · LOG (Svårighet 12) + Kaostärning · Bonus för Fysiker, Matematiker, Tekniker",
+          "prov": {
+            "rubrik": "Försegla Krusning 01 (Vetenskap)",
+            "beskrivning": "Du vrider resonatorns ringar mot fältet för att kollapsa mörk materia-såret rent.",
+            "trait": "LOG",
+            "svarighet": 12,
+            "kaos": true,
+            "aspekt_bonus": [
+              "fysiker",
+              "matematiker",
+              "tekniker"
+            ],
+            "foremal_bonus": "Mörk materia-ampull (kalibrering)",
+            "lyckad_goto": 60,
+            "misslyckad_goto": 62,
+            "lyckad_notis": "Ringarna stannar med en ren ton — krusningen drar ihop sig och läker!",
+            "misslyckad_notis": "En energipuls kastar dig bakåt i vattnet medan resonatorn tjuter högre."
+          }
+        },
+        {
+          "text": "Känn oceanens ström med rent psyke och styr tillbaka droppen in i jämvikt",
+          "notis": "Svårt prov · PSY (Svårighet 12) + Kaostärning · Bonus för Mystiker, Psykolog",
+          "prov": {
+            "rubrik": "Försegla Krusning 01 (Intuition)",
+            "beskrivning": "Du sluter ögonen mot facklorna och lyssnar till havets egen rytm bakom bruset.",
+            "trait": "PSY",
+            "svarighet": 12,
+            "kaos": true,
+            "aspekt_bonus": [
+              "mystiker",
+              "psykolog"
+            ],
+            "foremal_bonus": "Krusningskompass",
+            "lyckad_goto": 60,
+            "misslyckad_goto": 62,
+            "lyckad_notis": "De svävande regndropparna faller åter mot vattnet — tidslinjen läker!",
+            "misslyckad_notis": "Trycket i kryptan slår rakt in i ditt sinne och tvingar dig på knä."
+          }
+        },
+        {
+          "text": "Slå sönder resonansringarna med ren kraft och bärga kärnan i din väska",
+          "notis": "Svårt prov · FYS (Svårighet 12) + Kaostärning · Bonus för Säkerhet",
+          "prov": {
+            "rubrik": "Krossa resonansringarna",
+            "beskrivning": "Du drämmer till den yttersta ringen mitt i vattensprutet medan knektarna närmar sig.",
+            "trait": "FYS",
+            "svarighet": 12,
+            "kaos": true,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "foremal_bonus": "Marens smidda kofot",
+            "lyckad_goto": 61,
+            "misslyckad_goto": 62,
+            "lyckad_notis": "Yttre ringen spricker, ljuset slocknar och du rycker åt dig den tystnade cylindern!",
+            "misslyckad_notis": "Slaget viker av i den tunga gravitationen och knektarna hinner nästan ikapp."
+          }
+        },
+        {
+          "text": "Hejde Sir Guy och hans knektar med ett blixtsnabbt retoriskt utspel medan du stänger cylindern",
+          "notis": "Svårt prov · KOM (Svårighet 12) + Kaostärning · Bonus för Kommunikatör, Politiker, Historiker, Antropolog",
+          "prov": {
+            "rubrik": "Hejde fogden och stäng krusningen",
+            "beskrivning": "Du ropar att kättaren nyss försvunnit i rök och att bara du kan binda den heliga skriften i vattnet!",
+            "trait": "KOM",
+            "svarighet": 12,
+            "kaos": true,
+            "aspekt_bonus": [
+              "kommunikator",
+              "politiker",
+              "historiker",
+              "antropolog"
+            ],
+            "lyckad_goto": 60,
+            "misslyckad_goto": 62,
+            "lyckad_notis": "Sir Guy och hans skräckslagna knektar hejdar sig i vördnad — du får de sekunder du behöver!",
+            "misslyckad_notis": "Sir Guy ryter 'Lögner!' och beordrar sina män framåt."
+          }
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "titel": "Öga mot öga med Skuggdykaren",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:05",
+      "kartpunkt": "krypta",
+      "text": "Skuggdykaren ryggar ett steg men höjer inga vapen. I det havsgröna ljuset ser du ett slitet, målmedvetet ansikte — en människa som bär ärr efter dussintals djupa dyk. ”Så Pelagos skickade till slut en lydig Dykare”, säger rösten bittert. ”Ni tror att det räcker att titta på när oceanen slukar hela årtusenden. Men sex öppna krusningar kan binda samman tidshavet så att ingenting någonsin går förlorat igen!”\n\nKnektarnas facklor kastar långa skuggor nedför trappan bakom dig. Skuggdykaren ler svalt och aktiverar sin ankarboj — men i flykten halkar en liten metallfolie ur dennes rockficka och landar på det torra altaret.",
+      "val": [
+        {
+          "text": "Ryck åt dig metallfolien och kasta dig mot Bronsresonatorn!",
+          "goto": 52
+        },
+        {
+          "text": "Lämna lappen och försök omedelbart stänga Bronsresonatorn innan knektarna når fram",
+          "goto": 55
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "titel": "Kamp vid stenaltaret",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:05",
+      "kartpunkt": "krypta",
+      "text": "Du kastar dig genom vattnet mot altaret. Skuggdykaren parerar med oväntad kraft, sliter loss en liten sändarmodul och kliver in i en virvel av kondenserad mörk materia just som Sir Guys knektar stormar ned i kammaren! En liten metallfolie singlar ned vid altarets fot i suget efter uppstigningen.",
+      "effekter": {
+        "fatigue": 1
+      },
+      "val": [
+        {
+          "text": "Knip metallfolien och vänd dig mot den pulserande resonatorn",
+          "goto": 52
+        },
+        {
+          "text": "Gå rakt på Bronsresonatorn innan kammaren kollapsar",
+          "goto": 55
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "titel": "Resonatorns sista motstånd",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:15",
+      "kartpunkt": "krypta",
+      "text": "Du har en enda chans kvar innan mörk materia-virveln sliter sönder ditt eget ankarfäste. Sir Guys närmaste knekt halkar på de våta stenarna tre steg ifrån dig, medan Broder Aldric dyker upp i trappöppningen med en fackla och skriker: *”Ta flodslussen — jag håller dörren!”*",
+      "val": [
+        {
+          "text": "Gör ett sista desperat försök att kväva resonatorn med teknisk precision (eller ren tur!)",
+          "notis": "TEK-prov (Svårighet 11) · Tips: Chansslag eller Tur kan avgöra!",
+          "prov": {
+            "rubrik": "Sista chansen vid Krusning 01",
+            "beskrivning": "Du tvingar de snurrande bronsringarna i låsläge mitt i tryckvågen.",
+            "trait": "TEK",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "tekniker",
+              "fysiker",
+              "matematiker"
+            ],
+            "lyckad_goto": 61,
+            "misslyckad_goto": 74,
+            "lyckad_notis": "Ringarna hakar i varandra med en sprakande gnista — ljuset dör!",
+            "misslyckad_notis": "Cylindern brister i ett bländande mörker som slukar hela kammaren."
+          }
+        },
+        {
+          "text": "Ryck loss resonatorn med våld och släng ned den i slussens djupaste brunn så vattnet dränker pulsen",
+          "notis": "KRE-prov (Svårighet 11)",
+          "prov": {
+            "rubrik": "Dränk resonansen",
+            "beskrivning": "Du kastar cylindern ned i djupvattnet bakom gallret och flyr mot natten.",
+            "trait": "KRE",
+            "svarighet": 11,
+            "aspekt_bonus": [
+              "sakerhet",
+              "lakare"
+            ],
+            "lyckad_goto": 63,
+            "misslyckad_goto": 74,
+            "lyckad_notis": "Vattnet dämpar tonen — krusningen sluter sig ojämnt men stannar!",
+            "misslyckad_notis": "Pulsen slår tillbaka innan du hinner släppa greppet."
+          }
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "titel": "Aldrics löfte vid benhuset",
+      "plats": "Klostret S:t Jude · Utgången",
+      "tid": "15 juni 1215 · Kl. 02:25",
+      "kartpunkt": "kloster",
+      "text": "Ute i regnet på klostrets baksida hinner Broder Aldric ikapp dig, genomblöt och andfådd. Han tittar ned på den tystnade Bronsresonatorn i dina händer och nickar högtidligt.\n\n”Jag skall se till att abboten murar igen de gamla romerska valven i morgon bitti”, lovar han. ”Och jag skriver inte en rad om er i klostrets krönika. Gå tillbaka dit ni hör hemma, resenär — och läka resten av ert hav.”",
+      "effekter": {
+        "dykloggsmarke": "KRUSNING_01_FÖRSEGLAD"
+      },
+      "val": [
+        {
+          "text": "Tacka Broder Aldric och skynda längs floden mot videhultet för uppstigning",
+          "goto": 67
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "titel": "Krusning 01 sluter sig",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:18",
+      "kartpunkt": "krypta",
+      "text": "En klar, djup klockton går genom stenvalven och dör sedan ut i fullständig stillhet. De tusentals svävande regndropparna faller på en gång som ett stilla sommarregn ned i det svarta vattnet. Det havsgröna skenet slocknar. På altaret ligger **Bronsresonatorn** kall och stum — och i din ficka slår kronometern om till lugnt, grönt ljus: **KRUSNING 01 FÖRSEGLAD**.\n\nSir Guys knektar stannar förlamade av vördnad och skräck i trappan. Du rycker åt dig den tystnade bronscylindern och kastar dig ut mot flodslussen innan Sir Guy hinner samla sina män.",
+      "effekter": {
+        "dykloggsmarke": "KRUSNING_01_FÖRSEGLAD",
+        "ge_foremal": "Bronsresonatorn (Krusning 01)"
+      },
+      "val": [
+        {
+          "text": "Möt Broder Aldric vid klostrets bakport innan du flyr mot videhultet",
+          "notis": "Kräver märket ALDRICS ALLIERAD",
+          "krav": {
+            "marke": "ALDRICS_ALLIERAD"
+          },
+          "goto": 59
+        },
+        {
+          "text": "Vada ut genom flodslussen och spring längs stranden mot videhultet",
+          "goto": 66
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "titel": "Tystnad efter stormen",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:20",
+      "kartpunkt": "krypta",
+      "text": "Den yttersta bronsringen brister med ett skarpt knäpp. En kall bris sveper genom kammaren när mörk materia-oceanen omedelbart sluter sig kring 1215 års skadade punkt. Du fångar upp den spruckna **Bronsresonatorn** innan den rullar i vattnet, parerar en famlande knekt i mörkret och störtar ut genom den vattenfyllda slussgången.",
+      "effekter": {
+        "dykloggsmarke": "KRUSNING_01_FÖRSEGLAD",
+        "ge_foremal": "Bronsresonatorn (Krusning 01)"
+      },
+      "val": [
+        {
+          "text": "Skynda längs flodstranden tillbaka mot videhultet och din dykardräkt",
+          "goto": 66
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "titel": "Rekyl i mörk materia",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:12",
+      "kartpunkt": "krypta",
+      "text": "En isande tryckvåg slår ut från resonatorn och slungar dig halvvägs mot pelaren. Kylan tränger rakt in i märgen och dina krafter sinar — men krusningen är fortfarande bara sekunder från att antingen stängas eller brista helt!",
+      "effekter": {
+        "fatigue": 1
+      },
+      "val": [
+        {
+          "text": "Kämpa dig tillbaka till altaret för ett sista avgörande försök",
+          "goto": 58
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "titel": "En skör försegling",
+      "plats": "Flodstranden vid S:t Jude",
+      "tid": "15 juni 1215 · Kl. 02:25",
+      "kartpunkt": "krypta",
+      "text": "Cylindern sjunker djupt ned i slussens mörka dy, och det strömmande vattnet bryter dess resonans. Det havsgröna ljuset flämtar och dör — men på din kronometer blinkar en bärnstensfärgad varning: krusningen är kvävd, inte helt utplånad, och själva artefakten ligger kvar i 1215 års lera. Ändå lever du, och fönstret för uppstigning öppnar sig snart borta i videhultet.",
+      "effekter": {
+        "dykloggsmarke": "KRUSNING_01_KOMPROMISSAD"
+      },
+      "val": [
+        {
+          "text": "Spring tillbaka längs flodstranden mot din gömda dykardräkt",
+          "goto": 68
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "titel": "Förföljelse längs flodbrinken",
+      "plats": "Stranden mellan S:t Jude och Wychford",
+      "tid": "15 juni 1215 · Kl. 03:15",
+      "kartpunkt": "smedja",
+      "text": "Rop och galopperande hovar hörs längs landsvägen — Sir Guys ryttare söker av stränderna med bloss! Samtidigt vibrerar din kronometer mot bröstet: **T−00:15:00 till ankarfönstret**. Hinner du inte in i dykardräkten i videhultet inom femton minuter stängs porten till din egen tid.",
+      "val": [
+        {
+          "text": "Kasta dig fram genom den täta vassen och håll maxtempo mot videhultet",
+          "notis": "FYS-prov (Svårighet 10)",
+          "prov": {
+            "rubrik": "Kapplöpning mot ankarfönstret",
+            "beskrivning": "Regnvåt lera, mörka trädrötter och fackelsken bara hundra meter bakom dig.",
+            "trait": "FYS",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "sakerhet"
+            ],
+            "lyckad_goto": 67,
+            "misslyckad_goto": 65,
+            "lyckad_notis": "Du når alstubben i videhultet med minuter till godo!",
+            "misslyckad_notis": "Du snubblar i vassen och förlorar dyrbara minuter."
+          }
+        },
+        {
+          "text": "Lura bort ryttarna med en smart skenmanöver genom Marens kvarndamm",
+          "notis": "KRE-prov (Svårighet 10) · Bonus för Säkerhet, Kommunikatör, Antropolog",
+          "prov": {
+            "rubrik": "Skaka av ryttarna vid kvarndammen",
+            "beskrivning": "Du släpper en tom roddbåt i strömmen så facklorna vänder nedströms.",
+            "trait": "KRE",
+            "svarighet": 10,
+            "aspekt_bonus": [
+              "sakerhet",
+              "kommunikator",
+              "antropolog"
+            ],
+            "lyckad_goto": 67,
+            "misslyckad_goto": 65,
+            "lyckad_notis": "Ryttarna jagar den tomma ekan — vägen till videhultet ligger fri!",
+            "misslyckad_notis": "Båten hakar fast i en gren och en ryttare skymtar din skugga."
+          }
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "titel": "Sista minuterna i videhultet",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "15 juni 1215 · Kl. 03:28",
+      "kartpunkt": "ankarplats",
+      "text": "Helt andfådd kastar du dig ned vid alstubben, river bort mossan och kränger på dig den tunga dykardräkten med stela fingrar. Kronometern tjuter tyst: bara **två minuter** kvar innan fönstret stängs! En enda slarvigt låst hjälmventil nu — och uppstigningen avbryts.",
+      "val": [
+        {
+          "text": "Skruva fast kopparhjälmen och utlös ankarbojen under extrem tidspress",
+          "notis": "Svårt prov · TEK (Svårighet 10) + Kaostärning",
+          "prov": {
+            "rubrik": "Nöduppstigning",
+            "beskrivning": "Tätningsringar, tryckventil och ankarbojens tändsprint i beckmörker.",
+            "trait": "TEK",
+            "svarighet": 10,
+            "kaos": true,
+            "aspekt_bonus": [
+              "tekniker",
+              "fysiker"
+            ],
+            "lyckad_goto": 70,
+            "misslyckad_goto": 72,
+            "lyckad_notis": "Ventilen klickar i lås på sista sekunden — droppen lyfter dig mot molnen!",
+            "misslyckad_notis": "Tändsprinten kärvar just som kronometerns sken slocknar."
+          }
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "titel": "Mot ankarplatsen före gryningen",
+      "plats": "Flodstranden vid Wychford",
+      "tid": "15 juni 1215 · Kl. 03:00",
+      "kartpunkt": "smedja",
+      "text": "Regnet lättar äntligen över floden Ouse, och längst borta i öster syns en blek strimma av junigryning. Den sjungande tonen i bröstet är helt borta — tidslinjen kring 1215 andas lugnt igen. Bara sträckan tillbaka till videhultet och din gömda dykardräkt återstår.",
+      "val": [
+        {
+          "text": "Fortsätt försiktigt längs strandbrinken mot videhultet",
+          "goto": 64
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "titel": "Uppstigning mot molnen",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "15 juni 1215 · Gryning",
+      "kartpunkt": "ankarplats",
+      "text": "Du når den urholkade alstubben i god tid. Dykardräkten sitter som en rustning mot gravitationen när du spänner fast blybältet, säkrar Bronsresonatorn i lådan vid höften och skruvar på den tunga kopparhjälmen. Genom gallret ser du 1215 års våta skog en sista gång — fåglarna har börjat sjunga inför en morgon då historia skall skrivas vid Runnymede.\n\nDu drar ut sprinten på **Ankarbojen**. Vattnet omkring dina stövlar förvandlas till tät, stigande dimma. Precis som havsvatten stiger till moln dras din droppe upp ur 1200-talet, medan oceanen bakom dig sluter sig mjukt och utan ärr.",
+      "val": [
+        {
+          "text": "Öppna ögonen i Pelagos djuphall (Med fullt bevis om Alexandria)",
+          "notis": "Kräver märket SKUGGDYKARENS SPÅR",
+          "krav": {
+            "marke": "SKUGGDYKARENS_SPÅR"
+          },
+          "goto": 75
+        },
+        {
+          "text": "Öppna ögonen i Pelagos djuphall (Med Broder Aldrics tysta pakt)",
+          "notis": "Kräver märket ALDRICS ALLIERAD",
+          "krav": {
+            "marke": "ALDRICS_ALLIERAD"
+          },
+          "goto": 71
+        },
+        {
+          "text": "Stig upp till Ankarstationen Pelagos",
+          "goto": 69
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "titel": "Brådskande reträtt i gryningen",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "15 juni 1215 · Gryning",
+      "kartpunkt": "ankarplats",
+      "text": "Med andan i halsen når du alstubben, kränger på dig dräkten och utlöser ankarbojen just som facklor skymtar borta vid stenbron. Trycket kramar din bröstplåt när mörk materia-oceanen lyfter dig tillbaka ur 1215.",
+      "val": [
+        {
+          "text": "Återvänd till Pelagos djuphall",
+          "goto": 70
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "titel": "Ren uppstigning till Pelagos",
+      "plats": "Ankarstationen Pelagos · Djuphall 4",
+      "tid": "Hemmaera · Efter Dyk I",
+      "kartpunkt": "ankarplats",
+      "slut": true,
+      "slut_typ": "seger",
+      "text": "Dykklockans golv stelnar under dina stövlar. Tekniker skyndar fram och skruvar av din kopparhjälm medan kall, torr luft från Pelagos strömmar in i lungorna. På den stora hydrografiska tavlan framför dig tonar det koralröda larmet över **1215 · England** långsamt ned till lugnt havsgrönt: **KRUSNING 01 LÄKT**.\n\nDu lägger den tystnade Bronsresonatorn på fysikernas stålbord. I en avlägsen framtid har din insats hållit medeltidens kapitel helt — men fem andra krusningar blinkar ännu skarpt över oceanen. Efter vila i din egen tid — när all Utmattning släppt och dina två Tur-tärningar återställts — väntar nästa dyk: **48 f.Kr. · Alexandria**."
+    },
+    {
+      "id": 70,
+      "titel": "Krusningen sluten i sista sekunden",
+      "plats": "Ankarstationen Pelagos · Sjukstugan",
+      "tid": "Hemmaera · Efter Dyk I",
+      "kartpunkt": "ankarplats",
+      "slut": true,
+      "slut_typ": "seger",
+      "text": "Du vaknar i Pelagos ljusa vilokammare med en filt över axlarna och svag smak av salt i munnen. Teknikern ler lättat vid din sängkant. ”Du klarade dig tillbaka med sekunder till godo. 1215 års tidslinje har slutit sig — även om sensorerna fortfarande ser ett svagt ärr där cylindern sjönk.”\n\nDin Utmattning får läka här i din egen tid och din Tur återställs inför nästa uppdrag. Det var ett dyrt, dramatiskt första dyk — men nu vet Ankarstationen att ni inte är ensamma i oceanen. Nästa larm ropar redan från **Alexandria, år 48 f.Kr.**"
+    },
+    {
+      "id": 71,
+      "titel": "Pakten med Broder Aldric",
+      "plats": "Ankarstationen Pelagos · Djuphall 4",
+      "tid": "Hemmaera · Efter Dyk I",
+      "kartpunkt": "ankarplats",
+      "slut": true,
+      "slut_typ": "seger",
+      "text": "När kopparhjälmen lyfts av dina axlar i Pelagos djuphall lyser tavlan redan lugnt grönt över 1215 års England. Historikerna bläddrar häpet i arkivet: klostret S:t Judes krönika från juni 1215 nämner inte ett ord om sjungande brons eller främmande dykare — bara att de gamla romerska källarvalven murades igen *”till vattnets och tidens frid”*, signerat av skrivarmunken **Broder Aldric**.\n\nDu har inte bara förseglat **Krusning 01**, utan lämnat tidslinjen helt utan ärr. Vila ut i din egen tid — fem krusningar återstår, och nästa öppnas i det brinnande **Alexandria, 48 f.Kr.**"
+    },
+    {
+      "id": 72,
+      "titel": "Tidens fånge",
+      "plats": "Videhultet öster om Wychford",
+      "tid": "15 juni 1215 · Gryning",
+      "kartpunkt": "ankarplats",
+      "slut": true,
+      "slut_typ": "misslyckad",
+      "text": "Kronometerns sken slocknar med ett lågt klick. Ankarfönstret till Pelagos har stängts. Runt dig vaknar 1215 års England i blekt morgonljus — kyrkklockorna i Wychford ringer in en vanlig junidag, och längre söderut rider baroner mot Runnymede.\n\nDu skruvar sakta av kopparhjälmen och gömmer dykardräkten ännu djupare under alrötterna. Kanske skickar Ankarstationen en räddningsdykare om en vecka — eller om ett år. Tills dess måste du leva som en människa av 1200-talet. Ditt dyk slutar här."
+    },
+    {
+      "id": 73,
+      "titel": "I fogdens fängelsehåla",
+      "plats": "Wychfords borg · Fängelsevalvet",
+      "tid": "15 juni 1215 · Gryning",
+      "kartpunkt": "borg",
+      "slut": true,
+      "slut_typ": "misslyckad",
+      "text": "Tunga järnbojor slår ihop kring dina handleder. När Sir Guys knektar tömmer dina fickor och hittar mässingskronometern stirrar de på visarna som om det vore ren trolldom. I borgens fuktiga källare hör du ankarfönstret passera obemärkt medan regnet trummar ovanför murarna.\n\nUtan din försegling fortsätter Krusning 01 att vibrera nere i S:t Judes krypta. Ankarstationen Pelagos tvingas skicka en ny Dykare i ditt ställe."
+    },
+    {
+      "id": 74,
+      "titel": "Slukad av krusningen",
+      "plats": "Kryptan under S:t Jude",
+      "tid": "Tidpunkt: Okänd",
+      "kartpunkt": "krypta",
+      "slut": true,
+      "slut_typ": "misslyckad",
+      "text": "Bronsresonatorn brister i ett ljudlöst blixtsken av mörk materia. Vattnet kring dina fötter lyfter sig i en tät vägg och sliter loss ditt ankarfäste från både 1215 och Pelagos. Du faller som en vilsen droppe genom ett ändlöst, grått hav utan stränder — fångad mellan epokerna tills en annan Dykare förseglar såret."
+    },
+    {
+      "id": 75,
+      "titel": "Epilog: Skuggdykarens spår mot Alexandria",
+      "plats": "Ankarstationen Pelagos · Stora Sjökortshallen",
+      "tid": "Hemmaera · Efter Dyk I (Fullständig seger)",
+      "kartpunkt": "ankarplats",
+      "slut": true,
+      "slut_typ": "seger",
+      "text": "Tystnaden i Pelagos djuphall är total när du lägger både den tystnade **Bronsresonatorn** och **Skuggdykarens metallfolie** på det belysta glasbordet. Över 1215 års England har det koralröda larmet slocknat helt: **KRUSNING 01 ÄR RENT FÖRSEGLAD**.\n\nChefshistorikern böjer sig över metallfolien och läser koordinaterna högt: *”31°12'N 29°54'E · 48 f.Kr. — Alexandria, just den natt då hamnen och delar av Stora biblioteket står i brand.”* Fysikern vid hennes sida bleknar. *”Om någon använder sex öppna krusningar för att låsa oceanen, kommer hela kretsloppet mellan tidshav och moln att frysa.”*\n\nPå sjökortet framför er glöder **Krusning 02** i bronsguld över Medelhavet. Du har bevisat vad en Dykare förmår, och när din Utmattning läkt och dina **2T6 Tur** återställts väntar ditt nästa stora dyk: **Dyk II · Bronsförmörkelsen**."
+    }
+  ]
+}

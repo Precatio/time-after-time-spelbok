@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07111b"/>
+      <stop offset="48%" stop-color="#123044"/>
+      <stop offset="100%" stop-color="#050b12"/>
+    </linearGradient>
+    <radialGradient id="portal6" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#72f0ec" stop-opacity="0.65"/>
+      <stop offset="42%" stop-color="#2c7a88" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#07111b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky6)"/>
+  <rect width="600" height="800" fill="url(#portal6)"/>
+  <!-- Pelagos Bathysphere Portal Rings -->
+  <g transform="translate(300 350)" fill="none">
+    <circle r="215" stroke="#d4a650" stroke-width="3" stroke-opacity="0.65"/>
+    <circle r="175" stroke="#6ee9e4" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="12 8"/>
+    <circle r="132" stroke="#d4a650" stroke-width="4"/>
+    <circle r="86" stroke="#8df7f3" stroke-width="2" stroke-opacity="0.8"/>
+    <circle r="34" fill="#8df7f3" fill-opacity="0.35"/>
+  </g>
+  <!-- Horizon & dark matter ocean -->
+  <line x1="0" y1="575" x2="600" y2="575" stroke="#72f0ec" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="575" width="600" height="225" fill="#060f18" fill-opacity="0.88"/>
+  <g fill="none" stroke="#72f0ec" stroke-opacity="0.35">
+    <ellipse cx="300" cy="635" rx="250" ry="26"/>
+    <ellipse cx="300" cy="670" rx="180" ry="18"/>
+    <ellipse cx="300" cy="705" rx="115" ry="11"/>
+    <ellipse cx="300" cy="735" rx="60" ry="6"/>
+  </g>
+  <!-- Lone diver silhouette on deck -->
+  <g fill="#0c1b28" stroke="#d4a650" stroke-width="1.5">
+    <circle cx="300" cy="532" r="14"/>
+    <path d="M286 550 L314 550 L320 605 L280 605 Z"/>
+  </g>
+</svg>

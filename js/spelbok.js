@@ -1,0 +1,1263 @@
+/**
+ * spelbok.js
+ * Huvudmotor för TIME AFTER TIME — Interaktiv tidsresespelbok.
+ * Hanterar seriehylla, prolog, Dykarskapare (11 Aspekter, 20p/8 Traits, 99 Drag),
+ * paragrafnavigering, interaktiva tärningsutmaningar, tidskarta, fältbok,
+ * bokmärken/sparfil och modernt ljust/mörkt tema.
+ */
+
+const Spelbok = (() => {
+
+  let aktivBokId = 'bok1';
+  let reglerBas = null;
+  let bokMeta = null;
+  let allaParagrafer = [];
+  let aktuellParagraf = null;
+  let spelState = { paragrafId: 1, besokta: [] };
+
+  // Skaparvy-state
+  let valdAspektId = 'historiker';
+  let traitPoang = {};
+  let valdaDragNr = [];
+
+  const UNLOCK_KEY = 'tat_avklarade_bocker';
+  const ADMIN_KEY  = 'tat_admin_mode';
+  const THEME_KEY  = 'tat_color_scheme';
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatInline(text) {
+    return esc(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+
+  function visaToast(msg, typ = 'teal') {
+    const el = document.getElementById('toast-global');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = `toast show ${typ}`;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = 'toast'; }, 3400);
+  }
+
+  // ============================================================
+  // MODERN DARK MODE TOGGLE (color-scheme meta + revert-to-system)
+  // ============================================================
+  function getSystemScheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function getRenderedScheme() {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === 'dark') return stored;
+    } catch (e) {}
+    return getSystemScheme();
+  }
+
+  function applyThemeMeta(storedVal) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.content = (storedVal === 'light' || storedVal === 'dark') ? storedVal : 'light dark';
+    uppdateraTemaKnappar();
+  }
+
+  function toggleTheme() {
+    const current = getRenderedScheme();
+    const target = current === 'dark' ? 'light' : 'dark';
+    const sys = getSystemScheme();
+    try {
+      if (target === sys) {
+        localStorage.removeItem(THEME_KEY);
+        applyThemeMeta(null);
+        visaToast(`Läsläge: Följer systemet (${target === 'dark' ? 'Mörkt djupdyk' : 'Ljust arkiv'})`, 'teal');
+      } else {
+        localStorage.setItem(THEME_KEY, target);
+        applyThemeMeta(target);
+        visaToast(`Läsläge: ${target === 'dark' ? 'Mörkt djupdyk' : 'Ljust arkiv'}`, 'teal');
+      }
+    } catch (e) {
+      applyThemeMeta(target);
+    }
+  }
+
+  function uppdateraTemaKnappar() {
+    const cur = getRenderedScheme();
+    const label = cur === 'dark' ? '☀ Ljust arkiv' : '☾ Djupdyk';
+    ['btn-theme-toggle-home', 'btn-theme-toggle-sid'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.textContent = label;
+    });
+  }
+
+  // ============================================================
+  // SAFARI FALLBACK FÖR <dialog closedby="any">
+  // ============================================================
+  function initDialogFallbacks() {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!inside) dialog.close();
+      });
+    });
+  }
+
+  // ============================================================
+  // ADMIN-LÄGE & UPPLÅSNING
+  // ============================================================
+  function hamtaAvklaradeBocker() {
+    try {
+      const raw = localStorage.getItem(UNLOCK_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function markeraBokAvklarad(bokId) {
+    const arr = hamtaAvklaradeBocker();
+    if (!arr.includes(bokId)) {
+      arr.push(bokId);
+      localStorage.setItem(UNLOCK_KEY, JSON.stringify(arr));
+      return true;
+    }
+    return false;
+  }
+
+  function arAdminLage() {
+    try { return localStorage.getItem(ADMIN_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function sattAdminLage(aktiv, visaNotis = true) {
+    try {
+      if (aktiv) localStorage.setItem(ADMIN_KEY, '1');
+      else localStorage.removeItem(ADMIN_KEY);
+    } catch (e) {}
+    renderaBokhylla();
+    if (visaNotis) {
+      visaToast(aktiv ? 'Admin-läge aktiverat — alla sex dyk är synliga.' : 'Admin-läge avstängt.', 'brass');
+    }
+  }
+
+  function initAdminLage() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') localStorage.setItem(ADMIN_KEY, '1');
+      else if (params.get('admin') === '0') localStorage.removeItem(ADMIN_KEY);
+    } catch (e) {}
+
+    const titel = document.querySelector('#page-titel .title-main');
+    if (titel) {
+      let klick = 0;
+      let timer = null;
+      titel.style.cursor = 'pointer';
+      titel.addEventListener('click', () => {
+        klick += 1;
+        clearTimeout(timer);
+        if (klick >= 3) {
+          klick = 0;
+          sattAdminLage(!arAdminLage(), true);
+        } else {
+          timer = setTimeout(() => { klick = 0; }, 900);
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!e.shiftKey || e.key.toLowerCase() !== 'a') return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (!document.getElementById('page-titel')?.classList.contains('active')) return;
+      e.preventDefault();
+      sattAdminLage(!arAdminLage(), true);
+    });
+  }
+
+  function hamtaSparadBokInfo(bokId) {
+    try {
+      const dRaw = localStorage.getItem(`tat_${bokId}_diver`);
+      const sRaw = localStorage.getItem(`tat_${bokId}_state`);
+      if (!dRaw || !sRaw) return null;
+      const d = JSON.parse(dRaw);
+      const s = JSON.parse(sRaw);
+      if (d && s && s.paragrafId) return { namn: d.namn, aspekt: d.aspektNamn, paragrafId: s.paragrafId };
+    } catch (e) {}
+    return null;
+  }
+
+  function arBokUpplast(bok) {
+    if (arAdminLage()) return true;
+    if (!bok.spelbar) return false;
+    if (!bok.kraver) return true;
+    return hamtaAvklaradeBocker().includes(bok.kraver);
+  }
+
+  function renderaBokhylla() {
+    const grid = document.getElementById('book-shelf-grid');
+    if (!grid || !reglerBas?.serie_bocker) return;
+    const avklarade = hamtaAvklaradeBocker();
+    const admin = arAdminLage();
+
+    let adminBar = document.getElementById('admin-mode-bar');
+    if (admin) {
+      if (!adminBar) {
+        adminBar = document.createElement('div');
+        adminBar.id = 'admin-mode-bar';
+        adminBar.className = 'admin-mode-bar';
+        grid.parentElement?.insertBefore(adminBar, grid);
+      }
+      adminBar.innerHTML = `
+        <span>◎ <strong>Admin-läge aktivt</strong> &middot; Författarvy för alla sex tidsdyk.</span>
+        <button type="button" class="btn btn-sm" id="btn-stang-admin">Stäng av admin-läge</button>
+      `;
+      adminBar.querySelector('#btn-stang-admin')?.addEventListener('click', () => sattAdminLage(false, true));
+    } else if (adminBar) {
+      adminBar.remove();
+    }
+
+    grid.innerHTML = reglerBas.serie_bocker.map(bok => {
+      const upplast = arBokUpplast(bok);
+      const klar = avklarade.includes(bok.id);
+      const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
+
+      let ribbon = '';
+      if (klar) ribbon = '<span class="cover-status-ribbon done">✓ Förseglad</span>';
+      else if (sparad) ribbon = `<span class="cover-status-ribbon">§ ${sparad.paragrafId}</span>`;
+      else if (!bok.spelbar) ribbon = '<span class="cover-status-ribbon locked-pill">Kommande</span>';
+      else if (!upplast) ribbon = '<span class="cover-status-ribbon locked-pill">Låst</span>';
+      else ribbon = '<span class="cover-status-ribbon">Spelbar</span>';
+
+      let actions = '';
+      if (upplast && bok.spelbar) {
+        actions = `
+          <div class="cover-actions">
+            ${sparad
+              ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${esc(sparad.namn)}</button>
+                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Starta nytt dyk</button>`
+              : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Öppna ${esc(bok.nummer)}</button>`}
+          </div>
+        `;
+      } else {
+        actions = `
+          <div class="cover-actions">
+            <button type="button" class="btn btn-sm" data-cover-preview="${bok.id}">◎ Granska ${esc(bok.nummer)}</button>
+          </div>
+          <div class="cover-locked-note">${esc(bok.spelbar ? `Låses upp efter ${bok.kraverNamn}` : `Kommande del · ${bok.epok}`)}</div>
+        `;
+      }
+
+      return `
+        <article class="book-cover-card ${upplast && bok.spelbar ? 'unlocked' : 'upcoming'}" data-bok-card="${bok.id}" tabindex="0" role="group" aria-label="${esc(bok.nummer)}: ${esc(bok.titel)}">
+          <div class="cover-top-band">
+            <span class="cover-series">TIME AFTER TIME</span>
+            <span class="cover-roman">${esc(bok.nummer)}</span>
+          </div>
+          <div class="cover-art-frame">
+            <img src="${esc(bok.omslag)}" alt="Omslag till ${esc(bok.nummer)}: ${esc(bok.titel)}" loading="lazy">
+            ${ribbon}
+          </div>
+          <h2 class="cover-title">${esc(bok.titel)}</h2>
+          <div class="cover-realm">${esc(bok.epok)}</div>
+          <div class="cover-meta">${esc(bok.djup)} &middot; ${esc(bok.meta)}</div>
+          ${actions}
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-cover-open]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await valjBok(btn.dataset.coverOpen);
+        visaProlog(false);
+      });
+    });
+
+    grid.querySelectorAll('[data-cover-continue]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await valjBok(btn.dataset.coverContinue);
+        const d = DiverManager.laddaDiver();
+        const s = laddaSpelState();
+        if (d && s) {
+          spelState = s;
+          visaSida('spel');
+          gaTillParagraf(s.paragrafId, false);
+        } else {
+          visaProlog(false);
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-cover-preview]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        oppnaBokPreview(btn.dataset.coverPreview);
+      });
+    });
+
+    // Gör hela bokkortet klickbart precis som i Altrond!
+    grid.querySelectorAll('.book-cover-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const primary = card.querySelector('[data-cover-continue], [data-cover-open], [data-cover-preview]');
+        primary?.click();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest('button')) return;
+        e.preventDefault();
+        const primary = card.querySelector('[data-cover-continue], [data-cover-open], [data-cover-preview]');
+        primary?.click();
+      });
+    });
+  }
+
+  function oppnaBokPreview(bokId) {
+    const b = reglerBas?.serie_bocker?.find(x => x.id === bokId);
+    if (!b) return;
+    const dlg = document.getElementById('dialog-bok-preview');
+    if (!dlg) return;
+    document.getElementById('preview-eyebrow').textContent = `TIME AFTER TIME · ${b.nummer} · ${b.djup}`;
+    document.getElementById('preview-titel').textContent = b.titel;
+    document.getElementById('preview-epok').textContent = b.epok;
+    const img = document.getElementById('preview-omslag');
+    if (img) {
+      img.src = b.omslag;
+      img.alt = `Omslag till ${b.nummer}: ${b.titel}`;
+    }
+    document.getElementById('preview-sammanfattning').textContent = b.sammanfattning || '';
+    document.getElementById('preview-uppdrag').textContent = b.uppdrag || b.sammanfattning || '';
+    const aspEl = document.getElementById('preview-aspekter');
+    if (aspEl) {
+      aspEl.innerHTML = (b.nyckelaspekter || []).map(a => `<span class="drag-pill">${esc(a)}</span>`).join('');
+    }
+    const statusEl = document.getElementById('preview-status');
+    if (statusEl) {
+      statusEl.textContent = b.spelbar
+        ? 'Spelbar nu!'
+        : `Planerad kommande utgåva i serien — kopplas till ditt Dykloggskort från ${b.kraverNamn || 'tidigare dyk'}.`;
+    }
+    dlg.showModal();
+  }
+
+  // ============================================================
+  // INIT & BOKLADDNING
+  // ============================================================
+  async function init() {
+    reglerBas = await DiverManager.laddaReglerBas();
+    initDialogFallbacks();
+    initAdminLage();
+    uppdateraTemaKnappar();
+    bindaGlobalaKnappar();
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY) applyThemeMeta(e.newValue);
+    });
+
+    await valjBok('bok1');
+    renderaBokhylla();
+    visaSida('titel');
+  }
+
+  async function valjBok(bokId) {
+    aktivBokId = bokId || 'bok1';
+    DiverManager.sattAktivBok(aktivBokId);
+    bokMeta = await DiverManager.laddaBokMeta(true);
+    const cfg = DiverManager.hamtaAktivBokKonfig();
+    const bundleKey = `${cfg.id}_paragrafer`;
+    let data = null;
+    if (window.location.protocol === 'file:' && window.TAT_DATA && window.TAT_DATA[bundleKey]) {
+      data = window.TAT_DATA[bundleKey];
+    } else {
+      try {
+        const resp = await fetch(cfg.paragraferUrl);
+        if (resp.ok) data = await resp.json();
+      } catch (e) {}
+      if (!data && window.TAT_DATA && window.TAT_DATA[bundleKey]) {
+        data = window.TAT_DATA[bundleKey];
+      }
+    }
+    allaParagrafer = data?.paragrafer || [];
+    uppdateraPrologUI();
+  }
+
+  function uppdateraPrologUI() {
+    if (!bokMeta?.prolog) return;
+    const p = bokMeta.prolog;
+    document.title = `TIME AFTER TIME · ${bokMeta.bok.nummer}: ${bokMeta.bok.titel}`;
+    document.getElementById('prolog-eyebrow').textContent = p.eyebrow;
+    document.getElementById('prolog-title').textContent = p.titel;
+    document.getElementById('prolog-subtitle').textContent = p.undertitel;
+    document.getElementById('prolog-body').innerHTML = p.stycken.map(s => `<p>${formatInline(s)}</p>`).join('');
+  }
+
+  // ============================================================
+  // NAVIGERING
+  // ============================================================
+  function visaSida(sidId) {
+    stangMobilTavla();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(`page-${sidId}`)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function visaProlog(franSpel = false) {
+    uppdateraPrologUI();
+    document.getElementById('btn-prolog-tillbaka').style.display = franSpel ? 'inline-flex' : 'none';
+    document.getElementById('btn-prolog-vidare').style.display = franSpel ? 'none' : 'inline-flex';
+    visaSida('prolog');
+  }
+
+  // ============================================================
+  // DYKARSKAPARE (11 ASPEKTER, 20 POÄNG / 8 TRAITS, 99 DRAG)
+  // ============================================================
+  function visaDykarskapare() {
+    if (!reglerBas || !bokMeta) return;
+    visaSida('karaktar');
+
+    document.getElementById('karaktar-eyebrow').textContent = `Ankarstationen Pelagos · ${bokMeta.bok.nummer}: ${bokMeta.bok.epok}`;
+
+    // Namnförslag
+    const namnInput = document.getElementById('input-namn');
+    const namnChips = document.getElementById('namn-chips');
+    namnInput.value = bokMeta.namnforslag[0] || 'Edvard';
+    namnChips.innerHTML = bokMeta.namnforslag.map(n =>
+      `<button type="button" class="chip-btn" data-namn="${esc(n)}">${esc(n)}</button>`
+    ).join('');
+    namnChips.querySelectorAll('.chip-btn').forEach(b => {
+      b.addEventListener('click', () => { namnInput.value = b.dataset.namn; });
+    });
+
+    // Utseendeförslag
+    const utsInput = document.getElementById('input-utseende');
+    const utsChips = document.getElementById('utseende-chips');
+    utsInput.value = '';
+    utsChips.innerHTML = (bokMeta.utseende_forslag || []).map(txt =>
+      `<button type="button" class="mini-chip">${esc(txt)}</button>`
+    ).join('');
+    utsChips.querySelectorAll('.mini-chip').forEach(b => {
+      b.addEventListener('click', () => { utsInput.value = b.textContent; });
+    });
+
+    // Standardaspekt & poängmall
+    valdAspektId = 'historiker';
+    laddaAspektMall(valdAspektId);
+    valdaDragNr = [];
+
+    renderaAspekter();
+    renderaTraitsAllokator();
+    renderaPersonlighetsdrag();
+    uppdateraSkaparSammanfattning();
+  }
+
+  function laddaAspektMall(aspektId) {
+    const a = DiverManager.hamtaAspekt(aspektId);
+    if (!a) return;
+    traitPoang = { ...a.preset };
+  }
+
+  function renderaAspekter() {
+    const grid = document.getElementById('aspect-grid');
+    const detail = document.getElementById('aspect-detail-box');
+    if (!grid) return;
+
+    grid.innerHTML = reglerBas.aspekter.map(a => {
+      const topTraits = Object.entries(a.preset)
+        .filter(([, v]) => v >= 3)
+        .sort((x, y) => y[1] - x[1])
+        .map(([k, v]) => `${k} ${v}`)
+        .join(' · ');
+      return `
+        <button type="button" class="aspect-card${a.id === valdAspektId ? ' selected' : ''}" data-aspekt="${a.id}">
+          <div class="aspect-card-name">${esc(a.namn)}</div>
+          <div class="aspect-card-orig">${esc(a.orig)}</div>
+          <div class="aspect-card-top-traits">${esc(topTraits)}</div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-aspekt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        valdAspektId = btn.dataset.aspekt;
+        laddaAspektMall(valdAspektId);
+        renderaAspekter();
+        renderaTraitsAllokator();
+      });
+    });
+
+    const aktiv = DiverManager.hamtaAspekt(valdAspektId);
+    if (detail && aktiv) {
+      detail.innerHTML = `
+        <blockquote>${esc(aktiv.citat)}</blockquote>
+        <p>${esc(aktiv.beskrivning)}</p>
+        <div class="aspect-gear-line"><strong>Startutrustning:</strong> ${esc(aktiv.start_utrustning.join(' · '))}</div>
+      `;
+    }
+  }
+
+  function summaTraitPoang() {
+    return Object.values(traitPoang).reduce((a, b) => a + b, 0);
+  }
+
+  function renderaTraitsAllokator() {
+    const grid = document.getElementById('trait-allocator-grid');
+    const badge = document.getElementById('trait-points-badge');
+    const startBtn = document.getElementById('btn-starta-spel');
+    if (!grid) return;
+
+    const tot = summaTraitPoang();
+    const maxTot = reglerBas.system.poang_totalt || 20;
+    const kvar = maxTot - tot;
+
+    if (badge) {
+      badge.textContent = kvar === 0 ? `${tot} / ${maxTot} · Redo` : `${tot} / ${maxTot} (${kvar > 0 ? `+${kvar} kvar` : `${Math.abs(kvar)} för mycket`})`;
+      badge.className = `count-badge ${kvar === 0 ? 'valid' : 'invalid'}`;
+    }
+    if (startBtn) startBtn.disabled = kvar !== 0;
+
+    grid.innerHTML = reglerBas.traits.map(t => {
+      const val = traitPoang[t.id] || 1;
+      return `
+        <div class="trait-alloc-card">
+          <div class="trait-alloc-top">
+            <div class="trait-alloc-title">
+              <span class="trait-alloc-code">${t.id}</span>
+              <span class="trait-alloc-name">${esc(t.namn)}</span>
+            </div>
+            <div class="trait-stepper">
+              <button type="button" class="step-btn" data-dec="${t.id}" ${val <= 1 ? 'disabled' : ''} aria-label="Minska ${esc(t.namn)}">−</button>
+              <span class="step-val">${val}T6</span>
+              <button type="button" class="step-btn" data-inc="${t.id}" ${(val >= 4 || kvar <= 0) ? 'disabled' : ''} aria-label="Öka ${esc(t.namn)}">+</button>
+            </div>
+          </div>
+          <div class="trait-alloc-level">${esc(DiverManager.tarningsNivaEtikett(val))}</div>
+          <div class="trait-alloc-desc">${esc(t.beskrivning)}</div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-dec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.dec;
+        if (traitPoang[id] > 1) {
+          traitPoang[id] -= 1;
+          renderaTraitsAllokator();
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-inc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.inc;
+        if (traitPoang[id] < 4 && summaTraitPoang() < maxTot) {
+          traitPoang[id] += 1;
+          renderaTraitsAllokator();
+        }
+      });
+    });
+  }
+
+  function renderaPersonlighetsdrag() {
+    const grid = document.getElementById('personality-grid');
+    const bar = document.getElementById('selected-drags-bar');
+    const badge = document.getElementById('drag-count-badge');
+    const sok = (document.getElementById('input-drag-sok')?.value || '').trim().toLowerCase();
+    const endastMod = Boolean(document.getElementById('chk-endast-mod')?.checked);
+    if (!grid) return;
+
+    if (badge) badge.textContent = `${valdaDragNr.length} / 2 valda`;
+
+    if (bar) {
+      if (valdaDragNr.length === 0) {
+        bar.innerHTML = '<span class="muted-note">Inga personlighetsdrag valda ännu — klicka på upp till 2 nedan eller slumpa fram dem.</span>';
+      } else {
+        bar.innerHTML = valdaDragNr.map(nr => {
+          const d = DiverManager.hamtaPersonlighetsdrag(nr);
+          if (!d) return '';
+          return `
+            <span class="drag-pill${d.mod ? (d.mod.delta > 0 ? ' pos' : ' neg') : ''}">
+              #${d.nr} ${esc(d.namn)}${d.mod ? ` (${esc(d.mod.label)})` : ''}
+            </span>
+          `;
+        }).join('');
+      }
+    }
+
+    const filtrerade = reglerBas.personlighetsdrag.filter(d => {
+      if (endastMod && !d.mod) return false;
+      if (sok) {
+        const matchNamn = d.namn.toLowerCase().includes(sok);
+        const matchNr = String(d.nr) === sok;
+        const matchMod = d.mod?.label?.toLowerCase().includes(sok);
+        return matchNamn || matchNr || matchMod;
+      }
+      return true;
+    });
+
+    grid.innerHTML = filtrerade.map(d => {
+      const vald = valdaDragNr.includes(d.nr);
+      const modHtml = d.mod ? `<span class="p-mod${d.mod.delta < 0 ? ' neg' : ''}">${esc(d.mod.label)}</span>` : '';
+      return `
+        <button type="button" class="personality-chip${vald ? ' selected' : ''}${d.mod ? ' has-mod' : ''}" data-drag-nr="${d.nr}">
+          <span class="p-nr">#${d.nr}</span>
+          <span>${esc(d.namn)}</span>
+          ${modHtml}
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-drag-nr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nr = Number(btn.dataset.dragNr);
+        if (valdaDragNr.includes(nr)) {
+          valdaDragNr = valdaDragNr.filter(x => x !== nr);
+        } else if (valdaDragNr.length < 2) {
+          valdaDragNr.push(nr);
+        } else {
+          visaToast('Du kan välja högst 2 personlighetsdrag. Avmarkera ett först.', 'brass');
+          return;
+        }
+        renderaPersonlighetsdrag();
+        uppdateraSkaparSammanfattning();
+      });
+    });
+  }
+
+  function uppdateraSkaparSammanfattning() {
+    const valda = valdaDragNr.map(nr => DiverManager.hamtaPersonlighetsdrag(nr)).filter(Boolean);
+    let wpPos = 0, wpNeg = 0, fatMod = 0;
+    valda.forEach(d => {
+      if (d.mod?.target === 'WP') {
+        if (d.mod.delta > 0) wpPos = Math.max(wpPos, d.mod.delta);
+        else wpNeg += d.mod.delta;
+      }
+      if (d.mod?.target === 'FATIGUE') fatMod += d.mod.delta;
+    });
+    const wpTot = Math.min(1, wpPos) + wpNeg;
+    const wpEl = document.getElementById('prev-wp');
+    if (wpEl) wpEl.textContent = wpTot === 0 ? '2T6' : `2T6 ${wpTot > 0 ? '+' : '−'}${Math.abs(wpTot)}`;
+    const fatEl = document.getElementById('prev-fatigue-max');
+    if (fatEl) fatEl.textContent = String(5 + (fatMod < 0 ? Math.abs(fatMod) : 0));
+  }
+
+  function startaNyttDyk() {
+    if (summaTraitPoang() !== 20) {
+      visaToast('Fördela exakt 20 poäng över dina 8 Traits innan dyket kan starta.', 'danger');
+      return;
+    }
+    const namn = document.getElementById('input-namn').value.trim() || 'Edvard';
+    const utseende = document.getElementById('input-utseende').value.trim();
+
+    DiverManager.skapaDiver({
+      namn,
+      utseende,
+      aspektId: valdAspektId,
+      traits: { ...traitPoang },
+      personlighetsdragNr: [...valdaDragNr]
+    });
+
+    const startId = bokMeta.bok.start_paragraf || 1;
+    spelState = { paragrafId: startId, besokta: [] };
+    sparaSpelState();
+    visaSida('spel');
+    gaTillParagraf(startId, true);
+  }
+
+  // ============================================================
+  // SPELMOTOR & PARAGRAFRENDERING
+  // ============================================================
+  function sparaSpelState() {
+    try {
+      const cfg = DiverManager.hamtaAktivBokKonfig();
+      localStorage.setItem(cfg.stateKey, JSON.stringify(spelState));
+    } catch (e) {}
+  }
+
+  function laddaSpelState() {
+    try {
+      const cfg = DiverManager.hamtaAktivBokKonfig();
+      const raw = localStorage.getItem(cfg.stateKey);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function hamtaParagraf(id) {
+    return allaParagrafer.find(p => Number(p.id) === Number(id)) || null;
+  }
+
+  function gaTillParagraf(id, appliceraEffekter = true) {
+    const p = hamtaParagraf(id);
+    if (!p) {
+      visaToast(`Paragraf § ${id} saknas!`, 'danger');
+      return;
+    }
+
+    const arNyBesok = !spelState.besokta.includes(p.id);
+    aktuellParagraf = p;
+    spelState.paragrafId = p.id;
+    if (arNyBesok) spelState.besokta.push(p.id);
+    sparaSpelState();
+
+    // Applicera effekter (endast första gången paragrafen besöks eller vid färskt besök)
+    const effektNotiser = [];
+    if (appliceraEffekter && arNyBesok && p.effekter) {
+      const e = p.effekter;
+      if (e.fatigue) {
+        DiverManager.andraFatigue(e.fatigue);
+        effektNotiser.push(e.fatigue > 0 ? `+${e.fatigue} Utmattning` : `${e.fatigue} Utmattning (vila)`);
+      }
+      if (e.tackmantel) {
+        DiverManager.sattTackmantel(e.tackmantel);
+        effektNotiser.push(`Täckmantel: ${e.tackmantel}`);
+      }
+      if (e.ge_foremal) {
+        DiverManager.laggTillForemal(e.ge_foremal);
+        const arr = Array.isArray(e.ge_foremal) ? e.ge_foremal : [e.ge_foremal];
+        effektNotiser.push(`Utrustning: +${arr.join(', ')}`);
+      }
+      if (e.ta_bort_foremal) {
+        DiverManager.taBortForemal(e.ta_bort_foremal);
+        const arr = Array.isArray(e.ta_bort_foremal) ? e.ta_bort_foremal : [e.ta_bort_foremal];
+        effektNotiser.push(`Förbrukat: −${arr.join(', ')}`);
+      }
+      if (e.dykloggsmarke) {
+        DiverManager.laggTillMarke(e.dykloggsmarke);
+        const arr = Array.isArray(e.dykloggsmarke) ? e.dykloggsmarke : [e.dykloggsmarke];
+        effektNotiser.push(`Dykloggsmärke: ${arr.map(x => x.replace(/_/g, ' ')).join(', ')}`);
+      }
+      if (e.ge_ledtrad) {
+        DiverManager.laggTillLedtrad(e.ge_ledtrad);
+        effektNotiser.push('Ny ledtråd antecknad i Fältboken');
+      }
+      if (e.clumsy_kaos) {
+        DiverManager.sattClumsyChaos(e.clumsy_kaos);
+        effektNotiser.push('Obalans: +1 Kaostärning på nästa prov');
+      }
+    }
+
+    if (p.slut && p.slut_typ === 'seger') {
+      markeraBokAvklarad(aktivBokId);
+    }
+
+    DiverManager.renderaDossier();
+    renderaParagraf(p, effektNotiser);
+
+    document.getElementById('sid-para').textContent = `§ ${p.id}`;
+    document.getElementById('mob-para').textContent = `§ ${p.id}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderaParagraf(p, effektNotiser = []) {
+    const container = document.getElementById('paragraf-container');
+    if (!container) return;
+
+    const metaStr = [p.plats, p.tid].filter(Boolean).join(' · ');
+    const bildHtml = p.bild
+      ? `<figure class="para-bild-wrap"><img src="${esc(p.bild)}" alt="${esc(p.bildtext || p.titel)}">${p.bildtext ? `<figcaption>${esc(p.bildtext)}</figcaption>` : ''}</figure>`
+      : '';
+
+    const textHtml = (p.text || '').split('\n\n').map(blk => {
+      const t = blk.trim();
+      if (!t) return '';
+      if (t.startsWith('>')) {
+        const lines = t.split('\n').map(r => `<p>${formatInline(r.replace(/^>\s?/, ''))}</p>`).join('');
+        return `<blockquote>${lines}</blockquote>`;
+      }
+      return `<p>${formatInline(t)}</p>`;
+    }).join('');
+
+    const effHtml = effektNotiser.length
+      ? `<div class="para-effekt-box">◎ ${esc(effektNotiser.join(' · '))}</div>`
+      : '';
+
+    // Filtrera val baserat på krav
+    const synligaVal = (p.val || []).filter(v => DiverManager.uppfyllerKrav(v.krav));
+
+    let valHtml = '';
+    if (synligaVal.length > 0) {
+      valHtml = `<div class="val-lista" id="val-lista">${synligaVal.map((v, idx) => {
+        const isProv = Boolean(v.prov);
+        const isAspekt = Boolean(v.krav?.aspekt);
+        const cls = `val-knapp${isProv ? ' is-prov' : ''}${isAspekt ? ' is-aspekt' : ''}`;
+        let notis = v.notis || '';
+        if (isProv && !notis) {
+          const tInfo = DiverManager.hamtaTraitInfo(v.prov.trait);
+          notis = `${tInfo ? tInfo.namn : v.prov.trait}-prov · Svårighet ${v.prov.svarighet}${v.prov.kaos ? ' · Kaostärning' : ''}`;
+        }
+        return `
+          <button type="button" class="${cls}" data-val-idx="${idx}">
+            <span>${formatInline(v.text)}</span>
+            ${notis ? `<span class="val-notis">${esc(notis)}</span>` : ''}
+          </button>
+        `;
+      }).join('')}</div><div id="challenge-mount"></div>`;
+    } else if (p.slut) {
+      valHtml = byggSlutKort(p);
+    }
+
+    container.innerHTML = `
+      <div class="para-header-bar">
+        <span class="para-nummer">§ ${p.id}</span>
+        ${metaStr ? `<span class="para-meta">${esc(metaStr)}</span>` : ''}
+      </div>
+      <h1 class="para-titel">${esc(p.titel)}</h1>
+      ${bildHtml}
+      <div class="para-text">${textHtml}</div>
+      ${effHtml}
+      ${valHtml}
+    `;
+
+    // Bind valknappar
+    container.querySelectorAll('[data-val-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = synligaVal[Number(btn.dataset.valIdx)];
+        if (!v) return;
+
+        if (v.effekter_val) {
+          if (v.effekter_val.fatigue) DiverManager.andraFatigue(v.effekter_val.fatigue);
+          if (v.effekter_val.ge_foremal) DiverManager.laggTillForemal(v.effekter_val.ge_foremal);
+          if (v.effekter_val.ta_bort_foremal) DiverManager.taBortForemal(v.effekter_val.ta_bort_foremal);
+          if (v.effekter_val.dykloggsmarke) DiverManager.laggTillMarke(v.effekter_val.dykloggsmarke);
+          if (v.effekter_val.tackmantel) DiverManager.sattTackmantel(v.effekter_val.tackmantel);
+        }
+
+        if (v.prov) {
+          const valLista = document.getElementById('val-lista');
+          if (valLista) valLista.style.display = 'none';
+          const mount = document.getElementById('challenge-mount');
+          DiceEngine.startaUtmaning(mount, v.prov, ({ gotoId }) => {
+            gaTillParagraf(gotoId, true);
+          });
+          mount?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (v.goto) {
+          gaTillParagraf(v.goto, true);
+        }
+      });
+    });
+
+    // Bind slutkort-knappar
+    container.querySelector('#btn-kopiera-dyklogg')?.addEventListener('click', () => {
+      const kod = container.querySelector('#dyklogg-code-input')?.value || '';
+      navigator.clipboard?.writeText(kod).then(
+        () => visaToast('Dykloggskortet kopierat till urklipp!', 'teal'),
+        () => visaToast('Markera och kopiera texten manuellt.', 'brass')
+      );
+    });
+    container.querySelector('#btn-slut-hylla')?.addEventListener('click', () => {
+      renderaBokhylla();
+      visaSida('titel');
+    });
+    container.querySelector('#btn-slut-spela-om')?.addEventListener('click', () => {
+      visaDykarskapare();
+    });
+  }
+
+  function byggSlutKort(p) {
+    const d = DiverManager.hamtaDiver();
+    const marken = (d?.dykloggsmarken || []).join(', ') || 'INGA';
+    const kortKod = `TIME AFTER TIME · ${bokMeta.bok.nummer.toUpperCase()} · ${d?.namn || 'Dykare'} (${d?.aspektNamn || ''}) · Utfall: ${p.titel} · Märken: ${marken}`;
+    const rubrik = p.slut_typ === 'seger'
+      ? '◎ Uppstigning genomförd — Dykloggskort'
+      : '✕ Avbrutet dyk — Dykloggsrapport';
+
+    return `
+      <div class="ending-card">
+        <h3>${esc(rubrik)}</h3>
+        <p>Spara detta Dykloggskort inför <strong>Dyk II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>.</p>
+        <textarea id="dyklogg-code-input" class="dyklogg-code" rows="3" readonly>${esc(kortKod)}</textarea>
+        <div class="bookmark-backup-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-kopiera-dyklogg">Kopiera Dykloggskort</button>
+          <button type="button" class="btn btn-sm" id="btn-slut-spela-om">Dyka igen med ny Dykare</button>
+          <button type="button" class="btn btn-sm" id="btn-slut-hylla">Till seriehyllan</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ============================================================
+  // HYDROGRAFISK TIDSKARTA & EPOKKARTA
+  // ============================================================
+  let aktivKartFlik = 'epok';
+
+  function oppnaTidskarta(flik = 'epok') {
+    aktivKartFlik = flik;
+    renderaTidskarta();
+    document.getElementById('dialog-tidskarta')?.showModal();
+  }
+
+  function renderaTidskarta() {
+    const stage = document.getElementById('hydro-map-stage');
+    if (!stage || !bokMeta || !reglerBas) return;
+
+    document.querySelectorAll('.map-tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mapTab === aktivKartFlik);
+    });
+
+    const isEpok = aktivKartFlik === 'epok';
+    const punkter = isEpok ? (bokMeta.platser || []) : (reglerBas.serie_bocker || []);
+    const aktuellPlats = aktuellParagraf?.kartpunkt || 'ankarplats';
+
+    // Hydrografisk SVG-bakgrund (djupkonturer & flod/tidslinjer)
+    const svgPaths = isEpok
+      ? `
+        <path d="M 0 74 Q 28 70 50 76 T 100 62" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
+        <path d="M 18 68 Q 28 62 38 58 Q 45 46 47 34 M 38 58 Q 55 52 74 46 L 83 64 M 38 58 Q 46 65 52 70" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
+      `
+      : `
+        <path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>
+      `;
+
+    const ripples = punkter.map(pt =>
+      `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="none" stroke="#52d1d1" stroke-opacity="0.35" stroke-width="0.4"/>`
+    ).join('');
+
+    const pinsHtml = punkter.map((pt, idx) => {
+      const isCur = isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId;
+      const label = isEpok ? pt.namn.split(' (')[0] : `${pt.nummer} · ${pt.epok.split(' · ')[0]}`;
+      return `
+        <button type="button" class="map-pin-btn${isCur ? ' is-current selected' : ''}"
+          style="left:${pt.x}%;top:${pt.y}%" data-pin-idx="${idx}">
+          ${esc(label)}
+        </button>
+      `;
+    }).join('');
+
+    stage.innerHTML = `
+      <svg class="hydro-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#29526b" stroke-width="0.25" stroke-opacity="0.45">
+          <line x1="0" y1="20" x2="100" y2="20"/><line x1="0" y1="40" x2="100" y2="40"/>
+          <line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="80" x2="100" y2="80"/>
+          <line x1="20" y1="0" x2="20" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/>
+          <line x1="60" y1="0" x2="60" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/>
+        </g>
+        ${svgPaths}
+        ${ripples}
+      </svg>
+      ${pinsHtml}
+    `;
+
+    const visaInfo = (pt) => {
+      if (!pt) return;
+      document.getElementById('map-info-eyebrow').textContent = isEpok
+        ? (pt.id === aktuellPlats ? 'Din nuvarande position · 1215' : 'Wychford · Juni 1215')
+        : `${pt.nummer} · ${pt.epok}`;
+      document.getElementById('map-info-namn').textContent = isEpok ? pt.namn : pt.titel;
+      document.getElementById('map-info-text').textContent = isEpok ? pt.beskrivning : pt.sammanfattning;
+    };
+
+    stage.querySelectorAll('[data-pin-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stage.querySelectorAll('.map-pin-btn').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        visaInfo(punkter[Number(btn.dataset.pinIdx)]);
+      });
+    });
+
+    const initial = punkter.find(pt => (isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId)) || punkter[0];
+    visaInfo(initial);
+  }
+
+  // ============================================================
+  // FÄLTBOK & BOKMÄRKEN / SPARFIL
+  // ============================================================
+  function oppnaFaltbok() {
+    const d = DiverManager.hamtaDiver();
+    const ledEl = document.getElementById('ledtrad-lista');
+    const markEl = document.getElementById('marke-detalj-lista');
+    const notes = document.getElementById('egna-anteckningar-input');
+
+    if (ledEl) {
+      if (!d?.ledtradar?.length) {
+        ledEl.innerHTML = '<p class="muted-note">Inga ledtrådar upptäckta ännu.</p>';
+      } else {
+        ledEl.innerHTML = d.ledtradar.map(l => `
+          <div class="ledtrad-kort">
+            <strong>${esc(l.rubrik)}</strong>
+            <span class="ledtrad-plats">${esc(l.plats || '')}</span>
+            <p>${esc(l.text)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    if (markEl) {
+      if (!d?.dykloggsmarken?.length) {
+        markEl.innerHTML = '<p class="muted-note">Inga dykloggsmärken registrerade ännu.</p>';
+      } else {
+        markEl.innerHTML = d.dykloggsmarken.map(m => `
+          <div class="ledtrad-kort">
+            <strong>${esc(m.replace(/_/g, ' '))}</strong>
+            <p>${esc(bokMeta?.dykloggsmarken?.[m] || '')}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    if (notes) notes.value = d?.egnaAnteckningar || '';
+    document.getElementById('dialog-faltbok')?.showModal();
+  }
+
+  function hamtaBokmarken() {
+    try {
+      const cfg = DiverManager.hamtaAktivBokKonfig();
+      const raw = localStorage.getItem(cfg.bookmarksKey);
+      return raw ? JSON.parse(raw) : [null, null, null];
+    } catch (e) { return [null, null, null]; }
+  }
+
+  function sparaBokmarken(arr) {
+    try {
+      const cfg = DiverManager.hamtaAktivBokKonfig();
+      localStorage.setItem(cfg.bookmarksKey, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function oppnaBokmarken() {
+    renderaBokmarken();
+    document.getElementById('dialog-bokmarken')?.showModal();
+  }
+
+  function renderaBokmarken() {
+    const el = document.getElementById('bokmarken-lista');
+    if (!el) return;
+    const slots = hamtaBokmarken();
+    const harAktiv = Boolean(DiverManager.hamtaDiver());
+
+    el.innerHTML = [0, 1, 2].map(i => {
+      const s = slots[i];
+      if (!s) {
+        return `
+          <div class="bookmark-slot">
+            <span><strong>Plats ${i + 1}:</strong> <em>Tom</em></span>
+            <button type="button" class="btn btn-sm" data-bm-save="${i}" ${!harAktiv ? 'disabled' : ''}>Spara här</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="bookmark-slot">
+          <div>
+            <strong>Plats ${i + 1}:</strong> ${esc(s.diver.namn)} (${esc(s.diver.aspektNamn)}) · <strong>§ ${s.state.paragrafId}</strong>
+            <div class="ledtrad-plats">${esc(s.datum || '')}</div>
+          </div>
+          <div class="bookmark-backup-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-bm-load="${i}">Ladda</button>
+            <button type="button" class="btn btn-sm" data-bm-save="${i}" ${!harAktiv ? 'disabled' : ''}>Skriv över</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.querySelectorAll('[data-bm-save]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.bmSave);
+        const d = DiverManager.hamtaDiver();
+        if (!d) return;
+        const list = hamtaBokmarken();
+        list[idx] = {
+          diver: JSON.parse(JSON.stringify(d)),
+          state: JSON.parse(JSON.stringify(spelState)),
+          datum: new Date().toLocaleString('sv-SE')
+        };
+        sparaBokmarken(list);
+        renderaBokmarken();
+        visaToast(`Sparade bokmärke på plats ${idx + 1} (§ ${spelState.paragrafId}).`, 'teal');
+      });
+    });
+
+    el.querySelectorAll('[data-bm-load]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.bmLoad);
+        const s = hamtaBokmarken()[idx];
+        if (!s) return;
+        const cfg = DiverManager.hamtaAktivBokKonfig();
+        localStorage.setItem(cfg.storageKey, JSON.stringify(s.diver));
+        localStorage.setItem(cfg.stateKey, JSON.stringify(s.state));
+        DiverManager.laddaDiver();
+        spelState = s.state;
+        document.getElementById('dialog-bokmarken')?.close();
+        visaSida('spel');
+        gaTillParagraf(spelState.paragrafId, false);
+        visaToast(`Laddade bokmärke från plats ${idx + 1}.`, 'teal');
+      });
+    });
+  }
+
+  function exporteraSparfil() {
+    const payload = {
+      serie: 'TIME AFTER TIME',
+      bokId: aktivBokId,
+      datum: new Date().toISOString(),
+      diver: DiverManager.hamtaDiver(),
+      state: spelState,
+      bokmarken: hamtaBokmarken(),
+      avklarade: hamtaAvklaradeBocker()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `time_after_time_${aktivBokId}_sparfil.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    visaToast('Sparfil nedladdad.', 'teal');
+  }
+
+  function importeraSparfil(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (data.serie !== 'TIME AFTER TIME' || !data.diver) {
+          throw new Error('Ogiltig sparfil');
+        }
+        const cfg = DiverManager.hamtaAktivBokKonfig();
+        localStorage.setItem(cfg.storageKey, JSON.stringify(data.diver));
+        if (data.state) localStorage.setItem(cfg.stateKey, JSON.stringify(data.state));
+        if (Array.isArray(data.bokmarken)) sparaBokmarken(data.bokmarken);
+        if (Array.isArray(data.avklarade)) localStorage.setItem(UNLOCK_KEY, JSON.stringify(data.avklarade));
+        DiverManager.laddaDiver();
+        spelState = data.state || { paragrafId: 1, besokta: [1] };
+        document.getElementById('dialog-bokmarken')?.close();
+        renderaBokhylla();
+        visaSida('spel');
+        gaTillParagraf(spelState.paragrafId, false);
+        visaToast('Sparfil inläst!', 'teal');
+      } catch (e) {
+        visaToast('Kunde inte läsa sparfilen — kontrollera att det är en giltig TIME AFTER TIME-fil.', 'danger');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ============================================================
+  // MOBILLÅDA & GLOBALA KNAPPAR
+  // ============================================================
+  function oppnaMobilTavla() {
+    document.getElementById('spel-sidebar')?.classList.add('open');
+    document.getElementById('drawer-backdrop')?.classList.add('open');
+    document.getElementById('btn-mob-tavla')?.setAttribute('aria-expanded', 'true');
+  }
+
+  function stangMobilTavla() {
+    document.getElementById('spel-sidebar')?.classList.remove('open');
+    document.getElementById('drawer-backdrop')?.classList.remove('open');
+    document.getElementById('btn-mob-tavla')?.setAttribute('aria-expanded', 'false');
+  }
+
+  function bindaGlobalaKnappar() {
+    // Framsida
+    document.getElementById('btn-titel-bokmarken')?.addEventListener('click', oppnaBokmarken);
+    document.getElementById('btn-titel-tidskarta')?.addEventListener('click', () => oppnaTidskarta('ocean'));
+    document.getElementById('btn-titel-regler')?.addEventListener('click', () => document.getElementById('dialog-regler')?.showModal());
+    document.getElementById('btn-oppna-las-upp')?.addEventListener('click', () => document.getElementById('dialog-las-upp')?.showModal());
+    document.getElementById('btn-theme-toggle-home')?.addEventListener('click', toggleTheme);
+    document.getElementById('btn-theme-toggle-sid')?.addEventListener('click', toggleTheme);
+
+    // Prolog
+    document.getElementById('btn-prolog-vidare')?.addEventListener('click', visaDykarskapare);
+    document.getElementById('btn-prolog-tillbaka')?.addEventListener('click', () => visaSida('spel'));
+    document.getElementById('btn-prolog-hylla')?.addEventListener('click', () => {
+      renderaBokhylla();
+      visaSida('titel');
+    });
+
+    // Dykarskapare
+    document.getElementById('btn-reset-traits')?.addEventListener('click', () => {
+      laddaAspektMall(valdAspektId);
+      renderaTraitsAllokator();
+    });
+    document.getElementById('btn-slumpa-drag')?.addEventListener('click', () => {
+      const pool = reglerBas.personlighetsdrag.map(d => d.nr);
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      let b = a;
+      while (b === a) b = pool[Math.floor(Math.random() * pool.length)];
+      valdaDragNr = [a, b];
+      renderaPersonlighetsdrag();
+      uppdateraSkaparSammanfattning();
+    });
+    document.getElementById('btn-rensa-drag')?.addEventListener('click', () => {
+      valdaDragNr = [];
+      renderaPersonlighetsdrag();
+      uppdateraSkaparSammanfattning();
+    });
+    document.getElementById('input-drag-sok')?.addEventListener('input', renderaPersonlighetsdrag);
+    document.getElementById('chk-endast-mod')?.addEventListener('change', renderaPersonlighetsdrag);
+    document.getElementById('btn-karaktar-tillbaka')?.addEventListener('click', () => visaProlog(false));
+    document.getElementById('btn-starta-spel')?.addEventListener('click', startaNyttDyk);
+
+    // Sidopanel & mobil-HUD
+    document.getElementById('btn-visa-karta')?.addEventListener('click', () => oppnaTidskarta('epok'));
+    document.getElementById('btn-mob-karta')?.addEventListener('click', () => oppnaTidskarta('epok'));
+    document.getElementById('btn-visa-faltbok')?.addEventListener('click', oppnaFaltbok);
+    document.getElementById('btn-visa-bokmarken')?.addEventListener('click', oppnaBokmarken);
+    document.getElementById('btn-visa-regler')?.addEventListener('click', () => document.getElementById('dialog-regler')?.showModal());
+    document.getElementById('btn-visa-prolog')?.addEventListener('click', () => visaProlog(true));
+    document.getElementById('btn-byt-bok-sid')?.addEventListener('click', () => {
+      renderaBokhylla();
+      visaSida('titel');
+    });
+    document.getElementById('btn-ny-karaktar-sid')?.addEventListener('click', visaDykarskapare);
+
+    document.getElementById('btn-mob-tavla')?.addEventListener('click', oppnaMobilTavla);
+    document.getElementById('btn-stang-tavla')?.addEventListener('click', stangMobilTavla);
+    document.getElementById('drawer-backdrop')?.addEventListener('click', stangMobilTavla);
+
+    // Tidskarta flikar
+    document.querySelectorAll('.map-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        aktivKartFlik = btn.dataset.mapTab;
+        renderaTidskarta();
+      });
+    });
+
+    // Anteckningar autospar
+    document.getElementById('egna-anteckningar-input')?.addEventListener('input', (e) => {
+      DiverManager.sparaAnteckningar(e.target.value);
+    });
+
+    // Sparfil
+    document.getElementById('btn-exportera-sparfil')?.addEventListener('click', exporteraSparfil);
+    document.getElementById('btn-importera-sparfil')?.addEventListener('click', () => {
+      document.getElementById('input-importera-sparfil')?.click();
+    });
+    document.getElementById('input-importera-sparfil')?.addEventListener('change', (e) => {
+      importeraSparfil(e.target.files?.[0]);
+      e.target.value = '';
+    });
+
+    // Upplåsning via Dykloggskort
+    document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
+      const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
+      if (txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
+        markeraBokAvklarad('bok1');
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Dyk I markerat som fullbordat! Dyk II låses upp så snart det är utgivet.', 'teal');
+      } else {
+        visaToast('Kände inte igen något giltigt Dykloggskort i texten.', 'danger');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  return {
+    visaToast,
+    gaTillParagraf
+  };
+})();
+
+window.Spelbok = Spelbok;

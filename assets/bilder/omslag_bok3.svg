@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09131d"/>
+      <stop offset="60%" stop-color="#142b3c"/>
+      <stop offset="100%" stop-color="#0d1a24"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#5cc8c8" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#c49445" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09131d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky3)"/>
+  <rect width="600" height="800" fill="url(#glow3)"/>
+  <!-- Brass Astrolabe rings -->
+  <g transform="translate(300 310)" fill="none" stroke="#c89a4b">
+    <circle r="195" stroke-width="2.5" stroke-opacity="0.7"/>
+    <circle r="175" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.5"/>
+    <ellipse rx="195" ry="72" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(-24)"/>
+    <ellipse rx="195" ry="72" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(24)"/>
+    <circle r="92" stroke-width="2" stroke="#5cc8c8" stroke-opacity="0.55"/>
+    <circle r="44" stroke-width="1.5" stroke-opacity="0.8"/>
+    <line x1="-220" y1="0" x2="220" y2="0" stroke-width="1" stroke-opacity="0.4"/>
+    <line x1="0" y1="-220" x2="0" y2="220" stroke-width="1" stroke-opacity="0.4"/>
+  </g>
+  <!-- Venetian dome & canal silhouette -->
+  <path d="M0 600 L600 600 L600 800 L0 800 Z" fill="#081119"/>
+  <path d="M165 600 C165 505 225 460 300 460 C375 460 435 505 435 600 Z" fill="#102230" stroke="#c89a4b" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="292" y="425" width="16" height="38" fill="#102230" stroke="#c89a4b" stroke-opacity="0.5"/>
+  <path d="M40 600 L40 530 L120 530 L120 600 M480 600 L480 510 L560 510 L560 600" fill="#0c1b27" stroke="#5cc8c8" stroke-opacity="0.25"/>
+  <!-- Canal ripples -->
+  <g fill="none" stroke="#5cc8c8" stroke-opacity="0.35">
+    <ellipse cx="300" cy="695" rx="220" ry="22"/>
+    <ellipse cx="300" cy="715" rx="150" ry="15"/>
+    <ellipse cx="300" cy="732" rx="85" ry="9"/>
+  </g>
+</svg>

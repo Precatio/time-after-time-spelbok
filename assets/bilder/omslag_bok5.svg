@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09131b"/>
+      <stop offset="60%" stop-color="#112530"/>
+      <stop offset="100%" stop-color="#091117"/>
+    </linearGradient>
+    <radialGradient id="crt5" cx="50%" cy="40%" r="44%">
+      <stop offset="0%" stop-color="#4fd69c" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#2c8f7b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09131b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky5)"/>
+  <rect width="600" height="800" fill="url(#crt5)"/>
+  <!-- Circuit traces -->
+  <g stroke="#c89a4b" stroke-opacity="0.28" stroke-width="1.5" fill="none">
+    <path d="M70 80 L70 210 L130 270"/>
+    <path d="M530 90 L530 225 L470 285"/>
+    <path d="M90 720 L165 645 L165 560"/>
+    <path d="M510 720 L435 645 L435 560"/>
+  </g>
+  <!-- 1977 CRT Monitor Frame -->
+  <rect x="125" y="210" width="350" height="270" rx="22" fill="#182730" stroke="#c89a4b" stroke-width="3.5"/>
+  <rect x="155" y="240" width="290" height="205" rx="14" fill="#071d18" stroke="#4fd69c" stroke-width="2"/>
+  <!-- Oscilloscope ocean ripple waveform -->
+  <path d="M168 342 Q205 342 225 322 T265 342 T300 282 T335 395 T375 335 T432 342" fill="none" stroke="#62f2b4" stroke-width="3"/>
+  <g fill="none" stroke="#62f2b4" stroke-opacity="0.25">
+    <circle cx="300" cy="342" r="52"/>
+    <circle cx="300" cy="342" r="88" stroke-dasharray="4 6"/>
+  </g>
+  <!-- Keyboard base -->
+  <polygon points="105,535 495,535 535,625 65,625" fill="#15232c" stroke="#c89a4b" stroke-width="2.5"/>
+  <g fill="#263d4a" stroke="#62f2b4" stroke-opacity="0.28">
+    <rect x="125" y="555" width="350" height="16" rx="3"/>
+    <rect x="110" y="582" width="380" height="16" rx="3"/>
+  </g>
+</svg>

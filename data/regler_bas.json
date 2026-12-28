@@ -1,0 +1,911 @@
+{
+  "system": {
+    "namn": "TIME AFTER TIME",
+    "undertitel": "En interaktiv spelboksserie om tidsdykare i Mörk materia-oceanen",
+    "poang_totalt": 20,
+    "trait_min": 1,
+    "trait_max": 4,
+    "start_wp_tarningar": 2,
+    "max_fatigue": 5,
+    "luck_tarningar": 2,
+    "tarningsnivaer": {
+      "1": "Grundläggande kunskap (1T6)",
+      "2": "Vardaglig kunskap (2T6)",
+      "3": "God kunskap (3T6)",
+      "4": "Expertkunskap (4T6)"
+    },
+    "svarighetsband": [
+      {
+        "namn": "Enkel",
+        "min": 5,
+        "max": 8,
+        "beskrivning": "Rutinmässigt prov under lugna förhållanden."
+      },
+      {
+        "namn": "Vardaglig",
+        "min": 9,
+        "max": 11,
+        "beskrivning": "Kräver koncentration eller rätt träning."
+      },
+      {
+        "namn": "Svår",
+        "min": 12,
+        "max": 14,
+        "beskrivning": "Pressat läge — ofta kombinerat med en Kaostärning (−1T6)."
+      },
+      {
+        "namn": "Mycket svår",
+        "min": 15,
+        "max": 18,
+        "beskrivning": "Nästan omöjlig utan expertis, Viljestyrka, Chansslag eller Tur."
+      }
+    ]
+  },
+  "traits": [
+    {
+      "id": "KOM",
+      "namn": "Kommunikation",
+      "orig": "Communicative",
+      "beskrivning": "Övertalning, språk, tidsförklädnad och förmåga att smälta in bland epokens människor."
+    },
+    {
+      "id": "KRE",
+      "namn": "Kreativitet",
+      "orig": "Creativity",
+      "beskrivning": "Improvisation, oväntade utvägar, list och förmåga att lösa problem under tidspress."
+    },
+    {
+      "id": "EST",
+      "namn": "Estetik",
+      "orig": "Esthetic",
+      "beskrivning": "Känsla för konst, tidsenliga detaljer, etikett, hantverk och kulturella nyanser."
+    },
+    {
+      "id": "KUN",
+      "namn": "Kunskap",
+      "orig": "Knowledge",
+      "beskrivning": "Historia, geografi, vetenskap och djup förståelse för epokernas seder och lagar."
+    },
+    {
+      "id": "LOG",
+      "namn": "Logik",
+      "orig": "Logic",
+      "beskrivning": "Deduktion, matematik, koder, strategisk överblick och kall analys."
+    },
+    {
+      "id": "FYS",
+      "namn": "Fysik",
+      "orig": "Physical",
+      "beskrivning": "Styrka, smidighet, uthållighet, klättring, löpning och närkamp."
+    },
+    {
+      "id": "PSY",
+      "namn": "Psyke",
+      "orig": "Psychic",
+      "beskrivning": "Intuition, mental motståndskraft, skärpa och känslighet för Mörk materia-oceanens strömmar."
+    },
+    {
+      "id": "TEK",
+      "namn": "Teknik",
+      "orig": "Technical",
+      "beskrivning": "Dykardräkt, kronometrar, lås, mekanik, datorer och fältreparationer."
+    }
+  ],
+  "aspekter": [
+    {
+      "id": "historiker",
+      "namn": "Historiker",
+      "orig": "Historian",
+      "citat": "”Jag har minst erfarenhet — och ärligt talat minst intresse — av naturlagarna mina kollegor lyder under. Men det är jag som sätter reglerna för uppdraget, för det är i mitt ämnesområde vi dyker ned.”",
+      "beskrivning": "Epokexpert och arkivkännare. Vet hur man undviker historiska blundrar och känner igen nyckelpersoner, symboler och seder.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 2,
+        "EST": 3,
+        "KUN": 4,
+        "LOG": 3,
+        "FYS": 2,
+        "PSY": 2,
+        "TEK": 2
+      },
+      "start_utrustning": [
+        "Krypterad epokkodex",
+        "Tidsenlig myntpung",
+        "Förstoringslins i mässing"
+      ]
+    },
+    {
+      "id": "matematiker",
+      "namn": "Matematiker",
+      "orig": "Mathematician",
+      "citat": "”Varje krusning i oceanen kan uttryckas som en avvikelse i en ekvation. Ge mig tre mätpunkter så visar jag var sprickan gömmer sig.”",
+      "beskrivning": "Beräknar sannolikheter, banor, chiffer och temporala koordinater med kirurgisk precision.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 3,
+        "EST": 2,
+        "KUN": 3,
+        "LOG": 4,
+        "FYS": 1,
+        "PSY": 2,
+        "TEK": 3
+      },
+      "start_utrustning": [
+        "Mekanisk räknesnurra",
+        "Fältkronometer",
+        "Vattentätt anteckningsblock"
+      ]
+    },
+    {
+      "id": "fysiker",
+      "namn": "Fysiker",
+      "orig": "Physicist",
+      "citat": "”Jag skulle kunna förklara Mörk materia och tidsresandets mekanik i detalj, men det skulle gränsa till poesi och filosofi för alla utanför mitt eget fält.”",
+      "beskrivning": "Specialist på mörk materia, densitetsdroppar och temporala anomalier. Läser hur tidslinjen läker eller spricker.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 3,
+        "EST": 1,
+        "KUN": 4,
+        "LOG": 4,
+        "FYS": 2,
+        "PSY": 2,
+        "TEK": 2
+      },
+      "start_utrustning": [
+        "Densitetsmätare i fickformat",
+        "Mörk materia-ampull (kalibrering)",
+        "Fältkronometer"
+      ]
+    },
+    {
+      "id": "kommunikator",
+      "namn": "Kommunikatör",
+      "orig": "Communicator",
+      "citat": "”En bruten dialekt eller fel hälsning på ett värdshus dödar en Dykare snabbare än felaktigt dropptryck.”",
+      "beskrivning": "Språkgeni och social kameleont. Vinner förtroende, avväpnar misstänksamma lokalbor och räddar bristande täckmantlar.",
+      "preset": {
+        "KOM": 4,
+        "KRE": 3,
+        "EST": 3,
+        "KUN": 2,
+        "LOG": 2,
+        "FYS": 2,
+        "PSY": 3,
+        "TEK": 1
+      },
+      "start_utrustning": [
+        "Vaxförseglade rekommendationsbrev",
+        "Tidsenlig myntpung",
+        "Dold akustisk öronplugg"
+      ]
+    },
+    {
+      "id": "tekniker",
+      "namn": "Tekniker",
+      "orig": "Technician",
+      "citat": "”Densiteten och gravitationen inne i dropparna skiljer sig från jordens — därför bär våra Dykare dräkter som gamla djuphavsdykare. Och jag håller reda på varenda skruv och ventil.”",
+      "beskrivning": "Håller dykardräkter, ankarbojar och lokal teknik vid liv — från medeltida låsverk till 70-talets kretskort.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 3,
+        "EST": 1,
+        "KUN": 2,
+        "LOG": 3,
+        "FYS": 3,
+        "PSY": 2,
+        "TEK": 4
+      },
+      "start_utrustning": [
+        "Fältverktyg i titanstål",
+        "Dräktens tätningskit",
+        "Dyrk- och mätset"
+      ]
+    },
+    {
+      "id": "mystiker",
+      "namn": "Mystiker",
+      "orig": "Mystic",
+      "citat": "”Fysikerna kallar det mörk materia. De gamla kallade det havet före gryningen. Jag lyssnar när strömmen byter riktning.”",
+      "beskrivning": "Känslig för oceanens osynliga ekon, märkliga sammanträffanden och spår efter andra resenärer i tiden.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 3,
+        "EST": 3,
+        "KUN": 3,
+        "LOG": 2,
+        "FYS": 2,
+        "PSY": 4,
+        "TEK": 1
+      },
+      "start_utrustning": [
+        "Pendel i svart järn",
+        "Krusningskompass",
+        "Sliten resebibel / visdomsbok"
+      ]
+    },
+    {
+      "id": "politiker",
+      "namn": "Politiker",
+      "orig": "Politician",
+      "citat": "”Makt ser likadan ut oavsett om den bär ringbrynja, peruk eller slips. Hitta vem som fruktar vem, så öppnas varje port.”",
+      "beskrivning": "Läser maktstrukturer, intriger och allianser blixtsnabbt. Förhandlar med fogdar, rådsherrar och byråkrater.",
+      "preset": {
+        "KOM": 4,
+        "KRE": 2,
+        "EST": 3,
+        "KUN": 3,
+        "LOG": 3,
+        "FYS": 2,
+        "PSY": 2,
+        "TEK": 1
+      },
+      "start_utrustning": [
+        "Förfalskat sigillring-set",
+        "Tidsenlig myntpung (dubbel)",
+        "Kläder av finare snitt"
+      ]
+    },
+    {
+      "id": "lakare",
+      "namn": "Läkare",
+      "orig": "Physician",
+      "citat": "”Ett felaktigt dyk sliter lika hårt på lungor och nerver som en medeltida feber. Håll pulsen låg så lever du nog för att ta dig hem.”",
+      "beskrivning": "Fältmedicinare med djup kunskap om människokroppen, gifter, tidschock och överlevnad i fientliga epoker.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 2,
+        "EST": 1,
+        "KUN": 4,
+        "LOG": 3,
+        "FYS": 3,
+        "PSY": 3,
+        "TEK": 2
+      },
+      "start_utrustning": [
+        "Dold medicinväska (tidsanpassad)",
+        "Ört- och förbandsrulle",
+        "Stabiliserande elektrolytampull"
+      ]
+    },
+    {
+      "id": "sakerhet",
+      "namn": "Säkerhet",
+      "orig": "Security",
+      "citat": "”Akademikerna stirrar på ekvationerna tills någon drar kniv i gränden. Mitt jobb är att se dörren, skuggan och utvägen först.”",
+      "beskrivning": "Fältvakt och eskort för tidsdyk. Tränad i närkamp, flyktvägar, spaning och kallblodigt agerande under hot.",
+      "preset": {
+        "KOM": 2,
+        "KRE": 2,
+        "EST": 1,
+        "KUN": 2,
+        "LOG": 3,
+        "FYS": 4,
+        "PSY": 3,
+        "TEK": 3
+      },
+      "start_utrustning": [
+        "Förstärkt resedolk / batong",
+        "Ljusabsorberande resmantel",
+        "Nödbloss (kemiskt)"
+      ]
+    },
+    {
+      "id": "psykolog",
+      "namn": "Psykolog",
+      "orig": "Psychologist",
+      "citat": "”Rädsla, skuld och längtan har aldrig förändrats på tiotusen år. Den som ljuger avslöjar sig alltid i pausen före svaret.”",
+      "beskrivning": "Genomskådar lögner, lugnar panik, hanterar mental belastning och förstår vad som driver nyckelpersonerna i varje epok.",
+      "preset": {
+        "KOM": 3,
+        "KRE": 2,
+        "EST": 2,
+        "KUN": 3,
+        "LOG": 3,
+        "FYS": 2,
+        "PSY": 4,
+        "TEK": 1
+      },
+      "start_utrustning": [
+        "Fältjournal i läder",
+        "Fickur för andningsrytm",
+        "Tidsenlig myntpung"
+      ]
+    },
+    {
+      "id": "antropolog",
+      "namn": "Antropolog",
+      "orig": "Anthropologist",
+      "citat": "”Historikern läser krönikorna om kungar. Jag tittar på hur folk håller skeden, ber vid måltiden och tittar bort när en främling stiger in.”",
+      "beskrivning": "Mästare på vardagskultur, kroppsspråk, ritualer och lokala tabun — svårast av alla att avslöja som utomstående.",
+      "preset": {
+        "KOM": 3,
+        "KRE": 3,
+        "EST": 3,
+        "KUN": 4,
+        "LOG": 2,
+        "FYS": 2,
+        "PSY": 2,
+        "TEK": 1
+      },
+      "start_utrustning": [
+        "Skissbok med kultursymboler",
+        "Bytesvaror anpassade till epoken",
+        "Tidsenlig resväska"
+      ]
+    }
+  ],
+  "personlighetsdrag": [
+    {
+      "nr": 1,
+      "namn": "Allvarlig"
+    },
+    {
+      "nr": 2,
+      "namn": "Anpassningsbar"
+    },
+    {
+      "nr": 3,
+      "namn": "Disciplinerad"
+    },
+    {
+      "nr": 4,
+      "namn": "Aktsam"
+    },
+    {
+      "nr": 5,
+      "namn": "Ansvarsfull"
+    },
+    {
+      "nr": 6,
+      "namn": "Banbrytande"
+    },
+    {
+      "nr": 7,
+      "namn": "Alert"
+    },
+    {
+      "nr": 8,
+      "namn": "Arbetsam"
+    },
+    {
+      "nr": 9,
+      "namn": "Rörlig"
+    },
+    {
+      "nr": 10,
+      "namn": "Ambitiös"
+    },
+    {
+      "nr": 11,
+      "namn": "Bestämd"
+    },
+    {
+      "nr": 12,
+      "namn": "Behärskad"
+    },
+    {
+      "nr": 13,
+      "namn": "Överbeskyddande"
+    },
+    {
+      "nr": 14,
+      "namn": "Trovärdig"
+    },
+    {
+      "nr": 15,
+      "namn": "Obehärskad",
+      "mod": {
+        "target": "PSY",
+        "delta": -1,
+        "label": "−1 PSY"
+      }
+    },
+    {
+      "nr": 16,
+      "namn": "Initiativtagande"
+    },
+    {
+      "nr": 17,
+      "namn": "Driven"
+    },
+    {
+      "nr": 18,
+      "namn": "Energisk"
+    },
+    {
+      "nr": 19,
+      "namn": "Ihärdig"
+    },
+    {
+      "nr": 20,
+      "namn": "Expert"
+    },
+    {
+      "nr": 21,
+      "namn": "Effektiv"
+    },
+    {
+      "nr": 22,
+      "namn": "Diskret"
+    },
+    {
+      "nr": 23,
+      "namn": "Eftertänksam"
+    },
+    {
+      "nr": 24,
+      "namn": "Genomtänkt"
+    },
+    {
+      "nr": 25,
+      "namn": "Glad"
+    },
+    {
+      "nr": 26,
+      "namn": "Ekonomisk"
+    },
+    {
+      "nr": 27,
+      "namn": "Diplomatisk"
+    },
+    {
+      "nr": 28,
+      "namn": "Grundlig"
+    },
+    {
+      "nr": 29,
+      "namn": "Exceptionell"
+    },
+    {
+      "nr": 30,
+      "namn": "Dynamisk"
+    },
+    {
+      "nr": 31,
+      "namn": "Karismatisk",
+      "mod": {
+        "target": "KOM",
+        "delta": 1,
+        "label": "+1 KOM"
+      }
+    },
+    {
+      "nr": 32,
+      "namn": "Feg",
+      "mod": {
+        "target": "WP",
+        "delta": -1,
+        "label": "−1 WP"
+      }
+    },
+    {
+      "nr": 33,
+      "namn": "Kvalitetsmedveten"
+    },
+    {
+      "nr": 34,
+      "namn": "Impulsiv"
+    },
+    {
+      "nr": 35,
+      "namn": "Kvicktänkt"
+    },
+    {
+      "nr": 36,
+      "namn": "Okarismatisk"
+    },
+    {
+      "nr": 37,
+      "namn": "Lyhörd",
+      "mod": {
+        "target": "KOM",
+        "delta": 1,
+        "label": "+1 KOM"
+      }
+    },
+    {
+      "nr": 38,
+      "namn": "Naiv"
+    },
+    {
+      "nr": 39,
+      "namn": "Försiktig"
+    },
+    {
+      "nr": 40,
+      "namn": "Lugn"
+    },
+    {
+      "nr": 41,
+      "namn": "Konsekvent"
+    },
+    {
+      "nr": 42,
+      "namn": "Odisciplinerad"
+    },
+    {
+      "nr": 43,
+      "namn": "Kunnig"
+    },
+    {
+      "nr": 44,
+      "namn": "Insiktsfull"
+    },
+    {
+      "nr": 45,
+      "namn": "Klok"
+    },
+    {
+      "nr": 46,
+      "namn": "Innovativ"
+    },
+    {
+      "nr": 47,
+      "namn": "Erfaren"
+    },
+    {
+      "nr": 48,
+      "namn": "Envis"
+    },
+    {
+      "nr": 49,
+      "namn": "Känslig"
+    },
+    {
+      "nr": 50,
+      "namn": "Kontrollbehov"
+    },
+    {
+      "nr": 51,
+      "namn": "Kreativ"
+    },
+    {
+      "nr": 52,
+      "namn": "Lojal"
+    },
+    {
+      "nr": 53,
+      "namn": "Medmänsklig"
+    },
+    {
+      "nr": 54,
+      "namn": "Mottaglig"
+    },
+    {
+      "nr": 55,
+      "namn": "Lättsam"
+    },
+    {
+      "nr": 56,
+      "namn": "Metodisk"
+    },
+    {
+      "nr": 57,
+      "namn": "Punktlig"
+    },
+    {
+      "nr": 58,
+      "namn": "Obeveklig"
+    },
+    {
+      "nr": 59,
+      "namn": "Mjuk"
+    },
+    {
+      "nr": 60,
+      "namn": "Modig"
+    },
+    {
+      "nr": 61,
+      "namn": "Motiverad",
+      "mod": {
+        "target": "WP",
+        "delta": 1,
+        "label": "+1 WP"
+      }
+    },
+    {
+      "nr": 62,
+      "namn": "Objektiv"
+    },
+    {
+      "nr": 63,
+      "namn": "Enstöring"
+    },
+    {
+      "nr": 64,
+      "namn": "Pålitlig"
+    },
+    {
+      "nr": 65,
+      "namn": "Orädd"
+    },
+    {
+      "nr": 66,
+      "namn": "Otålig"
+    },
+    {
+      "nr": 67,
+      "namn": "Serviceminded"
+    },
+    {
+      "nr": 68,
+      "namn": "Orolig"
+    },
+    {
+      "nr": 69,
+      "namn": "Omsorgsfull"
+    },
+    {
+      "nr": 70,
+      "namn": "Ordningsam"
+    },
+    {
+      "nr": 71,
+      "namn": "Organiserad"
+    },
+    {
+      "nr": 72,
+      "namn": "Mångsidig"
+    },
+    {
+      "nr": 73,
+      "namn": "Långsam"
+    },
+    {
+      "nr": 74,
+      "namn": "Kritisk"
+    },
+    {
+      "nr": 75,
+      "namn": "Pessimist"
+    },
+    {
+      "nr": 76,
+      "namn": "Rationell"
+    },
+    {
+      "nr": 77,
+      "namn": "Velig"
+    },
+    {
+      "nr": 78,
+      "namn": "Pratsam"
+    },
+    {
+      "nr": 79,
+      "namn": "Konservativ"
+    },
+    {
+      "nr": 80,
+      "namn": "Ungdomlig"
+    },
+    {
+      "nr": 81,
+      "namn": "Prestigelös"
+    },
+    {
+      "nr": 82,
+      "namn": "Social"
+    },
+    {
+      "nr": 83,
+      "namn": "Skarp"
+    },
+    {
+      "nr": 84,
+      "namn": "Tuff",
+      "mod": {
+        "target": "FYS",
+        "delta": 1,
+        "label": "+1 FYS"
+      }
+    },
+    {
+      "nr": 85,
+      "namn": "Taktisk"
+    },
+    {
+      "nr": 86,
+      "namn": "Nyfiken"
+    },
+    {
+      "nr": 87,
+      "namn": "Skeptisk"
+    },
+    {
+      "nr": 88,
+      "namn": "Stresstålig",
+      "mod": {
+        "target": "WP",
+        "delta": 1,
+        "label": "+1 WP"
+      }
+    },
+    {
+      "nr": 89,
+      "namn": "Vaksam"
+    },
+    {
+      "nr": 90,
+      "namn": "Noggrann"
+    },
+    {
+      "nr": 91,
+      "namn": "Analytisk",
+      "mod": {
+        "target": "LOG",
+        "delta": 1,
+        "label": "+1 LOG"
+      }
+    },
+    {
+      "nr": 92,
+      "namn": "Rotlös"
+    },
+    {
+      "nr": 93,
+      "namn": "Självsäker"
+    },
+    {
+      "nr": 94,
+      "namn": "Slarvig"
+    },
+    {
+      "nr": 95,
+      "namn": "Uthållig",
+      "mod": {
+        "target": "FATIGUE",
+        "delta": -1,
+        "label": "−1 Utmattning"
+      }
+    },
+    {
+      "nr": 96,
+      "namn": "Självständig"
+    },
+    {
+      "nr": 97,
+      "namn": "Strukturerad"
+    },
+    {
+      "nr": 98,
+      "namn": "Äventyrlig"
+    },
+    {
+      "nr": 99,
+      "namn": "Tidsoptimist"
+    }
+  ],
+  "serie_bocker": [
+    {
+      "id": "bok1",
+      "nummer": "Dyk I",
+      "titel": "Den normandiska krusningen",
+      "epok": "1215 · England",
+      "djup": "Krusning 01 · Medeltid",
+      "meta": "75 paragrafer · Första utgåvan",
+      "omslag": "assets/bilder/omslag_bok1.jpg",
+      "kraver": null,
+      "spelbar": true,
+      "x": 22,
+      "y": 72,
+      "sammanfattning": "Regnpiskade värdshus, baroner i uppror och en omöjlig bronsartefakt under ett översvämmat kloster i 1200-talets England.",
+      "uppdrag": "Landa i juni 1215 fem dagar före Magna Carta vid Runnymede, smält in bland misstänksamma normander och försegla den sjungande bronsresonatorn i kryptan under klostret S:t Jude.",
+      "nyckelaspekter": [
+        "Historiker",
+        "Kommunikatör",
+        "Säkerhet",
+        "Antropolog"
+      ]
+    },
+    {
+      "id": "bok2",
+      "nummer": "Dyk II",
+      "titel": "Bronsförmörkelsen",
+      "epok": "48 f.Kr. · Alexandria",
+      "djup": "Krusning 02 · Antiken",
+      "meta": "Kommande utgåva",
+      "omslag": "assets/bilder/omslag_bok2.svg",
+      "kraver": "bok1",
+      "kraverNamn": "Dyk I",
+      "spelbar": false,
+      "x": 12,
+      "y": 54,
+      "sammanfattning": "Hamnen brinner kring Stora biblioteket medan en hemlig kult hör det mörka regnet falla över Medelhavet.",
+      "uppdrag": "Följ Skuggdykarens koordinater (31°12'N 29°54'E) in i det brinnande Alexandria, rädda de hotade arkiven och stoppa en kult som lärt sig lyssna till mörk materia-oceanen.",
+      "nyckelaspekter": [
+        "Mystiker",
+        "Historiker",
+        "Psykolog",
+        "Politiker"
+      ]
+    },
+    {
+      "id": "bok3",
+      "nummer": "Dyk III",
+      "titel": "Urverkets skugga",
+      "epok": "1599 · Venedig & Prag",
+      "djup": "Krusning 03 · Renässans",
+      "meta": "Kommande utgåva",
+      "omslag": "assets/bilder/omslag_bok3.svg",
+      "kraver": "bok2",
+      "kraverNamn": "Dyk II",
+      "spelbar": false,
+      "x": 38,
+      "y": 42,
+      "sammanfattning": "Pestmasker som speglar Dykarnas hjälmar och en astronom vars mässingsastrolabium kartlagt Mörk materia-oceanen.",
+      "uppdrag": "Navigera renässansens kanaler och observatorier innan ett förbjudet urverksastrolabium fäster en ny tidsrepa över Europa.",
+      "nyckelaspekter": [
+        "Matematiker",
+        "Fysiker",
+        "Läkare",
+        "Estetik"
+      ]
+    },
+    {
+      "id": "bok4",
+      "nummer": "Dyk IV",
+      "titel": "Linjen i djupet",
+      "epok": "1866 · London & Nordatlanten",
+      "djup": "Krusning 04 · Ångålder",
+      "meta": "Kommande utgåva",
+      "omslag": "assets/bilder/omslag_bok4.svg",
+      "kraver": "bok3",
+      "kraverNamn": "Dyk III",
+      "spelbar": false,
+      "x": 55,
+      "y": 60,
+      "sammanfattning": "Dimmiga Themsenkajer, gamla kopparhjälmar och den transatlantiska telegrafkabeln som tar emot pulser från framtiden.",
+      "uppdrag": "Spåra de omöjliga morsesignalerna längs den nya atlantkabeln och möt sanningen om varför Dykarnas dräkter bär 1800-talets form.",
+      "nyckelaspekter": [
+        "Tekniker",
+        "Säkerhet",
+        "Kommunikatör",
+        "Läkare"
+      ]
+    },
+    {
+      "id": "bok5",
+      "nummer": "Dyk V",
+      "titel": "Spöket i kiselkretsen",
+      "epok": "1977 · Silicon Valley",
+      "djup": "Krusning 05 · Elektronikens gryning",
+      "meta": "Kommande utgåva",
+      "omslag": "assets/bilder/omslag_bok5.svg",
+      "kraver": "bok4",
+      "kraverNamn": "Dyk IV",
+      "spelbar": false,
+      "x": 72,
+      "y": 36,
+      "sammanfattning": "Garagelabb, kalla krigets skuggor och en tidig Apple-dator som bär på en slinga från framtidens Ankarstation.",
+      "uppdrag": "Infiltrera 1970-talets garagelabb i Kalifornien, hacka den tidiga prototypdatorn och kapa den algoritmiska slinga som ekar upp till Pelagos.",
+      "nyckelaspekter": [
+        "Tekniker",
+        "Fysiker",
+        "Matematiker",
+        "Psykolog"
+      ]
+    },
+    {
+      "id": "bok6",
+      "nummer": "Dyk VI",
+      "titel": "Molnet och oceanen",
+      "epok": "Okänt år · Ankarstationen Pelagos",
+      "djup": "Krusning 06 · Konvergens",
+      "meta": "Kommande final",
+      "omslag": "assets/bilder/omslag_bok6.svg",
+      "kraver": "bok5",
+      "kraverNamn": "Dyk V",
+      "spelbar": false,
+      "x": 88,
+      "y": 24,
+      "sammanfattning": "Oceanen hotar att avdunsta i ett enda fruset moln. Alla fem krusningar möts i seriens stora final.",
+      "uppdrag": "Dyka mellan sammanflätade fragment av alla tidigare epoker — inklusive ett förflutet 2000-tal — och rädda kretsloppet mellan regn, ocean och moln.",
+      "nyckelaspekter": [
+        "Alla 11 Aspekter"
+      ]
+    }
+  ]
+}

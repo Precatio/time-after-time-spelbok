@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1824"/>
+      <stop offset="55%" stop-color="#173447"/>
+      <stop offset="100%" stop-color="#2b1e16"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="42%" r="44%">
+      <stop offset="0%" stop-color="#d49b4b" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#3c8d94" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1824" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky2)"/>
+  <rect width="600" height="800" fill="url(#glow2)"/>
+  <!-- Concentric dark-matter ripples -->
+  <g fill="none" stroke="#5cc4c6" stroke-opacity="0.28">
+    <circle cx="300" cy="310" r="85" stroke-width="1.5"/>
+    <circle cx="300" cy="310" r="145" stroke-width="1.2" stroke-dasharray="6 8"/>
+    <circle cx="300" cy="310" r="215" stroke-width="1"/>
+    <circle cx="300" cy="310" r="285" stroke-width="0.8" stroke-opacity="0.16"/>
+  </g>
+  <!-- Eclipse disk -->
+  <circle cx="300" cy="310" r="56" fill="#0a1219" stroke="#d4a253" stroke-width="4"/>
+  <circle cx="300" cy="310" r="64" fill="none" stroke="#d4a253" stroke-opacity="0.45" stroke-width="1.2"/>
+  <!-- Great Library colonnade silhouette -->
+  <path d="M0 590 L600 590 L600 800 L0 800 Z" fill="#09131c"/>
+  <g fill="#122433" stroke="#b98a42" stroke-opacity="0.45" stroke-width="1.2">
+    <polygon points="80,530 300,455 520,530"/>
+    <rect x="95" y="530" width="410" height="18"/>
+    <rect x="118" y="548" width="22" height="115"/>
+    <rect x="176" y="548" width="22" height="115"/>
+    <rect x="234" y="548" width="22" height="115"/>
+    <rect x="292" y="548" width="22" height="115"/>
+    <rect x="350" y="548" width="22" height="115"/>
+    <rect x="408" y="548" width="22" height="115"/>
+    <rect x="462" y="548" width="22" height="115"/>
+  </g>
+  <!-- Water reflections -->
+  <g stroke="#d49b4b" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="150" y1="690" x2="450" y2="690"/>
+    <line x1="190" y1="712" x2="410" y2="712"/>
+    <line x1="230" y1="736" x2="370" y2="736"/>
+    <line x1="260" y1="758" x2="340" y2="758"/>
+  </g>
+  <!-- Upward rain streaks -->
+  <g stroke="#7be0de" stroke-opacity="0.32" stroke-width="1">
+    <line x1="90" y1="120" x2="90" y2="210"/>
+    <line x1="170" y1="70" x2="170" y2="175"/>
+    <line x1="430" y1="85" x2="430" y2="195"/>
+    <line x1="510" y1="150" x2="510" y2="260"/>
+    <line x1="250" y1="40" x2="250" y2="130"/>
+    <line x1="365" y1="55" x2="365" y2="145"/>
+  </g>
+</svg>

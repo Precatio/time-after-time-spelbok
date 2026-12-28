@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('tat_color_scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>TIME AFTER TIME · Dyk I: Den normandiska krusningen</title>
+  <meta name="description" content="En interaktiv spelboksserie om tidsdykare i Mörk materia-oceanen. Skapa din Dykare med 11 Aspekter, 8 Traits, 99 Personlighetsdrag och spela med 1–4T6, Kaostärning, Chansslag, Viljestyrka och 2T6 Tur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       FRAMSIDA — SERIEHYLLA MED ALLA SEX TIDSDYK
+       ============================================================ -->
+  <div class="page active" id="page-titel">
+    <div class="library-shell">
+      <header class="library-header">
+        <div class="title-subtitle">Ankarstationen Pelagos &bull; Sex oläkta krusningar i oceanen</div>
+        <h1 class="title-main">TIME AFTER TIME</h1>
+        <div class="rule-ornament"><span>◎</span></div>
+        <p class="library-intro">
+          Tid, materia och rum är ett ständigt regn över en ocean av mörk materia.<br>
+          Välj ditt dyk nedan — skapa din Dykare, bär din täckmantel genom historiens epoker och försegla krusningarna innan oceanen slutar läka.
+        </p>
+      </header>
+
+      <section class="book-shelf-grid" id="book-shelf-grid" aria-label="TIME AFTER TIME — Seriens sex tidsdyk"></section>
+
+      <footer class="library-footer">
+        <div class="library-footer-actions">
+          <button type="button" class="btn btn-sm" id="btn-titel-bokmarken">Bokmärken &amp; sparfil</button>
+          <button type="button" class="btn btn-sm" id="btn-titel-tidskarta">Tidsoceanen (Karta)</button>
+          <button type="button" class="btn btn-sm" id="btn-titel-regler">Regelhandbok</button>
+          <button type="button" class="btn btn-sm" id="btn-oppna-las-upp">Lås upp med Dykloggskort</button>
+          <button type="button" class="btn btn-sm" id="btn-theme-toggle-home">Växla läsläge</button>
+        </div>
+        <p class="save-notice-inline">
+          Dykardossier, framsteg och upplåsta dyk sparas lokalt i din webbläsare (<code>localStorage</code>) och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd <em>Bokmärken &amp; sparfil</em> för att säkerhetskopiera din resa.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PROLOG / UPPDRAGSGENOMGÅNG
+       ============================================================ -->
+  <div class="page" id="page-prolog">
+    <article class="prolog-sheet">
+      <div class="prolog-eyebrow" id="prolog-eyebrow">TIME AFTER TIME &bull; DYK I</div>
+      <h1 class="prolog-title" id="prolog-title">Regn över en ocean av mörk materia</h1>
+      <div class="prolog-subtitle" id="prolog-subtitle">Ur Dykarkårens instruktionsbok</div>
+      <div class="rule-ornament"><span>◎</span></div>
+
+      <div class="para-text prolog-body" id="prolog-body"></div>
+
+      <div class="prolog-actions">
+        <button type="button" class="btn btn-primary" id="btn-prolog-vidare">◎ Skapa din Dykare</button>
+        <button type="button" class="btn" id="btn-prolog-tillbaka" style="display:none">‹ Tillbaka till dyket</button>
+        <button type="button" class="btn btn-sm" id="btn-prolog-hylla">‹ Alla sex dyk</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============================================================
+       DYKARSKAPARE (11 ASPEKTER, 20 POÄNG / 8 TRAITS, 99 DRAG)
+       ============================================================ -->
+  <div class="page" id="page-karaktar">
+    <div class="creation-wrap">
+      <div class="page-header">
+        <div class="title-subtitle" id="karaktar-eyebrow">Ankarstationen Pelagos &bull; Dyk I: 1215 England</div>
+        <h1 id="karaktar-rubrik">Skapa din Dykare</h1>
+        <p>Välj din Aspekt bland de elva disciplinerna, fördela 20 poäng över dina 8 Traits (1–4T6) och forma din karaktär med 1–2 personlighetsdrag ur listan på 99.</p>
+      </div>
+
+      <!-- 1. Namn & Utseende -->
+      <section class="creation-section">
+        <h2>1. Namn, anropssignal &amp; täckmantel</h2>
+        <div class="name-input-row">
+          <input type="text" id="input-namn" class="text-input" maxlength="28" value="Edvard" placeholder="Skriv Dykarens namn...">
+          <div class="name-chips" id="namn-chips"></div>
+        </div>
+        <div class="appearance-setup">
+          <label for="input-utseende">Utseende &amp; tidsförklädnad (valfritt)</label>
+          <input type="text" id="input-utseende" class="text-input" maxlength="160" placeholder="T.ex. grå vadmalskappa, mässingskronometer innanför kragen...">
+          <div class="mini-chips" id="utseende-chips"></div>
+        </div>
+      </section>
+
+      <!-- 2. 11 Aspekter -->
+      <section class="creation-section">
+        <h2>2. Välj din Aspekt <span class="count-badge">11 discipliner</span></h2>
+        <p class="section-hint">Din Aspekt anger din roll på Ankarstationen, ger dig anpassad startutrustning, öppnar egna val i berättelsen och laddar en rekommenderad 20-poängsmall (som du sedan fritt kan justera).</p>
+        <div class="aspect-grid" id="aspect-grid"></div>
+        <div class="aspect-detail-box" id="aspect-detail-box"></div>
+      </section>
+
+      <!-- 3. 20 poäng på 8 Traits (1–4T6) -->
+      <section class="creation-section">
+        <div class="section-head-row">
+          <h2>3. Fördela 20 poäng på 8 Traits <span class="count-badge" id="trait-points-badge">20 / 20</span></h2>
+          <button type="button" class="btn btn-sm" id="btn-reset-traits">Återställ Aspektmall</button>
+        </div>
+        <p class="section-hint">Varje Trait har mellan <strong>1 och 4 tärningar (T6)</strong>: <em>1 = Grundläggande</em>, <em>2 = Vardaglig</em>, <em>3 = God</em>, <em>4 = Expert</em>. Du måste fördela exakt 20 poäng innan dyket kan börja.</p>
+        <div class="trait-allocator-grid" id="trait-allocator-grid"></div>
+      </section>
+
+      <!-- 4. 99 Personlighetsdrag -->
+      <section class="creation-section">
+        <div class="section-head-row">
+          <h2>4. Personlighetsdrag (1–99) <span class="count-badge" id="drag-count-badge">0 / 2 valda</span></h2>
+          <div class="drag-tools">
+            <button type="button" class="btn btn-sm" id="btn-slumpa-drag">◎ Slumpa 2 drag (T100)</button>
+            <button type="button" class="btn btn-sm" id="btn-rensa-drag">Rensa</button>
+          </div>
+        </div>
+        <p class="section-hint">Välj eller slumpa upp till <strong>2 personlighetsdrag</strong>. Vissa drag ger en fast bonus eller avdrag (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 WP</code>, <code>−1 Utmattning</code>). Positiva personlighetsbonusar stackar inte (max <code>+1</code>).</p>
+
+        <div class="selected-drags-bar" id="selected-drags-bar"></div>
+
+        <div class="drag-filter-row">
+          <input type="search" id="input-drag-sok" class="text-input" placeholder="Sök bland alla 99 personlighetsdrag (t.ex. Karismatisk, Analytisk, Uthållig)...">
+          <label class="filter-toggle">
+            <input type="checkbox" id="chk-endast-mod">
+            <span>Visa bara drag med regelbonus/avdrag</span>
+          </label>
+        </div>
+        <div class="personality-grid" id="personality-grid"></div>
+      </section>
+
+      <!-- 5. Sammanfattning av grundresurser -->
+      <section class="creation-section">
+        <h2>Grundresurser &amp; Regler inför dyket</h2>
+        <div class="summary-stats-grid">
+          <div class="summary-stat-card">
+            <span class="stat-label">Viljestyrka (WP)</span>
+            <span class="stat-value" id="prev-wp">2T6</span>
+            <span class="stat-sub">Lyckat slag ger +1T6 · varje försök ger +1 Utmattning</span>
+          </div>
+          <div class="summary-stat-card">
+            <span class="stat-label">Utmattningsgräns</span>
+            <span class="stat-value" id="prev-fatigue-max">5</span>
+            <span class="stat-sub">Vid max blir du Utmattad (1T6 på alla slag)</span>
+          </div>
+          <div class="summary-stat-card">
+            <span class="stat-label">Tur (Luck)</span>
+            <span class="stat-value">2T6</span>
+            <span class="stat-sub">Använd när som helst under dyket · återställs nästa bok</span>
+          </div>
+          <div class="summary-stat-card">
+            <span class="stat-label">Chansslag &amp; Kaos</span>
+            <span class="stat-value">Vit / Svart</span>
+            <span class="stat-sub">Obegränsade Chansslag · hälften 1:or = Obalans (Clumsy)</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="creation-commit-bar">
+        <button type="button" class="btn" id="btn-karaktar-tillbaka">‹ Tillbaka till prologen</button>
+        <button type="button" class="btn btn-primary" id="btn-starta-spel">◎ Inled tidsdyket (1215)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SPELSIDAN — LÄSVY + DYKARDOSSIER
+       ============================================================ -->
+  <div class="page" id="page-spel">
+    <!-- Kompakt mobilrad (<= 860px) -->
+    <header class="mobile-hud" id="mobile-hud" aria-label="Snabbstatus och dykverktyg">
+      <div class="mobile-hud-stats">
+        <span class="mob-pill mob-para" id="mob-para">§ —</span>
+        <span class="mob-pill" id="mob-fatigue" title="Utmattning">Utm 0/5</span>
+        <span class="mob-pill" id="mob-luck" title="Tur-tärningar kvar">Tur 2T</span>
+        <span class="mob-pill is-chaos" id="mob-clumsy" style="display:none" title="Buren Kaostärning (Clumsy)">Kaos!</span>
+      </div>
+      <div class="mobile-hud-actions">
+        <button type="button" class="mob-hud-btn" id="btn-mob-karta">Karta</button>
+        <button type="button" class="mob-hud-btn mob-hud-btn-primary" id="btn-mob-tavla" aria-controls="spel-sidebar" aria-expanded="false">Dossier</button>
+      </div>
+    </header>
+
+    <div class="spel-layout">
+      <!-- Vänster: Paragraftext & Interaktiva Utmaningar -->
+      <main class="spel-main" id="spel-main">
+        <div id="paragraf-container">
+          <div class="para-nummer">§ —</div>
+          <h1 class="para-titel">Laddar tidsdyk...</h1>
+        </div>
+      </main>
+
+      <!-- Bakgrundsskugga för mobilens utdragbara dossier -->
+      <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+      <!-- Höger: Dykardossier -->
+      <aside class="spel-sidebar" id="spel-sidebar" aria-label="Dykardossier">
+        <div class="drawer-mobile-header">
+          <span class="drawer-mobile-title">Dykardossier</span>
+          <button type="button" class="dialog-close-btn" id="btn-stang-tavla" aria-label="Stäng dykardossier">✕</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Dykare</h3></div>
+          <div class="sidebar-kv">
+            <div class="kv-row">
+              <span class="kv-label">Namn</span>
+              <span class="kv-val strong" id="sid-namn">—</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Aspekt</span>
+              <span class="kv-val accent" id="sid-aspekt">—</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Viljestyrka</span>
+              <span class="kv-val mono" id="sid-wp">2T6</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Täckmantel</span>
+              <span class="kv-val cover-pill" id="sid-tackmantel">Intakt</span>
+            </div>
+          </div>
+          <div class="sid-utseende" id="sid-utseende" style="display:none"></div>
+        </div>
+
+        <!-- Utmattning, Clumsy & Tur -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <h3>Utmattning &amp; Tur</h3>
+            <span class="mono-badge" id="fatigue-number">0 / 5</span>
+          </div>
+          <div class="fatigue-track" id="fatigue-track" aria-label="Utmattningsmätare"></div>
+          <div class="fatigue-status" id="fatigue-warning">Varje Viljestyrkeförsök ger +1 Utmattning (5 = Utmattad).</div>
+
+          <div class="clumsy-alert-box" id="sid-clumsy-box" style="display:none"></div>
+
+          <div class="luck-row">
+            <span class="kv-label">Tur-tärningar (2T6)</span>
+            <div class="luck-tokens" id="sid-luck-pips"></div>
+          </div>
+        </div>
+
+        <!-- 8 Traits -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <h3>Traits</h3>
+            <span class="mono-badge">1–4T6</span>
+          </div>
+          <div class="traits-compact-list" id="sid-traits-lista"></div>
+        </div>
+
+        <!-- Personlighetsdrag -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Personlighetsdrag</h3></div>
+          <div class="drag-pills-wrap" id="sid-drag-lista"></div>
+        </div>
+
+        <!-- Utrustning -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <h3>Fältutrustning</h3>
+            <span class="mono-badge" id="utr-count">0 / 8</span>
+          </div>
+          <div class="inventory-list" id="inv-lista"></div>
+        </div>
+
+        <!-- Särskilda föremål & Artefakter -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Ankare &amp; Artefakter</h3></div>
+          <div class="inventory-list" id="sarskilt-lista"></div>
+        </div>
+
+        <!-- Dykloggsmärken -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Dykloggsmärken</h3></div>
+          <div class="mark-list" id="sid-marken"></div>
+        </div>
+
+        <!-- Verktyg -->
+        <div class="sidebar-section sidebar-tools-section">
+          <div class="sidebar-section-header"><h3>Dykverktyg</h3></div>
+          <div class="para-nav-rad">
+            <span class="para-nav mono" id="sid-para">§ —</span>
+            <span class="save-status-pill" id="sid-spara-status">Sparat lokalt</span>
+          </div>
+          <div class="bokverktyg-grid">
+            <button type="button" class="btn btn-sm" id="btn-visa-karta">Tidskarta</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-faltbok">Fältbok <span id="badge-ledtradar" class="tool-badge">0</span></button>
+            <button type="button" class="btn btn-sm" id="btn-visa-bokmarken">Bokmärken</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-prolog">Prolog</button>
+            <button type="button" class="btn btn-sm" id="btn-theme-toggle-sid">Läsläge</button>
+          </div>
+          <div class="sidebar-bottom-btns">
+            <button type="button" class="btn btn-sm" id="btn-byt-bok-sid">Alla sex dyk</button>
+            <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid">Ny Dykare</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     DIALOG: HYDROGRAFISK TIDSKARTA & EPOKKARTA
+     ============================================================ -->
+<dialog id="dialog-tidskarta" class="book-dialog book-dialog-wide" closedby="any" aria-labelledby="dialog-karta-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Ankarstationen Pelagos &bull; Hydrografi</div>
+      <h1 id="dialog-karta-titel">Tidsoceanen &amp; Epokkarta</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng karta">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <div class="map-tabs" role="tablist">
+      <button type="button" class="btn btn-sm map-tab-btn active" data-map-tab="epok">Dyk I · Wychford 1215</button>
+      <button type="button" class="btn btn-sm map-tab-btn" data-map-tab="ocean">Tidsoceanen · Alla 6 Krusningar</button>
+    </div>
+    <div class="hydro-map-stage" id="hydro-map-stage"></div>
+    <div class="map-info-card" id="map-info-card">
+      <div class="map-info-eyebrow" id="map-info-eyebrow">Epokkoordinat</div>
+      <h2 id="map-info-namn">Videhultet (Landningszon)</h2>
+      <p id="map-info-text">Välj en markör på kartan för att granska platsen eller krusningen.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: FÄLTBOK (LEDTRÅDAR, DYKLOGGSMÄRKEN & ANTECKNINGAR)
+     ============================================================ -->
+<dialog id="dialog-faltbok" class="book-dialog" closedby="any" aria-labelledby="dialog-faltbok-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Dykarens fältjournal</div>
+      <h1 id="dialog-faltbok-titel">Fältbok &amp; Ledtrådar</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng fältbok">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body notebook-layout">
+    <section class="notebook-panel">
+      <h2>Upptäckta ledtrådar</h2>
+      <div id="ledtrad-lista" class="ledtrad-lista"></div>
+      <h2 style="margin-top:1.4rem">Dykloggsmärken</h2>
+      <div id="marke-detalj-lista" class="ledtrad-lista"></div>
+    </section>
+    <section class="notebook-panel">
+      <h2>Egna fältanteckningar</h2>
+      <p class="notebook-hint">Skriv ned namn, koder, misstankar eller tidslinjespår. Sparas automatiskt lokalt.</p>
+      <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="12" placeholder="Anteckna iakttagelser från 1215 års England..."></textarea>
+    </section>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: BOKMÄRKEN & SPARFIL
+     ============================================================ -->
+<dialog id="dialog-bokmarken" class="book-dialog" closedby="any" aria-labelledby="dialog-bokmarken-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Framsteg &amp; Säkerhetskopia</div>
+      <h1 id="dialog-bokmarken-titel">Bokmärken &amp; Sparfil</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng bokmärken">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <div class="cookie-warning-box" role="note">
+      <strong>Viktigt om sparade framsteg:</strong> Din Dykare, dina anteckningar och bokmärken sparas i webbläsarens lokala lagring (<code>localStorage</code>). Ladda gärna ned en <code>.json</code>-säkerhetskopia nedan om du vill bevara din resa permanent.
+    </div>
+    <div class="bookmark-section-title">Manuella bokmärken (3 platser)</div>
+    <div id="bokmarken-lista" class="bokmarken-lista"></div>
+    <div class="bookmark-backup-box">
+      <div>
+        <div class="bookmark-section-title" style="margin:0 0 0.25rem;border:none;padding:0">Säkerhetskopia som fil</div>
+        <p class="notebook-hint" style="margin:0">Exporterar pågående dyk, Dykardossier och alla bokmärken till en <code>.json</code>-fil.</p>
+      </div>
+      <div class="bookmark-backup-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-exportera-sparfil">Ladda ned sparfil</button>
+        <button type="button" class="btn btn-sm" id="btn-importera-sparfil">Läs in sparfil</button>
+        <input type="file" id="input-importera-sparfil" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: REGELHANDBOK
+     ============================================================ -->
+<dialog id="dialog-regler" class="book-dialog" closedby="any" aria-labelledby="dialog-regler-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">TIME AFTER TIME &bull; Officiellt regelsystem</div>
+      <h1 id="dialog-regler-titel">Dykarens Regelhandbok</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng regelhandbok">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body regler-body">
+    <section class="regel-block">
+      <h2>11 Aspekter &amp; 8 Traits (20 poäng, 1–4T6)</h2>
+      <p>Varje Dykare väljer en av <strong>11 Aspekter</strong> och fördelar <strong>20 poäng</strong> över de <strong>8 Traits</strong> (1–4 per egenskap): <em>1T6 = Grundläggande</em>, <em>2T6 = Vardaglig</em>, <em>3T6 = God</em> och <em>4T6 = Expert</em>. Vid ett prov slår du lika många T6 som ditt Trait-värde och jämför totalsumman mot svårighetsgraden (5–18).</p>
+    </section>
+    <section class="regel-block">
+      <h2>Personlighetsdrag (1–99)</h2>
+      <p>Dykare formas bortom sitt yrke av 1–2 personlighetsdrag. Vissa drag ger en fast bonus eller avdrag på slag (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 FYS</code>, <code>+1 WP</code>, <code>−1 PSY</code>, <code>−1 WP</code>, <code>−1 Utmattning</code>). Positiva bonusar stackar aldrig över <code>+1</code>.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Kaostärning &amp; Obalans (Clumsy)</h2>
+      <p>Vid svåra eller pressade prov läggs en <strong>Kaostärning</strong> till slaget — dess resultat <strong>dras ifrån</strong> din totalsumma. Om <strong>minst hälften</strong> av dina slagna färdighetstärningar visar <code>1</code> (t.ex. två 1:or på 4T6 eller en 1:a på 2T6) utlöses <strong>Obalans (Clumsy)</strong>: olyckan kommer i sjok, och du tar med dig <strong>1 Kaostärning</strong> in i ditt <em>nästa</em> prov — oavsett om detta slag lyckades!</p>
+    </section>
+    <section class="regel-block">
+      <h2>Chansslag (Chance Roll — Vit &amp; Svart T6)</h2>
+      <p>Innan du slår ett prov kan du lämna utgången åt ödet — hur många gånger du vill under äventyret. Slå <strong>1 vit T6</strong> och <strong>1 svart T6</strong>. Visar den vita högst <strong>lägger du till</strong> den vita tärningens siffra på ditt kommande slag. Visar den svarta högst <strong>drar du ifrån</strong> den svarta tärningens siffra. Vid lika tar de ut varandra (±0).</p>
+    </section>
+    <section class="regel-block">
+      <h2>Viljestyrka (WP) &amp; Utmattning (Fatigue 0–5)</h2>
+      <p>Alla Aspekter startar med <strong>2T6 Viljestyrka</strong>. Före ett prov kan du slå ett WP-slag mot svårigheten (vanligen 7). Lyckas du får du <strong>+1 extra T6</strong> på ditt efterföljande färdighetsslag. <strong>Varje försök</strong> (lyckat eller ej) ger <strong>+1 Utmattning</strong>. När din Utmattning når <strong>5</strong> (6 med draget <em>Uthållig</em>) blir du <strong>Utmattad</strong>: du slår endast <strong>1T6 på allt</strong> tills du kan vila i din egen tid.</p>
+    </section>
+    <section class="regel-block">
+      <h2>2T6 Tur (Luck)</h2>
+      <p>Varje Dykare får <strong>2T6 Tur</strong> per bok/dyk (återställs inför nästa bok). Du kan spendera 1T6 åt gången eller båda samtidigt — antingen i förväg för att stärka ett kritiskt slag, eller direkt efter ett knappt misslyckande för att försöka vända utgången.</p>
+    </section>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: LÅS UPP MED DYKLOGGSKORT
+     ============================================================ -->
+<dialog id="dialog-las-upp" class="book-dialog" closedby="any" aria-labelledby="dialog-las-upp-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">TIME AFTER TIME &bull; Mellan dyken</div>
+      <h1 id="dialog-las-upp-titel">Lås upp med Dykloggskort</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng dialog">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <p class="slump-intro">
+      När du fullbordar ett dyk låses nästa del upp automatiskt på seriehyllan. Har du spelat på en annan enhet kan du klistra in ditt kopierade <strong>Dykloggskort</strong> här:
+    </p>
+    <div class="import-paste-row">
+      <input type="text" id="input-unlock-kort" class="text-input" placeholder="TIME AFTER TIME · DYK I · ... · Märken: ...">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-med-kort">Läs in kort</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: EPOK- & BOKFÖRHANDSVISNING (KLICKBARA KOMMANDE DYK)
+     ============================================================ -->
+<dialog id="dialog-bok-preview" class="book-dialog" closedby="any" aria-labelledby="preview-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow" id="preview-eyebrow">TIME AFTER TIME</div>
+      <h1 id="preview-titel">Epokförhandsvisning</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng förhandsvisning">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body preview-modal-layout">
+    <div class="preview-cover-col">
+      <img id="preview-omslag" src="" alt="" class="preview-cover-img">
+    </div>
+    <div class="preview-info-col">
+      <div class="cover-realm" id="preview-epok"></div>
+      <p id="preview-sammanfattning" class="preview-lead"></p>
+      <div class="preview-box">
+        <strong>Uppdragsbriefing</strong>
+        <p id="preview-uppdrag"></p>
+      </div>
+      <div class="preview-aspects-wrap">
+        <span class="stat-label">Nyckelaspekter i epoken</span>
+        <div id="preview-aspekter" class="drag-pills-wrap" style="margin-top:0.4rem"></div>
+      </div>
+      <p id="preview-status" class="notebook-hint" style="margin-top:1rem"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast-global" role="status" aria-live="polite"></div>
+
+<script src="data/bundle_data.js?v=2"></script>
+<script src="js/diver.js?v=2"></script>
+<script src="js/dice_engine.js?v=2"></script>
+<script src="js/spelbok.js?v=2"></script>
+
+</body>
+</html>
