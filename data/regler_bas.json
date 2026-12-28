@@ -184,7 +184,7 @@
       "id": "tekniker",
       "namn": "Tekniker",
       "orig": "Technician",
-      "citat": "”Densiteten och gravitationen inne i dropparna skiljer sig från jordens — därför bär våra Dykare dräkter som gamla djuphavsdykare. Och jag håller reda på varenda skruv och ventil.”",
+      "citat": "”Densiteten och gravitationen inne i en tidsdroppe skiljer sig kraftigt från jordens egen. Våra Baty-dräkter i gravitationsdämpande metamaterial bara påminner till formen om gamla djuphavsdykare — under skalet är varje ventil, fältspole och tryckkrage ren spjutspetsteknik. Och jag håller reda på varenda skruv.”",
       "beskrivning": "Håller dykardräkter, ankarbojar och lokal teknik vid liv — från medeltida låsverk till 70-talets kretskort.",
       "preset": {
         "KOM": 2,
@@ -785,7 +785,7 @@
       "titel": "Den normandiska krusningen",
       "epok": "1215 · England",
       "djup": "Krusning 01 · Medeltid",
-      "meta": "75 paragrafer · Första utgåvan",
+      "meta": "350 paragrafer · Ensamma Vargen-utgåva",
       "omslag": "assets/bilder/omslag_bok1.jpg",
       "kraver": null,
       "spelbar": true,

@@ -912,8 +912,9 @@ const Spelbok = (() => {
     // Hydrografisk SVG-bakgrund (djupkonturer & flod/tidslinjer)
     const svgPaths = isEpok
       ? `
+        <path d="M 10 24 Q 14 52 22 72" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
         <path d="M 0 74 Q 28 70 50 76 T 100 62" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
-        <path d="M 18 68 Q 28 62 38 58 Q 45 46 47 34 M 38 58 Q 55 52 74 46 L 83 64 M 38 58 Q 46 65 52 70" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
+        <path d="M 22 72 Q 31 64 40 58 Q 46 44 49 30 M 40 58 Q 57 50 74 44 L 85 65 M 40 58 Q 46 66 52 75" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
       `
       : `
         <path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>

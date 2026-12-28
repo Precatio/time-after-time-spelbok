@@ -17,8 +17,8 @@ const DiverManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      metaUrl: 'data/bok1_meta.json?v=1',
-      paragraferUrl: 'data/bok1_paragrafer.json?v=1',
+      metaUrl: 'data/bok1_meta.json?v=3',
+      paragraferUrl: 'data/bok1_paragrafer.json?v=3',
       storageKey: 'tat_bok1_diver',
       stateKey: 'tat_bok1_state',
       bookmarksKey: 'tat_bok1_bokmarken'
@@ -45,7 +45,7 @@ const DiverManager = (() => {
 
   async function laddaReglerBas() {
     if (reglerBas) return reglerBas;
-    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=2', 'regler_bas');
+    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=3', 'regler_bas');
     return reglerBas;
   }
 
@@ -110,9 +110,9 @@ const DiverManager = (() => {
 
     const startSarskilt = [
       'Ankarboj (ihopfälld)',
-      'Dykardräkt (gömd vid ankarplatsen)'
+      'Baty-dräkt Mk VII (kamouflagekapsel)'
     ];
-    const startUtrustning = ['Mässingskronometer'];
+    const startUtrustning = ['Biometrisk kronometer'];
 
     (aspekt.start_utrustning || []).forEach(item => {
       const kat = bokMeta?.foremal_katalog?.[item]?.kategori || 'utrustning';
