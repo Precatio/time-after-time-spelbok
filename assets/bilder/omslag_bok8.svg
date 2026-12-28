@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Uppstigning II: Europas ishav (2640)">
+  <defs>
+    <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060c1a"/>
+      <stop offset="44%" stop-color="#11223b"/>
+      <stop offset="45%" stop-color="#d7ebf5"/>
+      <stop offset="53%" stop-color="#8bb8cf"/>
+      <stop offset="54%" stop-color="#091a2b"/>
+      <stop offset="100%" stop-color="#030912"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground: Deep Space / Thick Europa Ice Crust / Subsurface Ocean -->
+  <rect width="600" height="800" fill="url(#g8)"/>
+
+  <!-- Inner archival frame -->
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#9adcf2" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Top coordinates -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#9adcf2" fill-opacity="0.82">
+    <text x="58" y="72">VIII · II</text>
+    <text x="542" y="72" text-anchor="end">2640 · EUROPAS ISHAV</text>
+  </g>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#9adcf2" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Abstracted Jupiter Horizon Arc in the Upper Void -->
+  <path d="M 110 278 A 230 230 0 0 1 490 278" fill="none" stroke="#d88f59" stroke-opacity="0.72" stroke-width="2.4"/>
+  <path d="M 152 292 A 192 192 0 0 1 448 292" fill="none" stroke="#d88f59" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="5 6"/>
+
+  <!-- Orbital Ring Ellipse -->
+  <ellipse cx="300" cy="238" rx="176" ry="38" fill="none" stroke="#9adcf2" stroke-opacity="0.58" stroke-width="1.4" transform="rotate(-14 300 238)"/>
+
+  <!-- Vertical Quantum Beacon Piercing the Ice Crust -->
+  <line x1="300" y1="126" x2="300" y2="686" stroke="#52e5e0" stroke-width="2"/>
+  <polygon points="300,122 294,136 306,136" fill="#52e5e0"/>
+
+  <!-- Ice-Crust Fracture Geometry -->
+  <polyline points="266,356 290,396 300,432 316,392 336,356" fill="none" stroke="#060c1a" stroke-width="2.4"/>
+  <circle cx="300" cy="394" r="14" fill="#060c1a" stroke="#52e5e0" stroke-width="2"/>
+
+  <!-- Subsurface Ocean Bioluminescent Ripples -->
+  <g fill="none" stroke="#52e5e0">
+    <circle cx="300" cy="566" r="34" stroke-opacity="0.7" stroke-width="1.5"/>
+    <circle cx="300" cy="566" r="78" stroke-opacity="0.38" stroke-width="1.1" stroke-dasharray="4 6"/>
+    <circle cx="300" cy="566" r="126" stroke-opacity="0.2" stroke-width="1"/>
+  </g>
+  <circle cx="300" cy="566" r="6" fill="#d88f59"/>
+
+  <!-- Footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#92b9c7" fill-opacity="0.72">
+    <text x="300" y="736" text-anchor="middle">HORISONT 02 · JUPITER · EUROPA</text>
+  </g>
+</svg>

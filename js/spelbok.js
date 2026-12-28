@@ -208,25 +208,43 @@ const Spelbok = (() => {
     return hamtaAvklaradeBocker().includes(bok.kraver);
   }
 
+  let aktivCykel = 1;
+
   const BOK_ACCENTER = {
     bok1: '#d6a856',
     bok2: '#d89f4c',
     bok3: '#c9584a',
     bok4: '#cf7e4e',
     bok5: '#4be098',
-    bok6: '#36e2e0'
+    bok6: '#36e2e0',
+    bok7: '#5ce8e5',
+    bok8: '#9adcf2',
+    bok9: '#f0d290'
   };
+
+  function hamtaBockerForCykel(cykel = aktivCykel) {
+    return (reglerBas?.serie_bocker || []).filter(b => (b.cykel || 1) === cykel);
+  }
 
   function renderaBokhylla() {
     const grid = document.getElementById('book-shelf-grid');
     if (!grid || !reglerBas?.serie_bocker) return;
     const avklarade = hamtaAvklaradeBocker();
     const admin = arAdminLage();
+    const bocker = hamtaBockerForCykel(aktivCykel);
 
-    // Rendera seriens interaktiva 6-noders tidslinje i headern
+    // Synka cykel-flikar
+    document.querySelectorAll('.cycle-tab-btn').forEach(btn => {
+      const isAct = Number(btn.dataset.cycle) === aktivCykel;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    // Rendera seriens interaktiva tidslinje i headern
     const timeline = document.getElementById('series-timeline-bar');
     if (timeline) {
-      timeline.innerHTML = reglerBas.serie_bocker.map((bok, idx) => {
+      timeline.style.setProperty('--timeline-cols', String(bocker.length));
+      timeline.innerHTML = bocker.map((bok, idx) => {
         const upplast = arBokUpplast(bok);
         const klar = avklarade.includes(bok.id);
         const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
@@ -260,7 +278,7 @@ const Spelbok = (() => {
         grid.parentElement?.insertBefore(adminBar, grid);
       }
       adminBar.innerHTML = `
-        <span>◎ <strong>Admin-läge aktivt</strong> &middot; Författarvy för alla sex nedstigningar.</span>
+        <span>◎ <strong>Admin-läge aktivt</strong> &middot; Författarvy för samtliga böcker i Cykel I &amp; II.</span>
         <button type="button" class="btn btn-sm" id="btn-stang-admin">Stäng av admin-läge</button>
       `;
       adminBar.querySelector('#btn-stang-admin')?.addEventListener('click', () => sattAdminLage(false, true));
@@ -268,7 +286,7 @@ const Spelbok = (() => {
       adminBar.remove();
     }
 
-    grid.innerHTML = reglerBas.serie_bocker.map(bok => {
+    grid.innerHTML = bocker.map(bok => {
       const upplast = arBokUpplast(bok);
       const klar = avklarade.includes(bok.id);
       const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
@@ -288,7 +306,8 @@ const Spelbok = (() => {
             ${sparad
             ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${esc(sparad.namn)}</button>
                  <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Ny nedstigning</button>`
-            : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Starta ${esc(bok.nummer)}</button>`}
+            : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Starta ${esc(bok.nummer)}</button>
+                 <button type="button" class="btn btn-sm btn-ghost" data-cover-import="${bok.id}">⇪ Läs in sparfil (.json)</button>`}
           </footer>
         `;
       } else {
@@ -345,6 +364,13 @@ const Spelbok = (() => {
     grid.querySelectorAll('[data-cover-preview]').forEach(btn => {
       btn.addEventListener('click', () => {
         oppnaBokPreview(btn.dataset.coverPreview);
+      });
+    });
+
+    grid.querySelectorAll('[data-cover-import]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await valjBok(btn.dataset.coverImport);
+        document.getElementById('input-importera-sparfil')?.click();
       });
     });
 
@@ -1009,16 +1035,18 @@ const Spelbok = (() => {
         : '✕ Avbruten nedstigning — Färdloggsrapport');
 
     const introRad = aktivBokId === 'bok6'
-      ? 'Du har nått slutet av hela <strong>TIME AFTER TIME</strong>-serien! Spara detta slutgiltiga Färdloggskort som minne av din Resenärs resa genom alla sex nedstigningar.'
-      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok5'
-        ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
-        : aktivBokId === 'bok4'
-          ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
-          : aktivBokId === 'bok3'
-            ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
-            : aktivBokId === 'bok2'
-              ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
-              : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>'
+      ? 'Du har nått slutet av <strong>Cykel I</strong>! Spara detta Färdloggskort — du kan importera det rakt in i <strong>Cykel II · Uppstigning I: Glasstädernas tidvatten (2284)</strong>.'
+      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok7'
+        ? '<strong>Uppstigning II · Europas ishav (2640 · Omloppsringen &amp; Europa)</strong>'
+        : aktivBokId === 'bok5'
+          ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
+          : aktivBokId === 'bok4'
+            ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
+            : aktivBokId === 'bok3'
+              ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
+              : aktivBokId === 'bok2'
+                ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+                : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>'
       }.`;
 
     return `
@@ -1085,9 +1113,28 @@ const Spelbok = (() => {
     let startY = 0;
     let basePanX = 0;
     let basePanY = 0;
+    const activePointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+
+    const getPinchDist = () => {
+      const pts = [...activePointers.values()];
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    };
 
     stage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      stage.setPointerCapture?.(e.pointerId);
+
+      if (activePointers.size === 2) {
+        dragging = false;
+        pinchStartDist = getPinchDist();
+        pinchStartZoom = mapZoom;
+        stage.classList.add('is-dragging');
+        return;
+      }
       if (mapZoom <= 1) return;
       dragging = true;
       startX = e.clientX;
@@ -1095,10 +1142,18 @@ const Spelbok = (() => {
       basePanX = mapPanX;
       basePanY = mapPanY;
       stage.classList.add('is-dragging');
-      stage.setPointerCapture?.(e.pointerId);
     });
 
     stage.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        const dist = getPinchDist();
+        mapZoom = Math.max(1, Math.min(2.4, +(pinchStartZoom * (dist / pinchStartDist)).toFixed(2)));
+        applyMapTransform();
+        return;
+      }
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const cx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
@@ -1114,9 +1169,13 @@ const Spelbok = (() => {
       applyMapTransform();
     });
 
-    const endDrag = () => {
-      dragging = false;
-      stage.classList.remove('is-dragging');
+    const endDrag = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStartDist = 0;
+      if (activePointers.size === 0) {
+        dragging = false;
+        stage.classList.remove('is-dragging');
+      }
     };
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
@@ -1203,7 +1262,8 @@ const Spelbok = (() => {
     });
 
     const isEpok = aktivKartFlik === 'epok';
-    const punkter = isEpok ? (bokMeta.platser || []) : (reglerBas.serie_bocker || []);
+    const aktivBoksCykel = (reglerBas.serie_bocker.find(b => b.id === aktivBokId)?.cykel) || aktivCykel || 1;
+    const punkter = isEpok ? (bokMeta.platser || []) : hamtaBockerForCykel(aktivBoksCykel);
     if (!punkter.length) return;
 
     const aktuellPlats = aktuellParagraf?.kartpunkt || (punkter[0]?.id || 'pelagos');
@@ -1214,7 +1274,7 @@ const Spelbok = (() => {
     if (modeEl) {
       modeEl.textContent = isEpok
         ? `${bokMeta.bok.nummer.toUpperCase()} // ${bokMeta.bok.epok.toUpperCase()}`
-        : 'TIDSOCEANEN // 6 KRUSNINGAR';
+        : (aktivBoksCykel === 2 ? 'CYKEL II // FRAMTIDENS HORISONT (3 DELAR)' : 'TIDSOCEANEN // CYKEL I (6 KRUSNINGAR)');
     }
     const progEl = document.getElementById('map-progress-pill');
     if (progEl) {
@@ -1222,14 +1282,23 @@ const Spelbok = (() => {
         const visitedCount = punkter.filter(pt => besoktaCounts[pt.id]).length;
         progEl.textContent = `SEKTORER: ${visitedCount} / ${punkter.length}`;
       } else {
-        progEl.textContent = `FÖRSEGLADE: ${avklarade.length} / ${punkter.length}`;
+        const klarCount = punkter.filter(pt => avklarade.includes(pt.id)).length;
+        progEl.textContent = `FÖRSEGLADE: ${klarCount} / ${punkter.length}`;
       }
     }
 
     // Hydrografisk SVG-bakgrund (djupkonturer & flod/hamn/tidslinjer)
     let basePaths = '';
     if (!isEpok) {
-      basePaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#36e2e0" stroke-width="1.15" stroke-dasharray="2.4 1.8" stroke-opacity="0.72"/>`;
+      basePaths = aktivBoksCykel === 2
+        ? `<path d="M 22 64 Q 38 54 54 44 T 84 24" fill="none" stroke="#5ce8e5" stroke-width="1.2" stroke-dasharray="2.4 1.8" stroke-opacity="0.78"/>`
+        : `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#36e2e0" stroke-width="1.15" stroke-dasharray="2.4 1.8" stroke-opacity="0.72"/>`;
+    } else if (aktivBokId === 'bok7') {
+      basePaths = `
+        <path d="M 10 20 Q 16 46 22 68" fill="none" stroke="#5ce8e5" stroke-width="1.05" stroke-dasharray="1.6 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 60 Q 32 54 64 62 T 100 54" fill="none" stroke="#3aa7b0" stroke-width="2" stroke-opacity="0.45"/>
+        <path d="M 22 68 L 38 46 L 60 32 L 74 58 L 88 72 M 38 46 L 44 76 L 74 58" fill="none" stroke="#e3c06f" stroke-width="0.95" stroke-dasharray="2 1.8" stroke-opacity="0.75"/>
+      `;
     } else if (aktivBokId === 'bok6') {
       basePaths = `
         <circle cx="90" cy="48" r="18" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2 2" stroke-opacity="0.38"/>
@@ -1619,24 +1688,37 @@ const Spelbok = (() => {
   function importeraSparfil(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const data = JSON.parse(String(reader.result || '{}'));
         if (data.serie !== 'TIME AFTER TIME' || !data.diver) {
           throw new Error('Ogiltig sparfil');
         }
+        // Växla automatiskt till den bok sparfilen tillhör (stöder byte mellan enheter/plattformar)
+        if (data.bokId && data.bokId !== aktivBokId) {
+          await valjBok(data.bokId);
+        } else if (!allaParagrafer.length) {
+          await valjBok(aktivBokId);
+        }
         const cfg = DiverManager.hamtaAktivBokKonfig();
         localStorage.setItem(cfg.storageKey, JSON.stringify(data.diver));
         if (data.state) localStorage.setItem(cfg.stateKey, JSON.stringify(data.state));
         if (Array.isArray(data.bokmarken)) sparaBokmarken(data.bokmarken);
-        if (Array.isArray(data.avklarade)) localStorage.setItem(UNLOCK_KEY, JSON.stringify(data.avklarade));
+        if (Array.isArray(data.avklarade)) {
+          const merged = [...new Set([...hamtaAvklaradeBocker(), ...data.avklarade])];
+          localStorage.setItem(UNLOCK_KEY, JSON.stringify(merged));
+        }
+        // Synka aktiv cykel-flik på startsidan om sparfilen tillhör Cykel II
+        const bokInfo = reglerBas?.serie_bocker?.find(b => b.id === aktivBokId);
+        if (bokInfo?.cykel) aktivCykel = bokInfo.cykel;
+
         DiverManager.laddaDiver();
         spelState = data.state || { paragrafId: 1, besokta: [1] };
         document.getElementById('dialog-bokmarken')?.close();
         renderaBokhylla();
         visaSida('spel');
         gaTillParagraf(spelState.paragrafId, false);
-        visaToast('Sparfil inläst!', 'teal');
+        visaToast(`Sparfil inläst: ${data.diver.namn} (${bokMeta?.bok?.nummer || aktivBokId} · § ${spelState.paragrafId})!`, 'teal');
       } catch (e) {
         visaToast('Kunde inte läsa sparfilen — kontrollera att det är en giltig TIME AFTER TIME-fil.', 'danger');
       }
@@ -1717,6 +1799,14 @@ const Spelbok = (() => {
     document.getElementById('btn-stang-tavla')?.addEventListener('click', stangMobilTavla);
     document.getElementById('drawer-backdrop')?.addEventListener('click', stangMobilTavla);
 
+    // Cykel I / Cykel II flikar på startsidan
+    document.querySelectorAll('.cycle-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        aktivCykel = Number(btn.dataset.cycle) || 1;
+        renderaBokhylla();
+      });
+    });
+
     // Tidskarta flikar
     document.querySelectorAll('.map-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1730,10 +1820,12 @@ const Spelbok = (() => {
       DiverManager.sparaAnteckningar(e.target.value);
     });
 
-    // Sparfil
+    // Sparfil (från bokmärkesdialog, prolog, karaktärsskapare & bokkort)
     document.getElementById('btn-exportera-sparfil')?.addEventListener('click', exporteraSparfil);
-    document.getElementById('btn-importera-sparfil')?.addEventListener('click', () => {
-      document.getElementById('input-importera-sparfil')?.click();
+    ['btn-importera-sparfil', 'btn-prolog-importera-sparfil', 'btn-karaktar-importera-sparfil'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', () => {
+        document.getElementById('input-importera-sparfil')?.click();
+      });
     });
     document.getElementById('input-importera-sparfil')?.addEventListener('change', (e) => {
       importeraSparfil(e.target.files?.[0]);

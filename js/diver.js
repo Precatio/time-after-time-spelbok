@@ -17,51 +17,59 @@ const DiverManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      metaUrl: 'data/bok1_meta.json?v=9',
-      paragraferUrl: 'data/bok1_paragrafer.json?v=9',
+      metaUrl: 'data/bok1_meta.json?v=10',
+      paragraferUrl: 'data/bok1_paragrafer.json?v=10',
       storageKey: 'tat_bok1_diver',
       stateKey: 'tat_bok1_state',
       bookmarksKey: 'tat_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      metaUrl: 'data/bok2_meta.json?v=9',
-      paragraferUrl: 'data/bok2_paragrafer.json?v=9',
+      metaUrl: 'data/bok2_meta.json?v=10',
+      paragraferUrl: 'data/bok2_paragrafer.json?v=10',
       storageKey: 'tat_bok2_diver',
       stateKey: 'tat_bok2_state',
       bookmarksKey: 'tat_bok2_bokmarken'
     },
     bok3: {
       id: 'bok3',
-      metaUrl: 'data/bok3_meta.json?v=9',
-      paragraferUrl: 'data/bok3_paragrafer.json?v=9',
+      metaUrl: 'data/bok3_meta.json?v=10',
+      paragraferUrl: 'data/bok3_paragrafer.json?v=10',
       storageKey: 'tat_bok3_diver',
       stateKey: 'tat_bok3_state',
       bookmarksKey: 'tat_bok3_bokmarken'
     },
     bok4: {
       id: 'bok4',
-      metaUrl: 'data/bok4_meta.json?v=9',
-      paragraferUrl: 'data/bok4_paragrafer.json?v=9',
+      metaUrl: 'data/bok4_meta.json?v=10',
+      paragraferUrl: 'data/bok4_paragrafer.json?v=10',
       storageKey: 'tat_bok4_diver',
       stateKey: 'tat_bok4_state',
       bookmarksKey: 'tat_bok4_bokmarken'
     },
     bok5: {
       id: 'bok5',
-      metaUrl: 'data/bok5_meta.json?v=9',
-      paragraferUrl: 'data/bok5_paragrafer.json?v=9',
+      metaUrl: 'data/bok5_meta.json?v=10',
+      paragraferUrl: 'data/bok5_paragrafer.json?v=10',
       storageKey: 'tat_bok5_diver',
       stateKey: 'tat_bok5_state',
       bookmarksKey: 'tat_bok5_bokmarken'
     },
     bok6: {
       id: 'bok6',
-      metaUrl: 'data/bok6_meta.json?v=9',
-      paragraferUrl: 'data/bok6_paragrafer.json?v=9',
+      metaUrl: 'data/bok6_meta.json?v=10',
+      paragraferUrl: 'data/bok6_paragrafer.json?v=10',
       storageKey: 'tat_bok6_diver',
       stateKey: 'tat_bok6_state',
       bookmarksKey: 'tat_bok6_bokmarken'
+    },
+    bok7: {
+      id: 'bok7',
+      metaUrl: 'data/bok7_meta.json?v=10',
+      paragraferUrl: 'data/bok7_paragrafer.json?v=10',
+      storageKey: 'tat_bok7_diver',
+      stateKey: 'tat_bok7_state',
+      bookmarksKey: 'tat_bok7_bokmarken'
     }
   };
 
@@ -85,7 +93,7 @@ const DiverManager = (() => {
 
   async function laddaReglerBas() {
     if (reglerBas) return reglerBas;
-    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=9', 'regler_bas');
+    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=10', 'regler_bas');
     return reglerBas;
   }
 

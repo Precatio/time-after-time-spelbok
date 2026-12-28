@@ -61,7 +61,24 @@
 html {
   font-size: 17px;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(4.2rem + env(safe-area-inset-top, 0px));
   -webkit-text-size-adjust: 100%;
+}
+
+/* Touch-vänliga klickytor (WCAG 2.5.5: minst 44×44 px på pekskärmar) */
+@media (pointer: coarse) {
+  .btn,
+  .step-btn,
+  .dialog-close-btn,
+  .mob-hud-btn,
+  .map-layer-toggle,
+  .timeline-node,
+  .chip-btn,
+  .mini-chip {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  .map-hud-bl { display: none; }
 }
 
 body {
@@ -299,6 +316,11 @@ code {
   background: var(--accent-teal-soft);
   font-size: 0.62rem;
 }
+.telemetry-badge-future {
+  border-color: var(--accent-brass);
+  color: var(--accent-brass);
+  background: var(--accent-brass-soft);
+}
 
 .library-header {
   text-align: center;
@@ -344,11 +366,65 @@ code {
   line-height: 1.68;
 }
 
-/* Interaktiv 6-noders tidslinje */
+/* Cykel-växlare (Cykel I · Historiska / Cykel II · Framtiden) */
+.series-cycle-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 660px;
+  margin: 0 auto 1.35rem;
+}
+.cycle-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  padding: 0.72rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-mid);
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+.cycle-tab-btn:hover {
+  border-color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+}
+.cycle-tab-btn.active {
+  border-color: var(--accent-teal);
+  border-top: 2px solid var(--accent-teal);
+  background: var(--accent-teal-soft);
+  box-shadow: 0 0 22px var(--accent-teal-soft);
+}
+.cycle-tab-btn[data-cycle="2"].active {
+  border-color: var(--accent-brass);
+  border-top-color: var(--accent-brass);
+  background: var(--accent-brass-soft);
+  box-shadow: 0 0 22px var(--accent-brass-soft);
+}
+.cycle-tab-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+.cycle-tab-btn[data-cycle="2"] .cycle-tab-kicker {
+  color: var(--accent-brass);
+}
+.cycle-tab-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* Interaktiv tidslinje */
 .series-timeline-bar {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--timeline-cols, 6), minmax(0, 1fr));
   gap: 0.45rem;
   padding: 0.85rem 0.5rem 0.2rem;
   margin: 0 auto;
@@ -682,6 +758,9 @@ code {
   .library-header {
     padding: 1.8rem 1.15rem 1.4rem;
   }
+  .series-cycle-tabs {
+    grid-template-columns: 1fr;
+  }
   .preview-modal-layout {
     grid-template-columns: 1fr;
   }
@@ -969,7 +1048,7 @@ code {
 /* 8 Traits Allokator */
 .trait-allocator-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -1078,7 +1157,7 @@ code {
   flex-wrap: wrap;
   margin-bottom: 0.85rem;
 }
-.drag-filter-row .text-input { flex: 1; min-width: 220px; }
+.drag-filter-row .text-input { flex: 1; min-width: min(220px, 100%); }
 
 .filter-toggle {
   display: inline-flex;
@@ -1141,7 +1220,7 @@ code {
 
 .import-checks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 0.6rem;
 }
 .import-check-card {
@@ -1426,7 +1505,7 @@ code {
 
 .tactical-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 0.8rem;
   margin-bottom: 1.1rem;
 }
@@ -2283,7 +2362,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
 }
-.import-paste-row .text-input { flex: 1; min-width: 240px; }
+.import-paste-row .text-input { flex: 1; min-width: min(240px, 100%); }
 
 .regler-body { display: flex; flex-direction: column; gap: 1rem; }
 .regel-block {
@@ -2296,17 +2375,19 @@ dialog::backdrop {
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 1.4rem;
+  bottom: max(1.2rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
   left: 50%;
   transform: translateX(-50%) translateY(20px);
+  max-width: calc(100vw - 1.5rem);
+  text-align: center;
   background: #0d2130;
   color: #edf7fa;
-  border: 1px solid #52d1d1;
+  border: 1px solid #36e2e0;
   padding: 0.65rem 1.2rem;
-  border-radius: 6px;
+  border-radius: 3px;
   font-family: var(--font-display);
   font-size: 0.84rem;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -2317,7 +2398,7 @@ dialog::backdrop {
 .toast.brass { border-color: #d9aa52; }
 
 /* ============================================================
-   RESPONSIVITET (MOBIL <= 860px)
+   RESPONSIVITET (MOBIL <= 860px & SMÅ SKÄRMAR <= 600px)
    ============================================================ */
 @media (max-width: 860px) {
   .mobile-hud {
@@ -2325,12 +2406,14 @@ dialog::backdrop {
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: wrap;
     position: sticky;
     top: 0;
     z-index: 30;
     background: var(--bg-elevated);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--rule-mid);
-    padding: 0.55rem 0.8rem;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.75rem, env(safe-area-inset-right, 0px)) 0.5rem max(0.75rem, env(safe-area-inset-left, 0px));
   }
   .mobile-hud-stats, .mobile-hud-actions {
     display: flex;
@@ -2341,8 +2424,8 @@ dialog::backdrop {
   .mob-pill {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    padding: 0.2rem 0.48rem;
-    border-radius: 4px;
+    padding: 0.24rem 0.5rem;
+    border-radius: 2px;
     background: var(--bg-card);
     border: 1px solid var(--rule-mid);
   }
@@ -2353,11 +2436,13 @@ dialog::backdrop {
     font-weight: 700;
   }
   .mob-hud-btn {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     font-weight: 600;
-    padding: 0.32rem 0.65rem;
-    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.36rem 0.7rem;
+    border-radius: 2px;
     border: 1px solid var(--rule-mid);
     background: var(--bg-card);
     color: var(--ink-strong);
@@ -2365,12 +2450,16 @@ dialog::backdrop {
   .mob-hud-btn-primary {
     background: var(--accent-teal);
     border-color: var(--accent-teal);
-    color: #fff;
+    color: light-dark(#fff, #04121b);
   }
 
   .spel-layout {
     grid-template-columns: 1fr;
-    padding: 1rem 0.75rem 2.5rem;
+    padding: 0.9rem 0.65rem max(2.2rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .spel-main {
+    padding: 1.5rem 1.05rem;
   }
 
   .drawer-mobile-header {
@@ -2390,13 +2479,17 @@ dialog::backdrop {
     position: fixed;
     top: 0;
     right: 0;
-    width: min(350px, 90vw);
+    width: min(360px, 92vw);
     height: 100dvh;
     max-height: 100dvh;
     border-radius: 0;
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.4rem, env(safe-area-inset-bottom, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
     z-index: 60;
     transform: translateX(100%);
     transition: transform 0.24s ease;
+    overscroll-behavior: contain;
   }
   .spel-sidebar.open { transform: translateX(0); }
 
@@ -2404,9 +2497,103 @@ dialog::backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(6, 16, 26, 0.55);
+    background: rgba(6, 16, 26, 0.62);
+    backdrop-filter: blur(2px);
     z-index: 50;
   }
 
   .notebook-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+
+  .library-shell {
+    margin: 0.45rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  }
+  .pelagos-telemetry-bar {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.62rem;
+    gap: 0.45rem;
+  }
+  .telemetry-dim, .telemetry-sep { display: none; }
+  .library-footer {
+    margin: 1.8rem 0.9rem 0;
+  }
+  .library-footer-actions .btn {
+    flex: 1 1 140px;
+  }
+
+  .book-shelf-grid {
+    max-width: 100%;
+    padding: 0 0.85rem;
+  }
+  .book-cover-card {
+    grid-row: auto;
+    grid-template-rows: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  #page-prolog { padding: 0.85rem 0.55rem 2rem; }
+  .prolog-sheet { padding: 1.6rem 1.05rem; }
+  .prolog-actions { flex-direction: column; }
+  .prolog-actions .btn { width: 100%; }
+
+  .creation-wrap { padding: 1.15rem 0.65rem 2.5rem; }
+  .creation-section { padding: 1.1rem 0.95rem; }
+  .aspect-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+  .personality-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  .creation-commit-bar { flex-direction: column; align-items: stretch; }
+  .creation-commit-bar .btn { width: 100%; }
+
+  .text-input,
+  .notebook-textarea {
+    font-size: 16px;
+  }
+
+  .challenge-header,
+  .challenge-body { padding: 0.95rem 0.9rem; }
+  .challenge-commit-row { flex-direction: column; }
+  .challenge-commit-row .btn { width: 100%; }
+  .dice-tray { justify-content: center; gap: 0.8rem; padding: 0.8rem; }
+
+  dialog.book-dialog,
+  dialog.book-dialog-wide {
+    width: calc(100vw - 0.85rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    border-radius: 3px;
+  }
+  .dialog-header { padding: 0.85rem 1rem; }
+  .dialog-header h1 { font-size: 1.12rem; }
+  .dialog-body { padding: 0.95rem 1rem; }
+
+  /* Mobiloptimerad interaktiv tidskarta */
+  .map-toolbar { gap: 0.5rem; }
+  .map-tabs,
+  .map-zoom-controls { width: 100%; }
+  .map-tabs .btn { flex: 1 1 130px; }
+  .map-zoom-controls .btn { flex: 1 1 auto; }
+  .map-layer-bar { padding: 0.45rem 0.6rem; gap: 0.35rem; }
+  .map-progress-pill { width: 100%; margin-inline-start: 0; padding-top: 0.2rem; }
+  .hydro-map-stage {
+    aspect-ratio: 4 / 3;
+    min-height: 255px;
+  }
+  .map-pin-btn {
+    font-size: 0.56rem;
+    padding: 0.22rem 0.42rem;
+    max-width: 118px;
+  }
+  .map-pin-btn > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .map-info-card { padding: 0.8rem 0.9rem; }
+  .map-info-actions .btn { flex: 1 1 140px; }
+  .bookmark-slot,
+  .bookmark-backup-box { flex-direction: column; align-items: stretch; }
+  .bookmark-backup-actions .btn { flex: 1 1 140px; }
 }

@@ -21,7 +21,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body>
@@ -41,8 +41,8 @@
             <span class="telemetry-dim">MÖRK MATERIA-OCEANEN</span>
           </div>
           <div class="telemetry-right">
-            <span class="telemetry-badge">6 NEDSTIGNINGAR</span>
-            <span class="telemetry-badge">11 ASPEKTER · 8 TRAITS</span>
+            <span class="telemetry-badge">CYKEL I · 6 DELAR</span>
+            <span class="telemetry-badge telemetry-badge-future">CYKEL II · 3 FRAMTIDSDELAR</span>
           </div>
         </div>
 
@@ -64,7 +64,17 @@
             Skapa din Resenär, bär din Baty-dräkt ned genom sex sammanlänkade epoker och försegla krusningarna innan
             oceanen fryser till ett stillastående moln.
           </p>
-          <nav class="series-timeline-bar" id="series-timeline-bar" aria-label="Översikt över seriens sex epoker"></nav>
+          <div class="series-cycle-tabs" id="series-cycle-tabs" role="tablist" aria-label="Välj bokserie">
+            <button type="button" class="cycle-tab-btn active" role="tab" aria-selected="true" data-cycle="1">
+              <span class="cycle-tab-kicker">CYKEL I · 1215–PELAGOS</span>
+              <span class="cycle-tab-title">Historiska nedstigningar (I–VI)</span>
+            </button>
+            <button type="button" class="cycle-tab-btn" role="tab" aria-selected="false" data-cycle="2">
+              <span class="cycle-tab-kicker">CYKEL II · 2284–4120 · NY SERIE</span>
+              <span class="cycle-tab-title">Framtidens horisont (I–III)</span>
+            </button>
+          </div>
+          <nav class="series-timeline-bar" id="series-timeline-bar" aria-label="Översikt över seriens epoker"></nav>
         </header>
 
         <section class="book-shelf-grid" id="book-shelf-grid" aria-label="TIME AFTER TIME — Seriens sex nedstigningar">
@@ -101,9 +111,10 @@
 
         <div class="prolog-actions">
           <button type="button" class="btn btn-primary" id="btn-prolog-vidare">◎ Skapa din Resenär</button>
+          <button type="button" class="btn" id="btn-prolog-importera-sparfil">⇪ Läs in sparfil (.json)</button>
           <button type="button" class="btn" id="btn-prolog-tillbaka" style="display:none">‹ Tillbaka till
             nedstigningen</button>
-          <button type="button" class="btn btn-sm" id="btn-prolog-hylla">‹ Alla sex nedstigningar</button>
+          <button type="button" class="btn btn-sm" id="btn-prolog-hylla">‹ Alla nedstigningar</button>
         </div>
       </article>
     </div>
@@ -119,6 +130,9 @@
           <h1 id="karaktar-rubrik">Skapa din Resenär</h1>
           <p>Välj din Aspekt bland de elva disciplinerna, fördela 20 poäng över dina 8 Traits (1–4T6) och forma din
             karaktär med 1–2 personlighetsdrag ur listan på 99.</p>
+          <div style="margin-top:0.85rem">
+            <button type="button" class="btn btn-sm" id="btn-karaktar-importera-sparfil">⇪ Har du redan spelat på en annan enhet? Läs in sparfil (.json)</button>
+          </div>
         </div>
 
         <!-- 1. Namn & Utseende -->
@@ -647,10 +661,10 @@
 
   <div class="toast" id="toast-global" role="status" aria-live="polite"></div>
 
-  <script src="data/bundle_data.js?v=9"></script>
-  <script src="js/diver.js?v=9"></script>
-  <script src="js/dice_engine.js?v=9"></script>
-  <script src="js/spelbok.js?v=9"></script>
+  <script src="data/bundle_data.js?v=10"></script>
+  <script src="js/diver.js?v=10"></script>
+  <script src="js/dice_engine.js?v=10"></script>
+  <script src="js/spelbok.js?v=10"></script>
 
 </body>
 
