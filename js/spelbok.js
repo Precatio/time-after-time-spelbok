@@ -1036,8 +1036,10 @@ const Spelbok = (() => {
 
     const introRad = aktivBokId === 'bok6'
       ? 'Du har nått slutet av <strong>Cykel I</strong>! Spara detta Färdloggskort — du kan importera det rakt in i <strong>Cykel II · Uppstigning I: Glasstädernas tidvatten (2284)</strong>.'
-      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok7'
-        ? '<strong>Uppstigning II · Europas ishav (2640 · Omloppsringen &amp; Europa)</strong>'
+      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok8'
+        ? '<strong>Uppstigning III · Den sista fyrbåken (4120 · Tidens yttersta horisont)</strong>'
+        : aktivBokId === 'bok7'
+          ? '<strong>Uppstigning II · Europas ishav (2640 · Omloppsringen &amp; Europa)</strong>'
         : aktivBokId === 'bok5'
           ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
           : aktivBokId === 'bok4'
@@ -1293,6 +1295,12 @@ const Spelbok = (() => {
       basePaths = aktivBoksCykel === 2
         ? `<path d="M 22 64 Q 38 54 54 44 T 84 24" fill="none" stroke="#5ce8e5" stroke-width="1.2" stroke-dasharray="2.4 1.8" stroke-opacity="0.78"/>`
         : `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#36e2e0" stroke-width="1.15" stroke-dasharray="2.4 1.8" stroke-opacity="0.72"/>`;
+    } else if (aktivBokId === 'bok8') {
+      basePaths = `
+        <path d="M 10 18 Q 16 26 24 34" fill="none" stroke="#9adcf2" stroke-width="1.05" stroke-dasharray="1.6 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 50 Q 32 46 68 52 T 100 48" fill="none" stroke="#d7ebf5" stroke-width="2.2" stroke-opacity="0.52"/>
+        <path d="M 24 34 L 38 52 L 48 72 L 64 58 L 78 76 L 90 44 M 64 58 L 90 44" fill="none" stroke="#52e5e0" stroke-width="0.95" stroke-dasharray="2 1.8" stroke-opacity="0.78"/>
+      `;
     } else if (aktivBokId === 'bok7') {
       basePaths = `
         <path d="M 10 20 Q 16 46 22 68" fill="none" stroke="#5ce8e5" stroke-width="1.05" stroke-dasharray="1.6 1.5" stroke-opacity="0.8"/>
@@ -1835,7 +1843,13 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('NEDSTIGNING V') || txt.includes('KRUSNING_05')) {
+      if (txt.includes('UPPSTIGNING I') || txt.includes('HORISONT_01')) {
+        markeraBokAvklarad('bok7');
+        aktivCykel = 2;
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Uppstigning II · Europas ishav (2640) är nu upplåst i Cykel II!', 'teal');
+      } else if (txt.includes('NEDSTIGNING V') || txt.includes('KRUSNING_05')) {
         ['bok1', 'bok2', 'bok3', 'bok4', 'bok5'].forEach(markeraBokAvklarad);
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
@@ -1873,10 +1887,10 @@ const Spelbok = (() => {
     });
 
     document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
-      ['bok1', 'bok2', 'bok3', 'bok4', 'bok5'].forEach(markeraBokAvklarad);
+      ['bok1', 'bok2', 'bok3', 'bok4', 'bok5', 'bok6', 'bok7'].forEach(markeraBokAvklarad);
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
-      visaToast('Alla sex böcker i serien (Nedstigning I–VI) är nu upplåsta!', 'teal');
+      visaToast('Alla spelbara böcker i Cykel I & II är nu upplåsta!', 'teal');
     });
   }
 
