@@ -82,9 +82,13 @@ const DiceEngine = (() => {
         mod += 1;
         detaljer.push(`Aspekt (${diver.aspektNamn}) +1`);
       }
-      if (prov.foremal_bonus && DiverManager.harForemal(prov.foremal_bonus)) {
-        mod += 1;
-        detaljer.push(`${prov.foremal_bonus} +1`);
+      if (prov.foremal_bonus) {
+        const fbList = Array.isArray(prov.foremal_bonus) ? prov.foremal_bonus : [prov.foremal_bonus];
+        const match = fbList.find(f => DiverManager.harForemal(f));
+        if (match) {
+          mod += 1;
+          detaljer.push(`${match} +1`);
+        }
       }
       return { mod, detaljer };
     }

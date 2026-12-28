@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,523 +11,647 @@
       if (saved === 'light' || saved === 'dark') {
         document.querySelector('meta[name="color-scheme"]').content = saved;
       }
-    } catch (e) {}
+    } catch (e) { }
   </script>
-  <title>TIME AFTER TIME · Nedstigning I: Den normandiska krusningen</title>
-  <meta name="description" content="En interaktiv spelboksserie om tidsresenärer i Mörk materia-oceanen. Skapa din Resenär med 11 Aspekter, 8 Traits, 99 Personlighetsdrag och spela med 1–4T6, Kaostärning, Chansslag, Viljestyrka och 2T6 Tur.">
+  <title>TIME AFTER TIME · Interaktiv spelboksserie om tidsresenärer</title>
+  <meta name="description"
+    content="En interaktiv spelboksserie i sex delar om tidsresenärer i Mörk materia-oceanen. Skapa din Resenär med 11 Aspekter, 8 Traits, 99 Personlighetsdrag och spela med 1–4T6, Kaostärning, Chansslag, Viljestyrka och 2T6 Tur.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
+
 <body>
 
-<div class="app-shell">
+  <div class="app-shell">
 
-  <!-- ============================================================
-       FRAMSIDA — SERIEHYLLA MED ALLA SEX NEDSTIGNINGAR
+    <!-- ============================================================
+       FRAMSIDA — PELAGOS TELEMETRIKONSOL & SERIEHYLLA (6 NEDSTIGNINGAR)
        ============================================================ -->
-  <div class="page active" id="page-titel">
-    <div class="library-shell">
-      <header class="library-header">
-        <div class="title-subtitle">Ankarstationen Pelagos &bull; Sex oläkta krusningar i oceanen</div>
-        <h1 class="title-main">TIME AFTER TIME</h1>
-        <div class="rule-ornament"><span>◎</span></div>
-        <p class="library-intro">
-          Tid, materia och rum är ett ständigt regn över en ocean av mörk materia.<br>
-          Välj din nedstigning nedan — skapa din Resenär, bär din täckmantel genom historiens epoker och försegla krusningarna innan oceanen slutar läka.
-        </p>
-      </header>
-
-      <section class="book-shelf-grid" id="book-shelf-grid" aria-label="TIME AFTER TIME — Seriens sex nedstigningar"></section>
-
-      <footer class="library-footer">
-        <div class="library-footer-actions">
-          <button type="button" class="btn btn-sm" id="btn-titel-bokmarken">Bokmärken &amp; sparfil</button>
-          <button type="button" class="btn btn-sm" id="btn-titel-tidskarta">Tidsoceanen (Karta)</button>
-          <button type="button" class="btn btn-sm" id="btn-titel-regler">Regelhandbok</button>
-          <button type="button" class="btn btn-sm" id="btn-oppna-las-upp">Lås upp med Färdloggskort</button>
-          <button type="button" class="btn btn-sm" id="btn-theme-toggle-home">Växla läsläge</button>
+    <div class="page active" id="page-titel">
+      <div class="library-shell">
+        <div class="pelagos-telemetry-bar" aria-label="Ankarstationen Pelagos status">
+          <div class="telemetry-left">
+            <span class="telemetry-dot" aria-hidden="true"></span>
+            <span>PELAGOS // ANKARSTATION</span>
+            <span class="telemetry-sep" aria-hidden="true">/</span>
+            <span class="telemetry-dim">MÖRK MATERIA-OCEANEN</span>
+          </div>
+          <div class="telemetry-right">
+            <span class="telemetry-badge">6 NEDSTIGNINGAR</span>
+            <span class="telemetry-badge">11 ASPEKTER · 8 TRAITS</span>
+          </div>
         </div>
-        <p class="save-notice-inline">
-          Resenärsdossier, framsteg och upplåsta nedstigningar sparas lokalt i din webbläsare (<code>localStorage</code>) och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd <em>Bokmärken &amp; sparfil</em> för att säkerhetskopiera din resa.
-        </p>
-      </footer>
-    </div>
-  </div>
 
-  <!-- ============================================================
+        <header class="library-header">
+          <div class="hero-sigil-wrap" aria-hidden="true">
+            <svg class="hero-sigil-svg" viewBox="0 0 120 48" width="120" height="48">
+              <line x1="6" y1="24" x2="114" y2="24" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+              <circle cx="60" cy="24" r="18" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"
+                stroke-dasharray="2 3" />
+              <circle cx="60" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+              <line x1="60" y1="2" x2="60" y2="46" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.1" />
+              <circle cx="60" cy="24" r="3" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="title-subtitle">Chrononaut-arkiv &bull; Sex krusningar i tiden</div>
+          <h1 class="title-main">TIME AFTER TIME</h1>
+          <p class="library-intro">
+            Tid, materia och rum är ett ständigt regn över en ocean av mörk materia.
+            Skapa din Resenär, bär din Baty-dräkt ned genom sex sammanlänkade epoker och försegla krusningarna innan
+            oceanen fryser till ett stillastående moln.
+          </p>
+          <nav class="series-timeline-bar" id="series-timeline-bar" aria-label="Översikt över seriens sex epoker"></nav>
+        </header>
+
+        <section class="book-shelf-grid" id="book-shelf-grid" aria-label="TIME AFTER TIME — Seriens sex nedstigningar">
+        </section>
+
+        <footer class="library-footer">
+          <div class="library-footer-actions">
+            <button type="button" class="btn btn-sm" id="btn-titel-bokmarken">Bokmärken &amp; sparfil</button>
+            <button type="button" class="btn btn-sm" id="btn-titel-tidskarta">Tidsoceanen (Karta)</button>
+            <button type="button" class="btn btn-sm" id="btn-titel-regler">Regelhandbok</button>
+            <button type="button" class="btn btn-sm" id="btn-oppna-las-upp">Lås upp med Färdloggskort</button>
+            <button type="button" class="btn btn-sm" id="btn-theme-toggle-home">Växla läsläge</button>
+          </div>
+          <p class="save-notice-inline">
+            Resenärsdossier, framsteg och upplåsta nedstigningar sparas lokalt i din webbläsare
+            (<code>localStorage</code>) och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd
+            <em>Bokmärken &amp; sparfil</em> för att säkerhetskopiera din resa.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============================================================
        PROLOG / UPPDRAGSGENOMGÅNG
        ============================================================ -->
-  <div class="page" id="page-prolog">
-    <article class="prolog-sheet">
-      <div class="prolog-eyebrow" id="prolog-eyebrow">TIME AFTER TIME &bull; NEDSTIGNING I</div>
-      <h1 class="prolog-title" id="prolog-title">Regn över en ocean av mörk materia</h1>
-      <div class="prolog-subtitle" id="prolog-subtitle">Ur Resenärskårens instruktionsbok</div>
-      <div class="rule-ornament"><span>◎</span></div>
+    <div class="page" id="page-prolog">
+      <article class="prolog-sheet">
+        <div class="prolog-eyebrow" id="prolog-eyebrow">TIME AFTER TIME &bull; NEDSTIGNING I</div>
+        <h1 class="prolog-title" id="prolog-title">Regn över en ocean av mörk materia</h1>
+        <div class="prolog-subtitle" id="prolog-subtitle">Ur Resenärskårens instruktionsbok</div>
+        <div class="rule-ornament"><span>◎</span></div>
 
-      <div class="para-text prolog-body" id="prolog-body"></div>
+        <div class="para-text prolog-body" id="prolog-body"></div>
 
-      <div class="prolog-actions">
-        <button type="button" class="btn btn-primary" id="btn-prolog-vidare">◎ Skapa din Resenär</button>
-        <button type="button" class="btn" id="btn-prolog-tillbaka" style="display:none">‹ Tillbaka till nedstigningen</button>
-        <button type="button" class="btn btn-sm" id="btn-prolog-hylla">‹ Alla sex nedstigningar</button>
-      </div>
-    </article>
-  </div>
+        <div class="prolog-actions">
+          <button type="button" class="btn btn-primary" id="btn-prolog-vidare">◎ Skapa din Resenär</button>
+          <button type="button" class="btn" id="btn-prolog-tillbaka" style="display:none">‹ Tillbaka till
+            nedstigningen</button>
+          <button type="button" class="btn btn-sm" id="btn-prolog-hylla">‹ Alla sex nedstigningar</button>
+        </div>
+      </article>
+    </div>
 
-  <!-- ============================================================
+    <!-- ============================================================
        RESENÄRSSKAPARE (11 ASPEKTER, 20 POÄNG / 8 TRAITS, 99 DRAG)
        ============================================================ -->
-  <div class="page" id="page-karaktar">
-    <div class="creation-wrap">
-      <div class="page-header">
-        <div class="title-subtitle" id="karaktar-eyebrow">Ankarstationen Pelagos &bull; Nedstigning I: 1215 England</div>
-        <h1 id="karaktar-rubrik">Skapa din Resenär</h1>
-        <p>Välj din Aspekt bland de elva disciplinerna, fördela 20 poäng över dina 8 Traits (1–4T6) och forma din karaktär med 1–2 personlighetsdrag ur listan på 99.</p>
-      </div>
-
-      <!-- 1. Namn & Utseende -->
-      <section class="creation-section">
-        <h2>1. Namn, anropssignal &amp; täckmantel</h2>
-        <div class="name-input-row">
-          <input type="text" id="input-namn" class="text-input" maxlength="28" value="Edvard" placeholder="Skriv Resenärens namn...">
-          <div class="name-chips" id="namn-chips"></div>
-        </div>
-        <div class="appearance-setup">
-          <label for="input-utseende">Utseende &amp; tidsförklädnad (valfritt)</label>
-          <input type="text" id="input-utseende" class="text-input" maxlength="160" placeholder="T.ex. grå vadmalskappa, mässingskronometer innanför kragen...">
-          <div class="mini-chips" id="utseende-chips"></div>
-        </div>
-      </section>
-
-      <!-- 2. 11 Aspekter -->
-      <section class="creation-section">
-        <h2>2. Välj din Aspekt <span class="count-badge">11 discipliner</span></h2>
-        <p class="section-hint">Din Aspekt anger din roll på Ankarstationen, ger dig anpassad startutrustning, öppnar egna val i berättelsen och laddar en rekommenderad 20-poängsmall (som du sedan fritt kan justera).</p>
-        <div class="aspect-grid" id="aspect-grid"></div>
-        <div class="aspect-detail-box" id="aspect-detail-box"></div>
-      </section>
-
-      <!-- 3. 20 poäng på 8 Traits (1–4T6) -->
-      <section class="creation-section">
-        <div class="section-head-row">
-          <h2>3. Fördela 20 poäng på 8 Traits <span class="count-badge" id="trait-points-badge">20 / 20</span></h2>
-          <button type="button" class="btn btn-sm" id="btn-reset-traits">Återställ Aspektmall</button>
-        </div>
-        <p class="section-hint">Varje Trait har mellan <strong>1 och 4 tärningar (T6)</strong>: <em>1 = Grundläggande</em>, <em>2 = Vardaglig</em>, <em>3 = God</em>, <em>4 = Expert</em>. Du måste fördela exakt 20 poäng innan nedstigningen kan börja.</p>
-        <div class="trait-allocator-grid" id="trait-allocator-grid"></div>
-      </section>
-
-      <!-- 4. 99 Personlighetsdrag -->
-      <section class="creation-section">
-        <div class="section-head-row">
-          <h2>4. Personlighetsdrag (1–99) <span class="count-badge" id="drag-count-badge">0 / 2 valda</span></h2>
-          <div class="drag-tools">
-            <button type="button" class="btn btn-sm" id="btn-slumpa-drag">◎ Slumpa 2 drag (T100)</button>
-            <button type="button" class="btn btn-sm" id="btn-rensa-drag">Rensa</button>
+    <div class="page" id="page-karaktar">
+      <div class="creation-wrap">
+        <div class="page-header">
+          <div class="title-subtitle" id="karaktar-eyebrow">Ankarstationen Pelagos &bull; Nedstigning I: 1215 England
           </div>
+          <h1 id="karaktar-rubrik">Skapa din Resenär</h1>
+          <p>Välj din Aspekt bland de elva disciplinerna, fördela 20 poäng över dina 8 Traits (1–4T6) och forma din
+            karaktär med 1–2 personlighetsdrag ur listan på 99.</p>
         </div>
-        <p class="section-hint">Välj eller slumpa upp till <strong>2 personlighetsdrag</strong>. Vissa drag ger en fast bonus eller avdrag (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 WP</code>, <code>−1 Utmattning</code>). Positiva personlighetsbonusar stackar inte (max <code>+1</code>).</p>
 
-        <div class="selected-drags-bar" id="selected-drags-bar"></div>
-
-        <div class="drag-filter-row">
-          <input type="search" id="input-drag-sok" class="text-input" placeholder="Sök bland alla 99 personlighetsdrag (t.ex. Karismatisk, Analytisk, Uthållig)...">
-          <label class="filter-toggle">
-            <input type="checkbox" id="chk-endast-mod">
-            <span>Visa bara drag med regelbonus/avdrag</span>
-          </label>
-        </div>
-        <div class="personality-grid" id="personality-grid"></div>
-      </section>
-
-      <!-- 4b. Färdloggskort-import från tidigare Nedstigning (visas i Nedstigning II+) -->
-      <section class="creation-section" id="bok-import-section" style="display:none">
-        <h2 id="bok-import-rubrik">4b. Färdloggskort från Nedstigning I (Valfritt)</h2>
-        <p class="section-hint" id="bok-import-hint">Dina upptäckter i 1215 års England lever vidare i Pelagos arkiv och i 48 f.Kr. Alexandria. Hämta dem direkt från din sparade Nedstigning I, klistra in ditt Färdloggskort eller markera manuellt.</p>
-        <div class="import-actions-row" style="margin-bottom:0.75rem">
-          <button type="button" class="btn btn-sm" id="btn-auto-import-prev" style="display:none">◎ Hämta Färdloggsmärken från Nedstigning I</button>
-        </div>
-        <div class="import-paste-row" style="margin-bottom:0.85rem">
-          <input type="text" id="input-import-kort" class="text-input" placeholder="Klistra in kopierat Färdloggskort från Nedstigning I (valfritt)...">
-          <button type="button" class="btn btn-sm" id="btn-parse-import-kort">Läs in kort</button>
-        </div>
-        <div class="import-checks-grid" id="bok-import-checks"></div>
-      </section>
-
-      <!-- 5. Sammanfattning av grundresurser -->
-      <section class="creation-section">
-        <h2>Grundresurser &amp; Regler inför nedstigningen</h2>
-        <div class="summary-stats-grid">
-          <div class="summary-stat-card">
-            <span class="stat-label">Viljestyrka (WP)</span>
-            <span class="stat-value" id="prev-wp">2T6</span>
-            <span class="stat-sub">Lyckat slag ger +1T6 · varje försök ger +1 Utmattning</span>
+        <!-- 1. Namn & Utseende -->
+        <section class="creation-section">
+          <h2>1. Namn, anropssignal &amp; täckmantel</h2>
+          <div class="name-input-row">
+            <input type="text" id="input-namn" class="text-input" maxlength="28" value="Edvard"
+              placeholder="Skriv Resenärens namn...">
+            <div class="name-chips" id="namn-chips"></div>
           </div>
-          <div class="summary-stat-card">
-            <span class="stat-label">Utmattningsgräns</span>
-            <span class="stat-value" id="prev-fatigue-max">5</span>
-            <span class="stat-sub">Vid max blir du Utmattad (1T6 på alla slag)</span>
+          <div class="appearance-setup">
+            <label for="input-utseende">Utseende &amp; tidsförklädnad (valfritt)</label>
+            <input type="text" id="input-utseende" class="text-input" maxlength="160"
+              placeholder="T.ex. grå vadmalskappa, mässingskronometer innanför kragen...">
+            <div class="mini-chips" id="utseende-chips"></div>
           </div>
-          <div class="summary-stat-card">
-            <span class="stat-label">Tur (Luck)</span>
-            <span class="stat-value">2T6</span>
-            <span class="stat-sub">Använd när som helst under nedstigningen · återställs nästa bok</span>
-          </div>
-          <div class="summary-stat-card">
-            <span class="stat-label">Chansslag &amp; Kaos</span>
-            <span class="stat-value">Vit / Svart</span>
-            <span class="stat-sub">Obegränsade Chansslag · hälften 1:or = Obalans (Clumsy)</span>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <div class="creation-commit-bar">
-        <button type="button" class="btn" id="btn-karaktar-tillbaka">‹ Tillbaka till prologen</button>
-        <button type="button" class="btn btn-primary" id="btn-starta-spel">◎ Inled nedstigningen (1215)</button>
+        <!-- 2. 11 Aspekter -->
+        <section class="creation-section">
+          <h2>2. Välj din Aspekt <span class="count-badge">11 discipliner</span></h2>
+          <p class="section-hint">Din Aspekt anger din roll på Ankarstationen, ger dig anpassad startutrustning, öppnar
+            egna val i berättelsen och laddar en rekommenderad 20-poängsmall (som du sedan fritt kan justera).</p>
+          <div class="aspect-grid" id="aspect-grid"></div>
+          <div class="aspect-detail-box" id="aspect-detail-box"></div>
+        </section>
+
+        <!-- 3. 20 poäng på 8 Traits (1–4T6) -->
+        <section class="creation-section">
+          <div class="section-head-row">
+            <h2>3. Fördela 20 poäng på 8 Traits <span class="count-badge" id="trait-points-badge">20 / 20</span></h2>
+            <button type="button" class="btn btn-sm" id="btn-reset-traits">Återställ Aspektmall</button>
+          </div>
+          <p class="section-hint">Varje Trait har mellan <strong>1 och 4 tärningar (T6)</strong>: <em>1 =
+              Grundläggande</em>, <em>2 = Vardaglig</em>, <em>3 = God</em>, <em>4 = Expert</em>. Du måste fördela exakt
+            20 poäng innan nedstigningen kan börja.</p>
+          <div class="trait-allocator-grid" id="trait-allocator-grid"></div>
+        </section>
+
+        <!-- 4. 99 Personlighetsdrag -->
+        <section class="creation-section">
+          <div class="section-head-row">
+            <h2>4. Personlighetsdrag (1–99) <span class="count-badge" id="drag-count-badge">0 / 2 valda</span></h2>
+            <div class="drag-tools">
+              <button type="button" class="btn btn-sm" id="btn-slumpa-drag">◎ Slumpa 2 drag (T100)</button>
+              <button type="button" class="btn btn-sm" id="btn-rensa-drag">Rensa</button>
+            </div>
+          </div>
+          <p class="section-hint">Välj eller slumpa upp till <strong>2 personlighetsdrag</strong>. Vissa drag ger en
+            fast bonus eller avdrag (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 WP</code>,
+            <code>−1 Utmattning</code>). Positiva personlighetsbonusar stackar inte (max <code>+1</code>).</p>
+
+          <div class="selected-drags-bar" id="selected-drags-bar"></div>
+
+          <div class="drag-filter-row">
+            <input type="search" id="input-drag-sok" class="text-input"
+              placeholder="Sök bland alla 99 personlighetsdrag (t.ex. Karismatisk, Analytisk, Uthållig)...">
+            <label class="filter-toggle">
+              <input type="checkbox" id="chk-endast-mod">
+              <span>Visa bara drag med regelbonus/avdrag</span>
+            </label>
+          </div>
+          <div class="personality-grid" id="personality-grid"></div>
+        </section>
+
+        <!-- 4b. Färdloggskort-import från tidigare Nedstigning (visas i Nedstigning II+) -->
+        <section class="creation-section" id="bok-import-section" style="display:none">
+          <h2 id="bok-import-rubrik">4b. Färdloggskort från Nedstigning I (Valfritt)</h2>
+          <p class="section-hint" id="bok-import-hint">Dina upptäckter i 1215 års England lever vidare i Pelagos arkiv
+            och i 48 f.Kr. Alexandria. Hämta dem direkt från din sparade Nedstigning I, klistra in ditt Färdloggskort
+            eller markera manuellt.</p>
+          <div class="import-actions-row" style="margin-bottom:0.75rem">
+            <button type="button" class="btn btn-sm" id="btn-auto-import-prev" style="display:none">◎ Hämta
+              Färdloggsmärken från Nedstigning I</button>
+          </div>
+          <div class="import-paste-row" style="margin-bottom:0.85rem">
+            <input type="text" id="input-import-kort" class="text-input"
+              placeholder="Klistra in kopierat Färdloggskort från Nedstigning I (valfritt)...">
+            <button type="button" class="btn btn-sm" id="btn-parse-import-kort">Läs in kort</button>
+          </div>
+          <div class="import-checks-grid" id="bok-import-checks"></div>
+        </section>
+
+        <!-- 5. Sammanfattning av grundresurser -->
+        <section class="creation-section">
+          <h2>Grundresurser &amp; Regler inför nedstigningen</h2>
+          <div class="summary-stats-grid">
+            <div class="summary-stat-card">
+              <span class="stat-label">Viljestyrka (WP)</span>
+              <span class="stat-value" id="prev-wp">2T6</span>
+              <span class="stat-sub">Lyckat slag ger +1T6 · varje försök ger +1 Utmattning</span>
+            </div>
+            <div class="summary-stat-card">
+              <span class="stat-label">Utmattningsgräns</span>
+              <span class="stat-value" id="prev-fatigue-max">5</span>
+              <span class="stat-sub">Vid max blir du Utmattad (1T6 på alla slag)</span>
+            </div>
+            <div class="summary-stat-card">
+              <span class="stat-label">Tur (Luck)</span>
+              <span class="stat-value">2T6</span>
+              <span class="stat-sub">Använd när som helst under nedstigningen · återställs nästa bok</span>
+            </div>
+            <div class="summary-stat-card">
+              <span class="stat-label">Chansslag &amp; Kaos</span>
+              <span class="stat-value">Vit / Svart</span>
+              <span class="stat-sub">Obegränsade Chansslag · hälften 1:or = Obalans (Clumsy)</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="creation-commit-bar">
+          <button type="button" class="btn" id="btn-karaktar-tillbaka">‹ Tillbaka till prologen</button>
+          <button type="button" class="btn btn-primary" id="btn-starta-spel">◎ Inled nedstigningen (1215)</button>
+        </div>
       </div>
     </div>
+
+    <!-- ============================================================
+       SPELSIDAN — LÄSVY + RESENÄRSDOSSIER
+       ============================================================ -->
+    <div class="page" id="page-spel">
+      <!-- Kompakt mobilrad (<= 860px) -->
+      <header class="mobile-hud" id="mobile-hud" aria-label="Snabbstatus och färdverktyg">
+        <div class="mobile-hud-stats">
+          <span class="mob-pill mob-para" id="mob-para">§ —</span>
+          <span class="mob-pill" id="mob-fatigue" title="Utmattning">Utm 0/5</span>
+          <span class="mob-pill" id="mob-luck" title="Tur-tärningar kvar">Tur 2T</span>
+          <span class="mob-pill is-chaos" id="mob-clumsy" style="display:none"
+            title="Buren Kaostärning (Clumsy)">Kaos!</span>
+        </div>
+        <div class="mobile-hud-actions">
+          <button type="button" class="mob-hud-btn" id="btn-mob-karta">Karta</button>
+          <button type="button" class="mob-hud-btn mob-hud-btn-primary" id="btn-mob-tavla" aria-controls="spel-sidebar"
+            aria-expanded="false">Dossier</button>
+        </div>
+      </header>
+
+      <div class="spel-layout">
+        <!-- Vänster: Paragraftext & Interaktiva Utmaningar -->
+        <main class="spel-main" id="spel-main">
+          <div id="paragraf-container">
+            <div class="para-nummer">§ —</div>
+            <h1 class="para-titel">Laddar nedstigning...</h1>
+          </div>
+        </main>
+
+        <!-- Bakgrundsskugga för mobilens utdragbara dossier -->
+        <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+        <!-- Höger: Resenärsdossier -->
+        <aside class="spel-sidebar" id="spel-sidebar" aria-label="Resenärsdossier">
+          <div class="drawer-mobile-header">
+            <span class="drawer-mobile-title">Resenärsdossier</span>
+            <button type="button" class="dialog-close-btn" id="btn-stang-tavla"
+              aria-label="Stäng resenärsdossier">✕</button>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Resenär</h3>
+            </div>
+            <div class="sidebar-kv">
+              <div class="kv-row">
+                <span class="kv-label">Namn</span>
+                <span class="kv-val strong" id="sid-namn">—</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Aspekt</span>
+                <span class="kv-val accent" id="sid-aspekt">—</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Viljestyrka</span>
+                <span class="kv-val mono" id="sid-wp">2T6</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Täckmantel</span>
+                <span class="kv-val cover-pill" id="sid-tackmantel">Intakt</span>
+              </div>
+            </div>
+            <div class="sid-utseende" id="sid-utseende" style="display:none"></div>
+          </div>
+
+          <!-- Utmattning, Clumsy & Tur -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Utmattning &amp; Tur</h3>
+              <span class="mono-badge" id="fatigue-number">0 / 5</span>
+            </div>
+            <div class="fatigue-track" id="fatigue-track" aria-label="Utmattningsmätare"></div>
+            <div class="fatigue-status" id="fatigue-warning">Varje Viljestyrkeförsök ger +1 Utmattning (5 = Utmattad).
+            </div>
+
+            <div class="clumsy-alert-box" id="sid-clumsy-box" style="display:none"></div>
+
+            <div class="luck-row">
+              <span class="kv-label">Tur-tärningar (2T6)</span>
+              <div class="luck-tokens" id="sid-luck-pips"></div>
+            </div>
+          </div>
+
+          <!-- 8 Traits -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Traits</h3>
+              <span class="mono-badge">1–4T6</span>
+            </div>
+            <div class="traits-compact-list" id="sid-traits-lista"></div>
+          </div>
+
+          <!-- Personlighetsdrag -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Personlighetsdrag</h3>
+            </div>
+            <div class="drag-pills-wrap" id="sid-drag-lista"></div>
+          </div>
+
+          <!-- Utrustning -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Fältutrustning</h3>
+              <span class="mono-badge" id="utr-count">0 / 8</span>
+            </div>
+            <div class="inventory-list" id="inv-lista"></div>
+          </div>
+
+          <!-- Särskilda föremål & Artefakter -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Ankare &amp; Artefakter</h3>
+            </div>
+            <div class="inventory-list" id="sarskilt-lista"></div>
+          </div>
+
+          <!-- Färdloggsmärken -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <h3>Färdloggsmärken</h3>
+            </div>
+            <div class="mark-list" id="sid-marken"></div>
+          </div>
+
+          <!-- Verktyg -->
+          <div class="sidebar-section sidebar-tools-section">
+            <div class="sidebar-section-header">
+              <h3>Färdverktyg</h3>
+            </div>
+            <div class="para-nav-rad">
+              <span class="para-nav mono" id="sid-para">§ —</span>
+              <span class="save-status-pill" id="sid-spara-status">Sparat lokalt</span>
+            </div>
+            <div class="bokverktyg-grid">
+              <button type="button" class="btn btn-sm" id="btn-visa-karta">Tidskarta</button>
+              <button type="button" class="btn btn-sm" id="btn-visa-faltbok">Fältbok <span id="badge-ledtradar"
+                  class="tool-badge">0</span></button>
+              <button type="button" class="btn btn-sm" id="btn-visa-bokmarken">Bokmärken</button>
+              <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
+              <button type="button" class="btn btn-sm" id="btn-visa-prolog">Prolog</button>
+              <button type="button" class="btn btn-sm" id="btn-theme-toggle-sid">Läsläge</button>
+            </div>
+            <div class="sidebar-bottom-btns">
+              <button type="button" class="btn btn-sm" id="btn-byt-bok-sid">Alla sex nedstigningar</button>
+              <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid">Ny Resenär</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
   </div>
 
   <!-- ============================================================
-       SPELSIDAN — LÄSVY + RESENÄRSDOSSIER
-       ============================================================ -->
-  <div class="page" id="page-spel">
-    <!-- Kompakt mobilrad (<= 860px) -->
-    <header class="mobile-hud" id="mobile-hud" aria-label="Snabbstatus och färdverktyg">
-      <div class="mobile-hud-stats">
-        <span class="mob-pill mob-para" id="mob-para">§ —</span>
-        <span class="mob-pill" id="mob-fatigue" title="Utmattning">Utm 0/5</span>
-        <span class="mob-pill" id="mob-luck" title="Tur-tärningar kvar">Tur 2T</span>
-        <span class="mob-pill is-chaos" id="mob-clumsy" style="display:none" title="Buren Kaostärning (Clumsy)">Kaos!</span>
-      </div>
-      <div class="mobile-hud-actions">
-        <button type="button" class="mob-hud-btn" id="btn-mob-karta">Karta</button>
-        <button type="button" class="mob-hud-btn mob-hud-btn-primary" id="btn-mob-tavla" aria-controls="spel-sidebar" aria-expanded="false">Dossier</button>
-      </div>
-    </header>
-
-    <div class="spel-layout">
-      <!-- Vänster: Paragraftext & Interaktiva Utmaningar -->
-      <main class="spel-main" id="spel-main">
-        <div id="paragraf-container">
-          <div class="para-nummer">§ —</div>
-          <h1 class="para-titel">Laddar nedstigning...</h1>
-        </div>
-      </main>
-
-      <!-- Bakgrundsskugga för mobilens utdragbara dossier -->
-      <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-
-      <!-- Höger: Resenärsdossier -->
-      <aside class="spel-sidebar" id="spel-sidebar" aria-label="Resenärsdossier">
-        <div class="drawer-mobile-header">
-          <span class="drawer-mobile-title">Resenärsdossier</span>
-          <button type="button" class="dialog-close-btn" id="btn-stang-tavla" aria-label="Stäng resenärsdossier">✕</button>
-        </div>
-
-        <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Resenär</h3></div>
-          <div class="sidebar-kv">
-            <div class="kv-row">
-              <span class="kv-label">Namn</span>
-              <span class="kv-val strong" id="sid-namn">—</span>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Aspekt</span>
-              <span class="kv-val accent" id="sid-aspekt">—</span>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Viljestyrka</span>
-              <span class="kv-val mono" id="sid-wp">2T6</span>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Täckmantel</span>
-              <span class="kv-val cover-pill" id="sid-tackmantel">Intakt</span>
-            </div>
-          </div>
-          <div class="sid-utseende" id="sid-utseende" style="display:none"></div>
-        </div>
-
-        <!-- Utmattning, Clumsy & Tur -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header">
-            <h3>Utmattning &amp; Tur</h3>
-            <span class="mono-badge" id="fatigue-number">0 / 5</span>
-          </div>
-          <div class="fatigue-track" id="fatigue-track" aria-label="Utmattningsmätare"></div>
-          <div class="fatigue-status" id="fatigue-warning">Varje Viljestyrkeförsök ger +1 Utmattning (5 = Utmattad).</div>
-
-          <div class="clumsy-alert-box" id="sid-clumsy-box" style="display:none"></div>
-
-          <div class="luck-row">
-            <span class="kv-label">Tur-tärningar (2T6)</span>
-            <div class="luck-tokens" id="sid-luck-pips"></div>
-          </div>
-        </div>
-
-        <!-- 8 Traits -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header">
-            <h3>Traits</h3>
-            <span class="mono-badge">1–4T6</span>
-          </div>
-          <div class="traits-compact-list" id="sid-traits-lista"></div>
-        </div>
-
-        <!-- Personlighetsdrag -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Personlighetsdrag</h3></div>
-          <div class="drag-pills-wrap" id="sid-drag-lista"></div>
-        </div>
-
-        <!-- Utrustning -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header">
-            <h3>Fältutrustning</h3>
-            <span class="mono-badge" id="utr-count">0 / 8</span>
-          </div>
-          <div class="inventory-list" id="inv-lista"></div>
-        </div>
-
-        <!-- Särskilda föremål & Artefakter -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Ankare &amp; Artefakter</h3></div>
-          <div class="inventory-list" id="sarskilt-lista"></div>
-        </div>
-
-        <!-- Färdloggsmärken -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Färdloggsmärken</h3></div>
-          <div class="mark-list" id="sid-marken"></div>
-        </div>
-
-        <!-- Verktyg -->
-        <div class="sidebar-section sidebar-tools-section">
-          <div class="sidebar-section-header"><h3>Färdverktyg</h3></div>
-          <div class="para-nav-rad">
-            <span class="para-nav mono" id="sid-para">§ —</span>
-            <span class="save-status-pill" id="sid-spara-status">Sparat lokalt</span>
-          </div>
-          <div class="bokverktyg-grid">
-            <button type="button" class="btn btn-sm" id="btn-visa-karta">Tidskarta</button>
-            <button type="button" class="btn btn-sm" id="btn-visa-faltbok">Fältbok <span id="badge-ledtradar" class="tool-badge">0</span></button>
-            <button type="button" class="btn btn-sm" id="btn-visa-bokmarken">Bokmärken</button>
-            <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
-            <button type="button" class="btn btn-sm" id="btn-visa-prolog">Prolog</button>
-            <button type="button" class="btn btn-sm" id="btn-theme-toggle-sid">Läsläge</button>
-          </div>
-          <div class="sidebar-bottom-btns">
-            <button type="button" class="btn btn-sm" id="btn-byt-bok-sid">Alla sex nedstigningar</button>
-            <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid">Ny Resenär</button>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-</div>
-
-<!-- ============================================================
-     DIALOG: HYDROGRAFISK TIDSKARTA & EPOKKARTA
+     DIALOG: HYDROGRAFISK TIDSKARTA & EPOKKARTA (INTERAKTIV KONSOL)
      ============================================================ -->
 <dialog id="dialog-tidskarta" class="book-dialog book-dialog-wide" closedby="any" aria-labelledby="dialog-karta-titel">
   <div class="dialog-header">
     <div>
-      <div class="dialog-eyebrow">Ankarstationen Pelagos &bull; Hydrografi</div>
+      <div class="dialog-eyebrow">Ankarstationen Pelagos &bull; Hydrografisk Telemetri</div>
       <h1 id="dialog-karta-titel">Tidsoceanen &amp; Epokkarta</h1>
     </div>
     <form method="dialog">
       <button type="submit" class="dialog-close-btn" aria-label="Stäng karta">✕</button>
     </form>
   </div>
-  <div class="dialog-body">
-    <div class="map-tabs" role="tablist">
-      <button type="button" class="btn btn-sm map-tab-btn active" data-map-tab="epok">Nedstigning I · Wychford 1215</button>
-      <button type="button" class="btn btn-sm map-tab-btn" data-map-tab="ocean">Tidsoceanen · Alla 6 Krusningar</button>
+  <div class="dialog-body map-console-body">
+    <div class="map-toolbar">
+      <div class="map-tabs" role="tablist">
+        <button type="button" class="btn btn-sm map-tab-btn active" data-map-tab="epok">Epokkarta</button>
+        <button type="button" class="btn btn-sm map-tab-btn" data-map-tab="ocean">Tidsoceanen · 6 Krusningar</button>
+      </div>
+      <div class="map-zoom-controls" aria-label="Kartzoom">
+        <button type="button" class="btn btn-sm" id="btn-map-zoom-in" title="Zooma in">+</button>
+        <button type="button" class="btn btn-sm" id="btn-map-zoom-out" title="Zooma ut">−</button>
+        <button type="button" class="btn btn-sm" id="btn-map-reset" title="Återställ vy">1:1</button>
+        <button type="button" class="btn btn-sm" id="btn-map-center" title="Centrera på nuvarande position">◎ Position</button>
+      </div>
     </div>
-    <div class="hydro-map-stage" id="hydro-map-stage"></div>
+
+    <div class="map-layer-bar" aria-label="Kartlager">
+      <span class="map-layer-label">LAGER //</span>
+      <button type="button" class="map-layer-toggle active" data-map-layer="rutnat" aria-pressed="true">Batymetri</button>
+      <button type="button" class="map-layer-toggle active" data-map-layer="rutt" aria-pressed="true">Färdrutt</button>
+      <button type="button" class="map-layer-toggle active" data-map-layer="krusning" aria-pressed="true">Krusningsvågor</button>
+      <button type="button" class="map-layer-toggle active" data-map-layer="sonar" aria-pressed="true">Sonarsvep</button>
+      <span class="map-progress-pill" id="map-progress-pill">SEKTORER: —</span>
+    </div>
+
+    <div class="hydro-map-stage" id="hydro-map-stage">
+      <div class="hydro-map-viewport" id="hydro-map-viewport"></div>
+      <div class="map-hud-overlay map-hud-tl" id="map-hud-mode">PELAGOS // HYDROGRAFI</div>
+      <div class="map-hud-overlay map-hud-bl" id="map-hud-coords">KOORD 50.0 · 50.0</div>
+      <div class="map-hud-overlay map-hud-br" id="map-hud-zoom">ZOOM 1.0×</div>
+    </div>
+
     <div class="map-info-card" id="map-info-card">
-      <div class="map-info-eyebrow" id="map-info-eyebrow">Epokkoordinat</div>
-      <h2 id="map-info-namn">Videhultet (Landningszon)</h2>
+      <div class="map-info-head">
+        <div>
+          <div class="map-info-eyebrow" id="map-info-eyebrow">Epokkoordinat</div>
+          <h2 id="map-info-namn">Ankarstationen Pelagos</h2>
+        </div>
+        <div class="map-info-nav">
+          <button type="button" class="btn btn-sm" id="btn-map-prev" title="Föregående markör">‹</button>
+          <button type="button" class="btn btn-sm" id="btn-map-next" title="Nästa markör">›</button>
+        </div>
+      </div>
       <p id="map-info-text">Välj en markör på kartan för att granska platsen eller krusningen.</p>
+      <div class="map-telemetry-strip" id="map-telemetry-strip"></div>
+      <div class="map-clues-wrap" id="map-clues-wrap"></div>
+      <div class="map-info-actions" id="map-info-actions"></div>
     </div>
   </div>
 </dialog>
 
-<!-- ============================================================
+  <!-- ============================================================
      DIALOG: FÄLTBOK (LEDTRÅDAR, FÄRDLOGGSMÄRKEN & ANTECKNINGAR)
      ============================================================ -->
-<dialog id="dialog-faltbok" class="book-dialog" closedby="any" aria-labelledby="dialog-faltbok-titel">
-  <div class="dialog-header">
-    <div>
-      <div class="dialog-eyebrow">Resenärens fältjournal</div>
-      <h1 id="dialog-faltbok-titel">Fältbok &amp; Ledtrådar</h1>
+  <dialog id="dialog-faltbok" class="book-dialog" closedby="any" aria-labelledby="dialog-faltbok-titel">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow">Resenärens fältjournal</div>
+        <h1 id="dialog-faltbok-titel">Fältbok &amp; Ledtrådar</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Stäng fältbok">✕</button>
+      </form>
     </div>
-    <form method="dialog">
-      <button type="submit" class="dialog-close-btn" aria-label="Stäng fältbok">✕</button>
-    </form>
-  </div>
-  <div class="dialog-body notebook-layout">
-    <section class="notebook-panel">
-      <h2>Upptäckta ledtrådar</h2>
-      <div id="ledtrad-lista" class="ledtrad-lista"></div>
-      <h2 style="margin-top:1.4rem">Färdloggsmärken</h2>
-      <div id="marke-detalj-lista" class="ledtrad-lista"></div>
-    </section>
-    <section class="notebook-panel">
-      <h2>Egna fältanteckningar</h2>
-      <p class="notebook-hint">Skriv ned namn, koder, misstankar eller tidslinjespår. Sparas automatiskt lokalt.</p>
-      <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="12" placeholder="Anteckna iakttagelser från 1215 års England..."></textarea>
-    </section>
-  </div>
-</dialog>
+    <div class="dialog-body notebook-layout">
+      <section class="notebook-panel">
+        <h2>Upptäckta ledtrådar</h2>
+        <div id="ledtrad-lista" class="ledtrad-lista"></div>
+        <h2 style="margin-top:1.4rem">Färdloggsmärken</h2>
+        <div id="marke-detalj-lista" class="ledtrad-lista"></div>
+      </section>
+      <section class="notebook-panel">
+        <h2>Egna fältanteckningar</h2>
+        <p class="notebook-hint">Skriv ned namn, koder, misstankar eller tidslinjespår. Sparas automatiskt lokalt.</p>
+        <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="12"
+          placeholder="Anteckna iakttagelser från 1215 års England..."></textarea>
+      </section>
+    </div>
+  </dialog>
 
-<!-- ============================================================
+  <!-- ============================================================
      DIALOG: BOKMÄRKEN & SPARFIL
      ============================================================ -->
-<dialog id="dialog-bokmarken" class="book-dialog" closedby="any" aria-labelledby="dialog-bokmarken-titel">
-  <div class="dialog-header">
-    <div>
-      <div class="dialog-eyebrow">Framsteg &amp; Säkerhetskopia</div>
-      <h1 id="dialog-bokmarken-titel">Bokmärken &amp; Sparfil</h1>
-    </div>
-    <form method="dialog">
-      <button type="submit" class="dialog-close-btn" aria-label="Stäng bokmärken">✕</button>
-    </form>
-  </div>
-  <div class="dialog-body">
-    <div class="cookie-warning-box" role="note">
-      <strong>Viktigt om sparade framsteg:</strong> Din Resenär, dina anteckningar och bokmärken sparas i webbläsarens lokala lagring (<code>localStorage</code>). Ladda gärna ned en <code>.json</code>-säkerhetskopia nedan om du vill bevara din resa permanent.
-    </div>
-    <div class="bookmark-section-title">Manuella bokmärken (3 platser)</div>
-    <div id="bokmarken-lista" class="bokmarken-lista"></div>
-    <div class="bookmark-backup-box">
+  <dialog id="dialog-bokmarken" class="book-dialog" closedby="any" aria-labelledby="dialog-bokmarken-titel">
+    <div class="dialog-header">
       <div>
-        <div class="bookmark-section-title" style="margin:0 0 0.25rem;border:none;padding:0">Säkerhetskopia som fil</div>
-        <p class="notebook-hint" style="margin:0">Exporterar pågående nedstigning, Resenärsdossier och alla bokmärken till en <code>.json</code>-fil.</p>
+        <div class="dialog-eyebrow">Framsteg &amp; Säkerhetskopia</div>
+        <h1 id="dialog-bokmarken-titel">Bokmärken &amp; Sparfil</h1>
       </div>
-      <div class="bookmark-backup-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-exportera-sparfil">Ladda ned sparfil</button>
-        <button type="button" class="btn btn-sm" id="btn-importera-sparfil">Läs in sparfil</button>
-        <input type="file" id="input-importera-sparfil" accept=".json,application/json" style="display:none">
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Stäng bokmärken">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="cookie-warning-box" role="note">
+        <strong>Viktigt om sparade framsteg:</strong> Din Resenär, dina anteckningar och bokmärken sparas i webbläsarens
+        lokala lagring (<code>localStorage</code>). Ladda gärna ned en <code>.json</code>-säkerhetskopia nedan om du
+        vill bevara din resa permanent.
+      </div>
+      <div class="bookmark-section-title">Manuella bokmärken (3 platser)</div>
+      <div id="bokmarken-lista" class="bokmarken-lista"></div>
+      <div class="bookmark-backup-box">
+        <div>
+          <div class="bookmark-section-title" style="margin:0 0 0.25rem;border:none;padding:0">Säkerhetskopia som fil
+          </div>
+          <p class="notebook-hint" style="margin:0">Exporterar pågående nedstigning, Resenärsdossier och alla bokmärken
+            till en <code>.json</code>-fil.</p>
+        </div>
+        <div class="bookmark-backup-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-exportera-sparfil">Ladda ned sparfil</button>
+          <button type="button" class="btn btn-sm" id="btn-importera-sparfil">Läs in sparfil</button>
+          <input type="file" id="input-importera-sparfil" accept=".json,application/json" style="display:none">
+        </div>
       </div>
     </div>
-  </div>
-</dialog>
+  </dialog>
 
-<!-- ============================================================
+  <!-- ============================================================
      DIALOG: REGELHANDBOK
      ============================================================ -->
-<dialog id="dialog-regler" class="book-dialog" closedby="any" aria-labelledby="dialog-regler-titel">
-  <div class="dialog-header">
-    <div>
-      <div class="dialog-eyebrow">TIME AFTER TIME &bull; Officiellt regelsystem</div>
-      <h1 id="dialog-regler-titel">Resenärens Regelhandbok</h1>
+  <dialog id="dialog-regler" class="book-dialog" closedby="any" aria-labelledby="dialog-regler-titel">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow">TIME AFTER TIME &bull; Officiellt regelsystem</div>
+        <h1 id="dialog-regler-titel">Resenärens Regelhandbok</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Stäng regelhandbok">✕</button>
+      </form>
     </div>
-    <form method="dialog">
-      <button type="submit" class="dialog-close-btn" aria-label="Stäng regelhandbok">✕</button>
-    </form>
-  </div>
-  <div class="dialog-body regler-body">
-    <section class="regel-block">
-      <h2>11 Aspekter &amp; 8 Traits (20 poäng, 1–4T6)</h2>
-      <p>Varje Resenär väljer en av <strong>11 Aspekter</strong> och fördelar <strong>20 poäng</strong> över de <strong>8 Traits</strong> (1–4 per egenskap): <em>1T6 = Grundläggande</em>, <em>2T6 = Vardaglig</em>, <em>3T6 = God</em> och <em>4T6 = Expert</em>. Vid ett prov slår du lika många T6 som ditt Trait-värde och jämför totalsumman mot svårighetsgraden (5–18).</p>
-    </section>
-    <section class="regel-block">
-      <h2>Personlighetsdrag (1–99)</h2>
-      <p>Resenärer formas bortom sitt yrke av 1–2 personlighetsdrag. Vissa drag ger en fast bonus eller avdrag på slag (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 FYS</code>, <code>+1 WP</code>, <code>−1 PSY</code>, <code>−1 WP</code>, <code>−1 Utmattning</code>). Positiva bonusar stackar aldrig över <code>+1</code>.</p>
-    </section>
-    <section class="regel-block">
-      <h2>Kaostärning &amp; Obalans (Clumsy)</h2>
-      <p>Vid svåra eller pressade prov läggs en <strong>Kaostärning</strong> till slaget — dess resultat <strong>dras ifrån</strong> din totalsumma. Om <strong>minst hälften</strong> av dina slagna färdighetstärningar visar <code>1</code> (t.ex. två 1:or på 4T6 eller en 1:a på 2T6) utlöses <strong>Obalans (Clumsy)</strong>: olyckan kommer i sjok, och du tar med dig <strong>1 Kaostärning</strong> in i ditt <em>nästa</em> prov — oavsett om detta slag lyckades!</p>
-    </section>
-    <section class="regel-block">
-      <h2>Chansslag (Chance Roll — Vit &amp; Svart T6)</h2>
-      <p>Innan du slår ett prov kan du lämna utgången åt ödet — hur många gånger du vill under äventyret. Slå <strong>1 vit T6</strong> och <strong>1 svart T6</strong>. Visar den vita högst <strong>lägger du till</strong> den vita tärningens siffra på ditt kommande slag. Visar den svarta högst <strong>drar du ifrån</strong> den svarta tärningens siffra. Vid lika tar de ut varandra (±0).</p>
-    </section>
-    <section class="regel-block">
-      <h2>Viljestyrka (WP) &amp; Utmattning (Fatigue 0–5)</h2>
-      <p>Alla Aspekter startar med <strong>2T6 Viljestyrka</strong>. Före ett prov kan du slå ett WP-slag mot svårigheten (vanligen 7). Lyckas du får du <strong>+1 extra T6</strong> på ditt efterföljande färdighetsslag. <strong>Varje försök</strong> (lyckat eller ej) ger <strong>+1 Utmattning</strong>. När din Utmattning når <strong>5</strong> (6 med draget <em>Uthållig</em>) blir du <strong>Utmattad</strong>: du slår endast <strong>1T6 på allt</strong> tills du kan vila i din egen tid.</p>
-    </section>
-    <section class="regel-block">
-      <h2>2T6 Tur (Luck)</h2>
-      <p>Varje Resenär får <strong>2T6 Tur</strong> per bok/nedstigning (återställs inför nästa bok). Du kan spendera 1T6 åt gången eller båda samtidigt — antingen i förväg för att stärka ett kritiskt slag, eller direkt efter ett knappt misslyckande för att försöka vända utgången.</p>
-    </section>
-  </div>
-</dialog>
+    <div class="dialog-body regler-body">
+      <section class="regel-block">
+        <h2>11 Aspekter &amp; 8 Traits (20 poäng, 1–4T6)</h2>
+        <p>Varje Resenär väljer en av <strong>11 Aspekter</strong> och fördelar <strong>20 poäng</strong> över de
+          <strong>8 Traits</strong> (1–4 per egenskap): <em>1T6 = Grundläggande</em>, <em>2T6 = Vardaglig</em>, <em>3T6
+            = God</em> och <em>4T6 = Expert</em>. Vid ett prov slår du lika många T6 som ditt Trait-värde och jämför
+          totalsumman mot svårighetsgraden (5–18).</p>
+      </section>
+      <section class="regel-block">
+        <h2>Personlighetsdrag (1–99)</h2>
+        <p>Resenärer formas bortom sitt yrke av 1–2 personlighetsdrag. Vissa drag ger en fast bonus eller avdrag på slag
+          (t.ex. <code>+1 KOM</code>, <code>+1 LOG</code>, <code>+1 FYS</code>, <code>+1 WP</code>, <code>−1 PSY</code>,
+          <code>−1 WP</code>, <code>−1 Utmattning</code>). Positiva bonusar stackar aldrig över <code>+1</code>.</p>
+      </section>
+      <section class="regel-block">
+        <h2>Kaostärning &amp; Obalans (Clumsy)</h2>
+        <p>Vid svåra eller pressade prov läggs en <strong>Kaostärning</strong> till slaget — dess resultat <strong>dras
+            ifrån</strong> din totalsumma. Om <strong>minst hälften</strong> av dina slagna färdighetstärningar visar
+          <code>1</code> (t.ex. två 1:or på 4T6 eller en 1:a på 2T6) utlöses <strong>Obalans (Clumsy)</strong>: olyckan
+          kommer i sjok, och du tar med dig <strong>1 Kaostärning</strong> in i ditt <em>nästa</em> prov — oavsett om
+          detta slag lyckades!</p>
+      </section>
+      <section class="regel-block">
+        <h2>Chansslag (Chance Roll — Vit &amp; Svart T6)</h2>
+        <p>Innan du slår ett prov kan du lämna utgången åt ödet — hur många gånger du vill under äventyret. Slå
+          <strong>1 vit T6</strong> och <strong>1 svart T6</strong>. Visar den vita högst <strong>lägger du
+            till</strong> den vita tärningens siffra på ditt kommande slag. Visar den svarta högst <strong>drar du
+            ifrån</strong> den svarta tärningens siffra. Vid lika tar de ut varandra (±0).</p>
+      </section>
+      <section class="regel-block">
+        <h2>Viljestyrka (WP) &amp; Utmattning (Fatigue 0–5)</h2>
+        <p>Alla Aspekter startar med <strong>2T6 Viljestyrka</strong>. Före ett prov kan du slå ett WP-slag mot
+          svårigheten (vanligen 7). Lyckas du får du <strong>+1 extra T6</strong> på ditt efterföljande färdighetsslag.
+          <strong>Varje försök</strong> (lyckat eller ej) ger <strong>+1 Utmattning</strong>. När din Utmattning når
+          <strong>5</strong> (6 med draget <em>Uthållig</em>) blir du <strong>Utmattad</strong>: du slår endast
+          <strong>1T6 på allt</strong> tills du kan vila i din egen tid.</p>
+      </section>
+      <section class="regel-block">
+        <h2>2T6 Tur (Luck)</h2>
+        <p>Varje Resenär får <strong>2T6 Tur</strong> per bok/nedstigning (återställs inför nästa bok). Du kan spendera
+          1T6 åt gången eller båda samtidigt — antingen i förväg för att stärka ett kritiskt slag, eller direkt efter
+          ett knappt misslyckande för att försöka vända utgången.</p>
+      </section>
+    </div>
+  </dialog>
 
-<!-- ============================================================
+  <!-- ============================================================
      DIALOG: LÅS UPP MED FÄRDLOGGSKORT
      ============================================================ -->
-<dialog id="dialog-las-upp" class="book-dialog" closedby="any" aria-labelledby="dialog-las-upp-titel">
-  <div class="dialog-header">
-    <div>
-      <div class="dialog-eyebrow">TIME AFTER TIME &bull; Mellan nedstigningarna</div>
-      <h1 id="dialog-las-upp-titel">Lås upp med Färdloggskort</h1>
+  <dialog id="dialog-las-upp" class="book-dialog" closedby="any" aria-labelledby="dialog-las-upp-titel">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow">TIME AFTER TIME &bull; Mellan nedstigningarna</div>
+        <h1 id="dialog-las-upp-titel">Lås upp med Färdloggskort</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Stäng dialog">✕</button>
+      </form>
     </div>
-    <form method="dialog">
-      <button type="submit" class="dialog-close-btn" aria-label="Stäng dialog">✕</button>
-    </form>
-  </div>
-  <div class="dialog-body">
-    <p class="slump-intro">
-      När du fullbordar en nedstigning låses nästa del upp automatiskt på seriehyllan. Har du spelat på en annan enhet kan du klistra in ditt kopierade <strong>Färdloggskort</strong> här:
-    </p>
-    <div class="import-paste-row">
-      <input type="text" id="input-unlock-kort" class="text-input" placeholder="TIME AFTER TIME · NEDSTIGNING I · ... · Märken: ...">
-      <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-med-kort">Läs in kort</button>
-    </div>
-    <div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--rule-faint);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
-      <span class="notebook-hint" style="margin:0">Vill du provspela kommande delar direkt utan att spela klart tidigare bok först?</span>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-        <button type="button" class="btn btn-sm" id="btn-unlock-bok2-direct">◎ Lås upp Nedstigning II</button>
-        <button type="button" class="btn btn-sm" id="btn-unlock-all-direct">◎ Lås upp alla spelbara (I–V)</button>
+    <div class="dialog-body">
+      <p class="slump-intro">
+        När du fullbordar en nedstigning låses nästa del upp automatiskt på seriehyllan. Har du spelat på en annan enhet
+        kan du klistra in ditt kopierade <strong>Färdloggskort</strong> här:
+      </p>
+      <div class="import-paste-row">
+        <input type="text" id="input-unlock-kort" class="text-input"
+          placeholder="TIME AFTER TIME · NEDSTIGNING I · ... · Märken: ...">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-med-kort">Läs in kort</button>
+      </div>
+      <div
+        style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--rule-faint);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <span class="notebook-hint" style="margin:0">Vill du provspela kommande delar direkt utan att spela klart
+          tidigare bok först?</span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btn-unlock-bok2-direct">◎ Lås upp Nedstigning II</button>
+          <button type="button" class="btn btn-sm" id="btn-unlock-all-direct">◎ Lås upp hela serien (I–VI)</button>
+        </div>
       </div>
     </div>
-  </div>
-</dialog>
+  </dialog>
 
-<!-- ============================================================
+  <!-- ============================================================
      DIALOG: EPOK- & BOKFÖRHANDSVISNING (KLICKBARA KOMMANDE NEDSTIGNINGAR)
      ============================================================ -->
-<dialog id="dialog-bok-preview" class="book-dialog" closedby="any" aria-labelledby="preview-titel">
-  <div class="dialog-header">
-    <div>
-      <div class="dialog-eyebrow" id="preview-eyebrow">TIME AFTER TIME</div>
-      <h1 id="preview-titel">Epokförhandsvisning</h1>
-    </div>
-    <form method="dialog">
-      <button type="submit" class="dialog-close-btn" aria-label="Stäng förhandsvisning">✕</button>
-    </form>
-  </div>
-  <div class="dialog-body preview-modal-layout">
-    <div class="preview-cover-col">
-      <img id="preview-omslag" src="" alt="" class="preview-cover-img">
-    </div>
-    <div class="preview-info-col">
-      <div class="cover-realm" id="preview-epok"></div>
-      <p id="preview-sammanfattning" class="preview-lead"></p>
-      <div class="preview-box">
-        <strong>Uppdragsbriefing</strong>
-        <p id="preview-uppdrag"></p>
+  <dialog id="dialog-bok-preview" class="book-dialog" closedby="any" aria-labelledby="preview-titel">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-eyebrow" id="preview-eyebrow">TIME AFTER TIME</div>
+        <h1 id="preview-titel">Epokförhandsvisning</h1>
       </div>
-      <div class="preview-aspects-wrap">
-        <span class="stat-label">Nyckelaspekter i epoken</span>
-        <div id="preview-aspekter" class="drag-pills-wrap" style="margin-top:0.4rem"></div>
-      </div>
-      <p id="preview-status" class="notebook-hint" style="margin-top:1rem"></p>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Stäng förhandsvisning">✕</button>
+      </form>
     </div>
-  </div>
-</dialog>
+    <div class="dialog-body preview-modal-layout">
+      <div class="preview-cover-col">
+        <img id="preview-omslag" src="" alt="" class="preview-cover-img">
+      </div>
+      <div class="preview-info-col">
+        <div class="cover-realm" id="preview-epok"></div>
+        <p id="preview-sammanfattning" class="preview-lead"></p>
+        <div class="preview-box">
+          <strong>Uppdragsbriefing</strong>
+          <p id="preview-uppdrag"></p>
+        </div>
+        <div class="preview-aspects-wrap">
+          <span class="stat-label">Nyckelaspekter i epoken</span>
+          <div id="preview-aspekter" class="drag-pills-wrap" style="margin-top:0.4rem"></div>
+        </div>
+        <p id="preview-status" class="notebook-hint" style="margin-top:1rem"></p>
+      </div>
+    </div>
+  </dialog>
 
-<div class="toast" id="toast-global" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast-global" role="status" aria-live="polite"></div>
 
-<script src="data/bundle_data.js?v=8"></script>
-<script src="js/diver.js?v=8"></script>
-<script src="js/dice_engine.js?v=8"></script>
-<script src="js/spelbok.js?v=8"></script>
+  <script src="data/bundle_data.js?v=9"></script>
+  <script src="js/diver.js?v=9"></script>
+  <script src="js/dice_engine.js?v=9"></script>
+  <script src="js/spelbok.js?v=9"></script>
 
 </body>
+
 </html>

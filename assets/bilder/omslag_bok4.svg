@@ -1,35 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Nedstigning IV: Linjen i djupet (1866)">
   <defs>
-    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b1721"/>
-      <stop offset="55%" stop-color="#183342"/>
-      <stop offset="100%" stop-color="#08131a"/>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172c3c"/>
+      <stop offset="46%" stop-color="#0d1d2b"/>
+      <stop offset="100%" stop-color="#060f17"/>
     </linearGradient>
-    <radialGradient id="glow4" cx="50%" cy="46%" r="42%">
-      <stop offset="0%" stop-color="#4bc3c1" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#b88940" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#08131a" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="fog4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9e4ea" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d9e4ea" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d9e4ea" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#sky4)"/>
-  <rect width="600" height="800" fill="url(#glow4)"/>
-  <!-- Vintage brass diving helmet silhouette -->
-  <g transform="translate(300 355)">
-    <circle r="130" fill="#0e202c" stroke="#c89a4b" stroke-width="5"/>
-    <circle r="112" fill="none" stroke="#c89a4b" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="8 6"/>
-    <!-- Front viewport -->
-    <circle r="54" fill="#133a45" stroke="#d9ae5e" stroke-width="5"/>
-    <line x1="-54" y1="0" x2="54" y2="0" stroke="#d9ae5e" stroke-width="3"/>
-    <line x1="0" y1="-54" x2="0" y2="54" stroke="#d9ae5e" stroke-width="3"/>
-    <circle r="22" fill="#5fe0dc" fill-opacity="0.28"/>
-    <!-- Collar bolts -->
-    <path d="M-145 128 Q0 175 145 128 L165 205 Q0 245 -165 205 Z" fill="#112432" stroke="#c89a4b" stroke-width="3"/>
+
+  <!-- Ground -->
+  <rect width="600" height="800" fill="url(#g4)"/>
+
+  <!-- Inner archival frame -->
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#cf7e4e" stroke-opacity="0.24" stroke-width="1"/>
+
+  <!-- Top coordinates -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#cf7e4e" fill-opacity="0.82">
+    <text x="58" y="72">IV</text>
+    <text x="542" y="72" text-anchor="end">1866 · NORDATLANTEN</text>
   </g>
-  <!-- Abyssal telegraph cable & sonar rings -->
-  <path d="M0 645 Q150 605 300 655 T600 635" fill="none" stroke="#5fe0dc" stroke-width="3" stroke-opacity="0.65"/>
-  <path d="M0 658 Q150 618 300 668 T600 648" fill="none" stroke="#c89a4b" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="10 6"/>
-  <g fill="none" stroke="#5fe0dc" stroke-opacity="0.22">
-    <circle cx="300" cy="355" r="190"/>
-    <circle cx="300" cy="355" r="250" stroke-dasharray="5 9"/>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#cf7e4e" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Layered Victorian Thames fog strata -->
+  <rect x="58" y="160" width="484" height="32" fill="url(#fog4)"/>
+  <rect x="58" y="218" width="484" height="24" fill="url(#fog4)"/>
+  <rect x="58" y="268" width="484" height="18" fill="url(#fog4)"/>
+
+  <!-- Sea surface horizon (Greenwich 0°00') -->
+  <line x1="58" y1="364" x2="542" y2="364" stroke="#d9e4ea" stroke-opacity="0.48" stroke-width="1.4"/>
+
+  <!-- Circular copper viewport halo (diver-helmet porthole / meridian circle) -->
+  <circle cx="300" cy="364" r="118" fill="#081520" fill-opacity="0.55" stroke="#cf7e4e" stroke-width="3"/>
+  <circle cx="300" cy="364" r="134" fill="none" stroke="#cf7e4e" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="5 7"/>
+  <!-- Crosshair ticks on the porthole -->
+  <g stroke="#cf7e4e" stroke-opacity="0.7" stroke-width="1.6">
+    <line x1="300" y1="238" x2="300" y2="256"/>
+    <line x1="300" y1="472" x2="300" y2="490"/>
+    <line x1="174" y1="364" x2="192" y2="364"/>
+    <line x1="408" y1="364" x2="426" y2="364"/>
+  </g>
+
+  <!-- The Unbroken Copper Telegraph Line plunging into the abyss -->
+  <line x1="300" y1="118" x2="300" y2="690" stroke="#cf7e4e" stroke-width="2.6"/>
+
+  <!-- Bathymetric abyssal contours beneath the sea -->
+  <g fill="none" stroke="#52d1d1" stroke-opacity="0.22" stroke-width="1.1">
+    <path d="M 86 520 Q 300 474 514 520"/>
+    <path d="M 86 584 Q 300 546 514 584"/>
+    <path d="M 86 648 Q 300 618 514 648"/>
+  </g>
+
+  <!-- Luminous Morse pulses climbing the submerged cable -->
+  <g fill="#52d1d1">
+    <circle cx="300" cy="364" r="7"/>
+    <rect x="296" y="426" width="8" height="26" rx="4"/>
+    <circle cx="300" cy="482" r="5"/>
+    <rect x="296" y="516" width="8" height="34" rx="4"/>
+    <circle cx="300" cy="578" r="5"/>
+    <circle cx="300" cy="610" r="5"/>
+    <rect x="296" y="638" width="8" height="24" rx="4"/>
+  </g>
+
+  <!-- Minimalist footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#92aebf" fill-opacity="0.7">
+    <text x="300" y="736" text-anchor="middle">KRUSNING 04 · 51°28'N 0°00'W</text>
   </g>
 </svg>

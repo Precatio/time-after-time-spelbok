@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Nedstigning I: Den normandiska krusningen (1215)">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#1d3549"/>
+      <stop offset="100%" stop-color="#0b151e"/>
+    </radialGradient>
+    <linearGradient id="arch1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6a856" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#52d1d1" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="600" height="800" fill="url(#g1)"/>
+
+  <!-- Inner archival frame -->
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#d6a856" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top minimalist coordinates -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#d6a856" fill-opacity="0.72">
+    <text x="58" y="72">I</text>
+    <text x="542" y="72" text-anchor="end">1215 · ENGLAND</text>
+  </g>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#d6a856" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Vertical time-drop axis -->
+  <line x1="300" y1="112" x2="300" y2="690" stroke="#52d1d1" stroke-opacity="0.35" stroke-width="1.2"/>
+
+  <!-- Subtle falling rain lines (abstracted) -->
+  <g stroke="#52d1d1" stroke-opacity="0.22" stroke-width="1">
+    <line x1="210" y1="138" x2="210" y2="236"/>
+    <line x1="390" y1="138" x2="390" y2="236"/>
+    <line x1="154" y1="186" x2="154" y2="294"/>
+    <line x1="446" y1="186" x2="446" y2="294"/>
+  </g>
+
+  <!-- Abstracted Gothic Lancet Arch (Abbey above water) -->
+  <path d="M 182 540 L 182 332 Q 182 204 300 148 Q 418 204 418 332 L 418 540" fill="none" stroke="url(#arch1)" stroke-width="2.5"/>
+  <path d="M 218 540 L 218 346 Q 218 242 300 198 Q 382 242 382 346 L 382 540" fill="none" stroke="#d6a856" stroke-opacity="0.32" stroke-width="1.1"/>
+
+  <!-- Crimson Wax Seal (Magna Carta — split cleanly by the vertical ripple) -->
+  <circle cx="300" cy="368" r="76" fill="#b8443a" fill-opacity="0.88"/>
+  <circle cx="300" cy="368" r="92" fill="none" stroke="#d6a856" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Clean fracture line across the seal -->
+  <line x1="300" y1="274" x2="300" y2="462" stroke="#0b151e" stroke-width="4"/>
+  <line x1="300" y1="274" x2="300" y2="462" stroke="#52d1d1" stroke-width="1.5"/>
+
+  <!-- Water datum horizon -->
+  <line x1="58" y1="540" x2="542" y2="540" stroke="#52d1d1" stroke-opacity="0.6" stroke-width="1.4"/>
+
+  <!-- Inverted submerged reflection + concentric dark-matter ripples -->
+  <path d="M 218 540 L 218 588 Q 218 656 300 694 Q 382 656 382 588 L 382 540" fill="none" stroke="#52d1d1" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <g fill="none" stroke="#52d1d1">
+    <ellipse cx="300" cy="540" rx="54" ry="12" stroke-opacity="0.7" stroke-width="1.4"/>
+    <ellipse cx="300" cy="540" rx="116" ry="26" stroke-opacity="0.42" stroke-width="1.1"/>
+    <ellipse cx="300" cy="540" rx="188" ry="42" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+  <circle cx="300" cy="540" r="6" fill="#52d1d1"/>
+
+  <!-- Minimalist footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#9ab5c5" fill-opacity="0.65">
+    <text x="300" y="736" text-anchor="middle">KRUSNING 01 · 51°26'N 0°33'W</text>
+  </g>
+</svg>

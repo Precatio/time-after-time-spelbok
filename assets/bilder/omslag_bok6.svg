@@ -1,38 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Nedstigning VI: Molnet och oceanen (Pelagos · Konvergens)">
   <defs>
-    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#07111b"/>
-      <stop offset="48%" stop-color="#123044"/>
-      <stop offset="100%" stop-color="#050b12"/>
+    <linearGradient id="cloud6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f7"/>
+      <stop offset="100%" stop-color="#c9dce4"/>
     </linearGradient>
-    <radialGradient id="portal6" cx="50%" cy="44%" r="48%">
-      <stop offset="0%" stop-color="#72f0ec" stop-opacity="0.65"/>
-      <stop offset="42%" stop-color="#2c7a88" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#07111b" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="ocean6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d2636"/>
+      <stop offset="100%" stop-color="#050e16"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#sky6)"/>
-  <rect width="600" height="800" fill="url(#portal6)"/>
-  <!-- Pelagos Bathysphere Portal Rings -->
-  <g transform="translate(300 350)" fill="none">
-    <circle r="215" stroke="#d4a650" stroke-width="3" stroke-opacity="0.65"/>
-    <circle r="175" stroke="#6ee9e4" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="12 8"/>
-    <circle r="132" stroke="#d4a650" stroke-width="4"/>
-    <circle r="86" stroke="#8df7f3" stroke-width="2" stroke-opacity="0.8"/>
-    <circle r="34" fill="#8df7f3" fill-opacity="0.35"/>
+
+  <!-- Stark Duality: Luminous Frozen Cloud (top) & Abyssal Dark-Matter Ocean (bottom) -->
+  <rect x="0" y="0" width="600" height="400" fill="url(#cloud6)"/>
+  <rect x="0" y="400" width="600" height="400" fill="url(#ocean6)"/>
+
+  <!-- Inner archival frame (dual contrast) -->
+  <rect x="34" y="34" width="532" height="366" fill="none" stroke="#0d2636" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="34" y="400" width="532" height="366" fill="none" stroke="#52d1d1" stroke-opacity="0.24" stroke-width="1"/>
+
+  <!-- Top coordinates (dark ink on luminous cloud) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#0d2636" fill-opacity="0.72">
+    <text x="58" y="72">VI</text>
+    <text x="542" y="72" text-anchor="end">PELAGOS · FINAL</text>
   </g>
-  <!-- Horizon & dark matter ocean -->
-  <line x1="0" y1="575" x2="600" y2="575" stroke="#72f0ec" stroke-opacity="0.45" stroke-width="1.5"/>
-  <rect x="0" y="575" width="600" height="225" fill="#060f18" fill-opacity="0.88"/>
-  <g fill="none" stroke="#72f0ec" stroke-opacity="0.35">
-    <ellipse cx="300" cy="635" rx="250" ry="26"/>
-    <ellipse cx="300" cy="670" rx="180" ry="18"/>
-    <ellipse cx="300" cy="705" rx="115" ry="11"/>
-    <ellipse cx="300" cy="735" rx="60" ry="6"/>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#0d2636" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Great Convergence Circle straddling Cloud and Ocean -->
+  <path d="M 150 400 A 150 150 0 0 1 450 400" fill="none" stroke="#0d2636" stroke-opacity="0.72" stroke-width="2"/>
+  <path d="M 150 400 A 150 150 0 0 0 450 400" fill="none" stroke="#52d1d1" stroke-opacity="0.75" stroke-width="2"/>
+  <path d="M 206 400 A 94 94 0 0 1 394 400" fill="none" stroke="#0d2636" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <path d="M 206 400 A 94 94 0 0 0 394 400" fill="none" stroke="#52d1d1" stroke-opacity="0.32" stroke-width="1.2"/>
+
+  <!-- Horizon line -->
+  <line x1="58" y1="400" x2="542" y2="400" stroke="#52d1d1" stroke-width="1.6"/>
+
+  <!-- Vertical rain-cycle axis uniting the five healed epochs -->
+  <line x1="300" y1="128" x2="300" y2="672" stroke="#52d1d1" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Five aligned epoch rings (1215, 48 BCE, 1599, 1866, 1977) -->
+  <circle cx="300" cy="182" r="9" fill="#d6a856"/>
+  <circle cx="300" cy="236" r="9" fill="#d89f4c" stroke="#0d2636" stroke-width="2"/>
+  <circle cx="300" cy="290" r="9" fill="#c9584a"/>
+  <circle cx="300" cy="510" r="9" fill="#cf7e4e"/>
+  <circle cx="300" cy="564" r="9" fill="#4be098"/>
+
+  <!-- The Falling Raindrop at the exact Convergence Eye (breaking stasis) -->
+  <path d="M 300 356 C 324 388 326 420 300 434 C 274 420 276 388 300 356 Z" fill="#0d2636" stroke="#52d1d1" stroke-width="2.2"/>
+  <circle cx="300" cy="404" r="5" fill="#eef4f7"/>
+
+  <!-- Subtle deep ocean ripples below -->
+  <g fill="none" stroke="#52d1d1">
+    <ellipse cx="300" cy="632" rx="66" ry="12" stroke-opacity="0.45" stroke-width="1.2"/>
+    <ellipse cx="300" cy="632" rx="134" ry="24" stroke-opacity="0.22" stroke-width="1"/>
   </g>
-  <!-- Lone diver silhouette on deck -->
-  <g fill="#0c1b28" stroke="#d4a650" stroke-width="1.5">
-    <circle cx="300" cy="532" r="14"/>
-    <path d="M286 550 L314 550 L320 605 L280 605 Z"/>
+
+  <!-- Minimalist footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#8fb8c4" fill-opacity="0.72">
+    <text x="300" y="736" text-anchor="middle">KRUSNING 06 · MOLNET &amp; OCEANEN</text>
   </g>
 </svg>

@@ -1,38 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Nedstigning III: Urverkets skugga (1599)">
   <defs>
-    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#09131d"/>
-      <stop offset="60%" stop-color="#142b3c"/>
-      <stop offset="100%" stop-color="#0d1a24"/>
-    </linearGradient>
-    <radialGradient id="glow3" cx="50%" cy="38%" r="45%">
-      <stop offset="0%" stop-color="#5cc8c8" stop-opacity="0.35"/>
-      <stop offset="55%" stop-color="#c49445" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#09131d" stop-opacity="0"/>
+    <radialGradient id="g3" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#281d33"/>
+      <stop offset="55%" stop-color="#141628"/>
+      <stop offset="100%" stop-color="#0b0c18"/>
     </radialGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#sky3)"/>
-  <rect width="600" height="800" fill="url(#glow3)"/>
-  <!-- Brass Astrolabe rings -->
-  <g transform="translate(300 310)" fill="none" stroke="#c89a4b">
-    <circle r="195" stroke-width="2.5" stroke-opacity="0.7"/>
-    <circle r="175" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.5"/>
-    <ellipse rx="195" ry="72" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(-24)"/>
-    <ellipse rx="195" ry="72" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(24)"/>
-    <circle r="92" stroke-width="2" stroke="#5cc8c8" stroke-opacity="0.55"/>
-    <circle r="44" stroke-width="1.5" stroke-opacity="0.8"/>
-    <line x1="-220" y1="0" x2="220" y2="0" stroke-width="1" stroke-opacity="0.4"/>
-    <line x1="0" y1="-220" x2="0" y2="220" stroke-width="1" stroke-opacity="0.4"/>
+
+  <!-- Ground -->
+  <rect width="600" height="800" fill="url(#g3)"/>
+
+  <!-- Inner archival frame -->
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#deb059" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top coordinates -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#deb059" fill-opacity="0.75">
+    <text x="58" y="72">III</text>
+    <text x="542" y="72" text-anchor="end">1599 · VENEDIG &amp; PRAG</text>
   </g>
-  <!-- Venetian dome & canal silhouette -->
-  <path d="M0 600 L600 600 L600 800 L0 800 Z" fill="#081119"/>
-  <path d="M165 600 C165 505 225 460 300 460 C375 460 435 505 435 600 Z" fill="#102230" stroke="#c89a4b" stroke-opacity="0.5" stroke-width="1.5"/>
-  <rect x="292" y="425" width="16" height="38" fill="#102230" stroke="#c89a4b" stroke-opacity="0.5"/>
-  <path d="M40 600 L40 530 L120 530 L120 600 M480 600 L480 510 L560 510 L560 600" fill="#0c1b27" stroke="#5cc8c8" stroke-opacity="0.25"/>
-  <!-- Canal ripples -->
-  <g fill="none" stroke="#5cc8c8" stroke-opacity="0.35">
-    <ellipse cx="300" cy="695" rx="220" ry="22"/>
-    <ellipse cx="300" cy="715" rx="150" ry="15"/>
-    <ellipse cx="300" cy="732" rx="85" ry="9"/>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#deb059" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Vertical axis & oblique meridian needle -->
+  <line x1="300" y1="118" x2="300" y2="684" stroke="#deb059" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="148" y1="504" x2="452" y2="200" stroke="#deb059" stroke-opacity="0.65" stroke-width="1.6"/>
+
+  <!-- Interlocking eccentric celestial astrolabe rings -->
+  <circle cx="300" cy="352" r="154" fill="none" stroke="#deb059" stroke-opacity="0.55" stroke-width="1.8"/>
+  <circle cx="300" cy="352" r="136" fill="none" stroke="#deb059" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="2 8"/>
+  <!-- Eccentric inner orbit -->
+  <circle cx="326" cy="326" r="98" fill="none" stroke="#c9584a" stroke-opacity="0.72" stroke-width="2"/>
+  <circle cx="274" cy="378" r="98" fill="none" stroke="#52d1d1" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Abstracted split mask / vesica centerpiece -->
+  <path d="M 300 264 C 344 294 344 410 300 440 Z" fill="#deb059" fill-opacity="0.88"/>
+  <path d="M 300 264 C 256 294 256 410 300 440 Z" fill="#c9584a" fill-opacity="0.75"/>
+  <!-- Single cyan clockwork pivot -->
+  <circle cx="300" cy="352" r="9" fill="#0b0c18" stroke="#52d1d1" stroke-width="2.2"/>
+
+  <!-- Cardinal astrolabe ticks -->
+  <g stroke="#deb059" stroke-opacity="0.6" stroke-width="1.4">
+    <line x1="300" y1="184" x2="300" y2="206"/>
+    <line x1="300" y1="498" x2="300" y2="520"/>
+    <line x1="132" y1="352" x2="154" y2="352"/>
+    <line x1="446" y1="352" x2="468" y2="352"/>
+  </g>
+
+  <!-- Lagoon & horizon reflection -->
+  <line x1="58" y1="556" x2="542" y2="556" stroke="#deb059" stroke-opacity="0.5" stroke-width="1.2"/>
+  <path d="M 212 586 Q 300 644 388 586" fill="none" stroke="#52d1d1" stroke-opacity="0.45" stroke-width="1.4"/>
+  <path d="M 248 614 Q 300 650 352 614" fill="none" stroke="#deb059" stroke-opacity="0.3" stroke-width="1.1"/>
+
+  <!-- Minimalist footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#b4a7ba" fill-opacity="0.7">
+    <text x="300" y="736" text-anchor="middle">KRUSNING 03 · 45°26'N 12°20'E</text>
   </g>
 </svg>

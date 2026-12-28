@@ -22,8 +22,8 @@ const Spelbok = (() => {
   let importeradeMarken = [];
 
   const UNLOCK_KEY = 'tat_avklarade_bocker';
-  const ADMIN_KEY  = 'tat_admin_mode';
-  const THEME_KEY  = 'tat_color_scheme';
+  const ADMIN_KEY = 'tat_admin_mode';
+  const THEME_KEY = 'tat_color_scheme';
 
   function esc(str) {
     return String(str || '')
@@ -59,7 +59,7 @@ const Spelbok = (() => {
     try {
       const stored = localStorage.getItem(THEME_KEY);
       if (stored === 'light' || stored === 'dark') return stored;
-    } catch (e) {}
+    } catch (e) { }
     return getSystemScheme();
   }
 
@@ -127,7 +127,7 @@ const Spelbok = (() => {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) return arr;
       }
-    } catch (e) {}
+    } catch (e) { }
     return [];
   }
 
@@ -149,7 +149,7 @@ const Spelbok = (() => {
     try {
       if (aktiv) localStorage.setItem(ADMIN_KEY, '1');
       else localStorage.removeItem(ADMIN_KEY);
-    } catch (e) {}
+    } catch (e) { }
     renderaBokhylla();
     if (visaNotis) {
       visaToast(aktiv ? 'Admin-läge aktiverat — alla sex nedstigningar är synliga.' : 'Admin-läge avstängt.', 'brass');
@@ -161,7 +161,7 @@ const Spelbok = (() => {
       const params = new URLSearchParams(window.location.search);
       if (params.get('admin') === '1') localStorage.setItem(ADMIN_KEY, '1');
       else if (params.get('admin') === '0') localStorage.removeItem(ADMIN_KEY);
-    } catch (e) {}
+    } catch (e) { }
 
     const titel = document.querySelector('#page-titel .title-main');
     if (titel) {
@@ -197,7 +197,7 @@ const Spelbok = (() => {
       const d = JSON.parse(dRaw);
       const s = JSON.parse(sRaw);
       if (d && s && s.paragrafId) return { namn: d.namn, aspekt: d.aspektNamn, paragrafId: s.paragrafId };
-    } catch (e) {}
+    } catch (e) { }
     return null;
   }
 
@@ -208,11 +208,48 @@ const Spelbok = (() => {
     return hamtaAvklaradeBocker().includes(bok.kraver);
   }
 
+  const BOK_ACCENTER = {
+    bok1: '#d6a856',
+    bok2: '#d89f4c',
+    bok3: '#c9584a',
+    bok4: '#cf7e4e',
+    bok5: '#4be098',
+    bok6: '#36e2e0'
+  };
+
   function renderaBokhylla() {
     const grid = document.getElementById('book-shelf-grid');
     if (!grid || !reglerBas?.serie_bocker) return;
     const avklarade = hamtaAvklaradeBocker();
     const admin = arAdminLage();
+
+    // Rendera seriens interaktiva 6-noders tidslinje i headern
+    const timeline = document.getElementById('series-timeline-bar');
+    if (timeline) {
+      timeline.innerHTML = reglerBas.serie_bocker.map((bok, idx) => {
+        const upplast = arBokUpplast(bok);
+        const klar = avklarade.includes(bok.id);
+        const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
+        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'][idx] || String(idx + 1);
+        const kortEpok = bok.id === 'bok6' ? 'PELAGOS' : String(bok.epok || '').split('·')[0].trim();
+        const statusCls = klar ? 'is-done' : (sparad ? 'is-active' : (upplast && bok.spelbar ? 'is-open' : 'is-locked'));
+        const accent = BOK_ACCENTER[bok.id] || '#36e2e0';
+        return `
+          <button type="button" class="timeline-node ${statusCls}" data-timeline-bok="${bok.id}" style="--node-accent:${accent}" title="${esc(bok.nummer)}: ${esc(bok.titel)} (${esc(bok.epok)})">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-roman">${roman}</span>
+            <span class="timeline-year">${esc(kortEpok)}</span>
+          </button>
+        `;
+      }).join('');
+      timeline.querySelectorAll('[data-timeline-bok]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = grid.querySelector(`[data-bok-card="${btn.dataset.timelineBok}"]`);
+          const primary = card?.querySelector('[data-cover-continue], [data-cover-open], [data-cover-preview]');
+          primary?.click();
+        });
+      });
+    }
 
     let adminBar = document.getElementById('admin-mode-bar');
     if (admin) {
@@ -235,46 +272,49 @@ const Spelbok = (() => {
       const upplast = arBokUpplast(bok);
       const klar = avklarade.includes(bok.id);
       const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
+      const accent = BOK_ACCENTER[bok.id] || '#36e2e0';
 
       let ribbon = '';
       if (klar) ribbon = '<span class="cover-status-ribbon done">✓ Förseglad</span>';
       else if (sparad) ribbon = `<span class="cover-status-ribbon">§ ${sparad.paragrafId}</span>`;
       else if (!bok.spelbar) ribbon = '<span class="cover-status-ribbon locked-pill">Kommande</span>';
       else if (!upplast) ribbon = '<span class="cover-status-ribbon locked-pill">Låst</span>';
-      else ribbon = '<span class="cover-status-ribbon">Spelbar</span>';
+      else ribbon = '<span class="cover-status-ribbon">Redo</span>';
 
       let actions = '';
       if (upplast && bok.spelbar) {
         actions = `
-          <div class="cover-actions">
+          <footer class="cover-actions">
             ${sparad
-              ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${esc(sparad.namn)}</button>
-                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Starta ny nedstigning</button>`
-              : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Öppna ${esc(bok.nummer)}</button>`}
-          </div>
+            ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${esc(sparad.namn)}</button>
+                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Ny nedstigning</button>`
+            : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Starta ${esc(bok.nummer)}</button>`}
+          </footer>
         `;
       } else {
         actions = `
-          <div class="cover-actions">
+          <footer class="cover-actions">
             <button type="button" class="btn btn-sm" data-cover-preview="${bok.id}">◎ Granska ${esc(bok.nummer)}</button>
-          </div>
-          <div class="cover-locked-note">${esc(bok.spelbar ? `Låses upp efter ${bok.kraverNamn}` : `Kommande del · ${bok.epok}`)}</div>
+            <div class="cover-locked-note">${esc(bok.spelbar ? `Låses upp efter ${bok.kraverNamn}` : `Kommande del · ${bok.epok}`)}</div>
+          </footer>
         `;
       }
 
       return `
-        <article class="book-cover-card ${upplast && bok.spelbar ? 'unlocked' : 'upcoming'}" data-bok-card="${bok.id}" tabindex="0" role="group" aria-label="${esc(bok.nummer)}: ${esc(bok.titel)}">
+        <article class="book-cover-card ${upplast && bok.spelbar ? 'unlocked' : 'upcoming'}" data-bok-card="${bok.id}" style="--book-accent:${accent}" tabindex="0" role="group" aria-label="${esc(bok.nummer)}: ${esc(bok.titel)}">
           <div class="cover-top-band">
-            <span class="cover-series">TIME AFTER TIME</span>
             <span class="cover-roman">${esc(bok.nummer)}</span>
+            <span class="cover-series">${esc(bok.djup)}</span>
           </div>
           <div class="cover-art-frame">
-            <img src="${esc(bok.omslag)}" alt="Omslag till ${esc(bok.nummer)}: ${esc(bok.titel)}" loading="lazy">
+            <img src="${esc(bok.omslag)}" alt="Grafiskt omslag till ${esc(bok.nummer)}: ${esc(bok.titel)}" loading="lazy">
             ${ribbon}
           </div>
-          <h2 class="cover-title">${esc(bok.titel)}</h2>
-          <div class="cover-realm">${esc(bok.epok)}</div>
-          <div class="cover-meta">${esc(bok.djup)} &middot; ${esc(bok.meta)}</div>
+          <hgroup class="cover-heading-group">
+            <h2 class="cover-title">${esc(bok.titel)}</h2>
+            <p class="cover-realm">${esc(bok.epok)}</p>
+          </hgroup>
+          <p class="cover-meta">${esc(bok.meta)}</p>
           ${actions}
         </article>
       `;
@@ -385,7 +425,7 @@ const Spelbok = (() => {
       try {
         const resp = await fetch(cfg.paragraferUrl);
         if (resp.ok) data = await resp.json();
-      } catch (e) {}
+      } catch (e) { }
       if (!data && window.TAT_DATA && window.TAT_DATA[bundleKey]) {
         data = window.TAT_DATA[bundleKey];
       }
@@ -774,7 +814,7 @@ const Spelbok = (() => {
     try {
       const cfg = DiverManager.hamtaAktivBokKonfig();
       localStorage.setItem(cfg.stateKey, JSON.stringify(spelState));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function laddaSpelState() {
@@ -960,24 +1000,31 @@ const Spelbok = (() => {
     const d = DiverManager.hamtaDiver();
     const marken = (d?.dykloggsmarken || []).join(', ') || 'INGA';
     const kortKod = `TIME AFTER TIME · ${bokMeta.bok.nummer.toUpperCase()} · ${d?.namn || 'Resenär'} (${d?.aspektNamn || ''}) · Utfall: ${p.titel} · Märken: ${marken}`;
-    const rubrik = p.slut_typ === 'seger'
-      ? '◎ Uppstigning genomförd — Färdloggskort'
-      : '✕ Avbruten nedstigning — Färdloggsrapport';
+    const rubrik = aktivBokId === 'bok6'
+      ? (p.slut_typ === 'seger'
+        ? '◎ Seriefinal genomförd — Slutgiltigt Färdloggskort'
+        : '✕ Konvergensen brast — Färdloggsrapport')
+      : (p.slut_typ === 'seger'
+        ? '◎ Uppstigning genomförd — Färdloggskort'
+        : '✕ Avbruten nedstigning — Färdloggsrapport');
 
-    const nastaText = aktivBokId === 'bok5'
-      ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
-      : aktivBokId === 'bok4'
-        ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
-        : aktivBokId === 'bok3'
-          ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
-          : aktivBokId === 'bok2'
-            ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
-            : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
+    const introRad = aktivBokId === 'bok6'
+      ? 'Du har nått slutet av hela <strong>TIME AFTER TIME</strong>-serien! Spara detta slutgiltiga Färdloggskort som minne av din Resenärs resa genom alla sex nedstigningar.'
+      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok5'
+        ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
+        : aktivBokId === 'bok4'
+          ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
+          : aktivBokId === 'bok3'
+            ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
+            : aktivBokId === 'bok2'
+              ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+              : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>'
+      }.`;
 
     return `
       <div class="ending-card">
         <h3>${esc(rubrik)}</h3>
-        <p>Spara detta Färdloggskort inför ${nastaText}.</p>
+        <p>${introRad}</p>
         <textarea id="dyklogg-code-input" class="dyklogg-code" rows="3" readonly>${esc(kortKod)}</textarea>
         <div class="bookmark-backup-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btn-kopiera-dyklogg">Kopiera Färdloggskort</button>
@@ -989,19 +1036,164 @@ const Spelbok = (() => {
   }
 
   // ============================================================
-  // HYDROGRAFISK TIDSKARTA & EPOKKARTA
+  // HYDROGRAFISK TIDSKARTA & EPOKKARTA (INTERAKTIV PELAGOS-KONSOL)
   // ============================================================
   let aktivKartFlik = 'epok';
+  let mapZoom = 1;
+  let mapPanX = 0;
+  let mapPanY = 0;
+  let mapSelectedIdx = 0;
+  let mapLayers = { rutnat: true, rutt: true, krusning: true, sonar: true };
+  let mapBoundEvents = false;
+
+  function applyMapTransform() {
+    const vp = document.getElementById('hydro-map-viewport');
+    const maxPan = (mapZoom - 1) * 42;
+    mapPanX = Math.max(-maxPan, Math.min(maxPan, mapPanX));
+    mapPanY = Math.max(-maxPan, Math.min(maxPan, mapPanY));
+    if (vp) {
+      vp.style.transform = `translate(${mapPanX}%, ${mapPanY}%) scale(${mapZoom})`;
+    }
+    const zEl = document.getElementById('map-hud-zoom');
+    if (zEl) zEl.textContent = `ZOOM ${mapZoom.toFixed(1)}×`;
+  }
+
+  function resetMapView() {
+    mapZoom = 1;
+    mapPanX = 0;
+    mapPanY = 0;
+    applyMapTransform();
+  }
+
+  function centerMapOnPoint(pt) {
+    if (!pt) return;
+    mapZoom = Math.max(mapZoom, 1.55);
+    mapPanX = (50 - pt.x) * (mapZoom - 1) * 0.9;
+    mapPanY = (50 - pt.y) * (mapZoom - 1) * 0.9;
+    applyMapTransform();
+  }
+
+  function bindMapInteractionsOnce() {
+    if (mapBoundEvents) return;
+    mapBoundEvents = true;
+
+    const stage = document.getElementById('hydro-map-stage');
+    if (!stage) return;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let basePanX = 0;
+    let basePanY = 0;
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      if (mapZoom <= 1) return;
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      basePanX = mapPanX;
+      basePanY = mapPanY;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture?.(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const cx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const cy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        const coordEl = document.getElementById('map-hud-coords');
+        if (coordEl) coordEl.textContent = `KOORD ${cx.toFixed(1)} · ${cy.toFixed(1)}`;
+      }
+      if (!dragging) return;
+      const dxPct = ((e.clientX - startX) / rect.width) * 100;
+      const dyPct = ((e.clientY - startY) / rect.height) * 100;
+      mapPanX = basePanX + dxPct;
+      mapPanY = basePanY + dyPct;
+      applyMapTransform();
+    });
+
+    const endDrag = () => {
+      dragging = false;
+      stage.classList.remove('is-dragging');
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      mapZoom = Math.max(1, Math.min(2.4, +(mapZoom + delta).toFixed(2)));
+      applyMapTransform();
+    }, { passive: false });
+
+    document.getElementById('btn-map-zoom-in')?.addEventListener('click', () => {
+      mapZoom = Math.min(2.4, +(mapZoom + 0.35).toFixed(2));
+      applyMapTransform();
+    });
+    document.getElementById('btn-map-zoom-out')?.addEventListener('click', () => {
+      mapZoom = Math.max(1, +(mapZoom - 0.35).toFixed(2));
+      applyMapTransform();
+    });
+    document.getElementById('btn-map-reset')?.addEventListener('click', resetMapView);
+
+    document.querySelectorAll('.map-layer-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.mapLayer;
+        mapLayers[key] = !mapLayers[key];
+        btn.classList.toggle('active', mapLayers[key]);
+        btn.setAttribute('aria-pressed', String(mapLayers[key]));
+        renderaTidskarta();
+      });
+    });
+
+    const dlg = document.getElementById('dialog-tidskarta');
+    dlg?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        document.getElementById('btn-map-next')?.click();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        document.getElementById('btn-map-prev')?.click();
+      }
+    });
+  }
 
   function oppnaTidskarta(flik = 'epok') {
     aktivKartFlik = flik;
+    resetMapView();
+    bindMapInteractionsOnce();
     renderaTidskarta();
     document.getElementById('dialog-tidskarta')?.showModal();
   }
 
+  function hamtaBesoktaKartpunkter() {
+    const besoktaIds = new Set(spelState?.besokta || []);
+    const counts = {};
+    const order = [];
+    const seenOrder = new Set();
+    const paraMap = new Map((allaParagrafer || []).map(p => [p.id, p]));
+    (spelState?.besokta || []).forEach(pid => {
+      const p = paraMap.get(pid);
+      if (p?.kartpunkt) {
+        counts[p.kartpunkt] = (counts[p.kartpunkt] || 0) + 1;
+        if (!seenOrder.has(p.kartpunkt)) {
+          seenOrder.add(p.kartpunkt);
+          order.push(p.kartpunkt);
+        }
+      }
+    });
+    if (aktuellParagraf?.kartpunkt && !counts[aktuellParagraf.kartpunkt]) {
+      counts[aktuellParagraf.kartpunkt] = 1;
+      order.push(aktuellParagraf.kartpunkt);
+    }
+    return { counts, order, besoktaIds };
+  }
+
   function renderaTidskarta() {
-    const stage = document.getElementById('hydro-map-stage');
-    if (!stage || !bokMeta || !reglerBas) return;
+    const vp = document.getElementById('hydro-map-viewport');
+    if (!vp || !bokMeta || !reglerBas) return;
 
     document.querySelectorAll('.map-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mapTab === aktivKartFlik);
@@ -1012,91 +1204,271 @@ const Spelbok = (() => {
 
     const isEpok = aktivKartFlik === 'epok';
     const punkter = isEpok ? (bokMeta.platser || []) : (reglerBas.serie_bocker || []);
+    if (!punkter.length) return;
+
     const aktuellPlats = aktuellParagraf?.kartpunkt || (punkter[0]?.id || 'pelagos');
+    const { counts: besoktaCounts, order: besoktaOrder } = isEpok ? hamtaBesoktaKartpunkter() : { counts: {}, order: [] };
+    const avklarade = hamtaAvklaradeBocker();
+
+    const modeEl = document.getElementById('map-hud-mode');
+    if (modeEl) {
+      modeEl.textContent = isEpok
+        ? `${bokMeta.bok.nummer.toUpperCase()} // ${bokMeta.bok.epok.toUpperCase()}`
+        : 'TIDSOCEANEN // 6 KRUSNINGAR';
+    }
+    const progEl = document.getElementById('map-progress-pill');
+    if (progEl) {
+      if (isEpok) {
+        const visitedCount = punkter.filter(pt => besoktaCounts[pt.id]).length;
+        progEl.textContent = `SEKTORER: ${visitedCount} / ${punkter.length}`;
+      } else {
+        progEl.textContent = `FÖRSEGLADE: ${avklarade.length} / ${punkter.length}`;
+      }
+    }
 
     // Hydrografisk SVG-bakgrund (djupkonturer & flod/hamn/tidslinjer)
-    let svgPaths = '';
+    let basePaths = '';
     if (!isEpok) {
-      svgPaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>`;
+      basePaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#36e2e0" stroke-width="1.15" stroke-dasharray="2.4 1.8" stroke-opacity="0.72"/>`;
+    } else if (aktivBokId === 'bok6') {
+      basePaths = `
+        <circle cx="90" cy="48" r="18" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2 2" stroke-opacity="0.38"/>
+        <circle cx="90" cy="48" r="9" fill="none" stroke="#36e2e0" stroke-width="1.05" stroke-opacity="0.75"/>
+        <path d="M 14 52 L 28 30 L 48 48 L 64 34 L 90 48 M 14 52 L 30 74 L 48 48 L 76 68 L 90 48 M 64 34 L 76 68" fill="none" stroke="#36e2e0" stroke-width="0.95" stroke-dasharray="2 1.6" stroke-opacity="0.65"/>
+      `;
     } else if (aktivBokId === 'bok5') {
-      svgPaths = `
-        <path d="M 10 18 Q 16 48 22 72" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
-        <path d="M 0 58 L 38 58 L 58 34 M 38 58 L 46 76 M 38 58 L 74 46 L 87 66" fill="none" stroke="#4fd69c" stroke-width="1.05" stroke-dasharray="2 1.8" stroke-opacity="0.8"/>
+      basePaths = `
+        <path d="M 10 18 Q 16 48 22 72" fill="none" stroke="#36e2e0" stroke-width="1" stroke-dasharray="1.5 1.5" stroke-opacity="0.75"/>
+        <path d="M 0 58 L 38 58 L 58 34 M 38 58 L 46 76 M 38 58 L 74 46 L 87 66" fill="none" stroke="#4be098" stroke-width="0.95" stroke-dasharray="2 1.8" stroke-opacity="0.72"/>
       `;
     } else if (aktivBokId === 'bok4') {
-      svgPaths = `
-        <path d="M 10 18 Q 16 44 24 64" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
-        <path d="M 0 68 Q 28 60 58 64 T 100 52" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
-        <path d="M 24 64 L 38 48 L 46 28 M 24 64 L 58 60 L 76 50 L 88 76" fill="none" stroke="#d9aa52" stroke-width="0.95" stroke-dasharray="2 2" stroke-opacity="0.75"/>
+      basePaths = `
+        <path d="M 10 18 Q 16 44 24 64" fill="none" stroke="#36e2e0" stroke-width="1" stroke-dasharray="1.5 1.5" stroke-opacity="0.75"/>
+        <path d="M 0 68 Q 28 60 58 64 T 100 52" fill="none" stroke="#3aa7b0" stroke-width="2" stroke-opacity="0.45"/>
+        <path d="M 24 64 L 38 48 L 46 28 M 24 64 L 58 60 L 76 50 L 88 76" fill="none" stroke="#cf7e4e" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
       `;
     } else if (aktivBokId === 'bok3') {
-      svgPaths = `
-        <path d="M 10 18 Q 14 52 22 76" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
-        <path d="M 0 82 Q 30 74 58 84 T 100 72" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.5"/>
-        <path d="M 22 76 L 38 68 L 52 76 M 38 68 L 48 54 L 66 40 L 85 24" fill="none" stroke="#d9aa52" stroke-width="0.95" stroke-dasharray="2 2" stroke-opacity="0.75"/>
+      basePaths = `
+        <path d="M 10 18 Q 14 52 22 76" fill="none" stroke="#36e2e0" stroke-width="1" stroke-dasharray="1.5 1.5" stroke-opacity="0.75"/>
+        <path d="M 0 82 Q 30 74 58 84 T 100 72" fill="none" stroke="#3aa7b0" stroke-width="2" stroke-opacity="0.45"/>
+        <path d="M 22 76 L 38 68 L 52 76 M 38 68 L 48 54 L 66 40 L 85 24" fill="none" stroke="#deb059" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
       `;
     } else if (aktivBokId === 'bok2') {
-      svgPaths = `
-        <path d="M 10 18 Q 16 34 22 46" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
-        <path d="M 0 54 Q 25 32 52 38 T 100 28" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
-        <path d="M 22 46 L 38 42 L 36 74 M 38 42 L 64 36 L 68 56 L 85 72 M 36 74 L 85 72" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
+      basePaths = `
+        <path d="M 10 18 Q 16 34 22 46" fill="none" stroke="#36e2e0" stroke-width="1" stroke-dasharray="1.5 1.5" stroke-opacity="0.75"/>
+        <path d="M 0 54 Q 25 32 52 38 T 100 28" fill="none" stroke="#3aa7b0" stroke-width="2" stroke-opacity="0.48"/>
+        <path d="M 22 46 L 38 42 L 36 74 M 38 42 L 64 36 L 68 56 L 85 72 M 36 74 L 85 72" fill="none" stroke="#d89f4c" stroke-width="0.85" stroke-dasharray="2 2" stroke-opacity="0.68"/>
       `;
     } else {
-      svgPaths = `
-        <path d="M 10 24 Q 14 52 22 72" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
-        <path d="M 0 74 Q 28 70 50 76 T 100 62" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
-        <path d="M 22 72 Q 31 64 40 58 Q 46 44 49 30 M 40 58 Q 57 50 74 44 L 85 65 M 40 58 Q 46 66 52 75" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
+      basePaths = `
+        <path d="M 10 24 Q 14 52 22 72" fill="none" stroke="#36e2e0" stroke-width="1" stroke-dasharray="1.5 1.5" stroke-opacity="0.75"/>
+        <path d="M 0 74 Q 28 70 50 76 T 100 62" fill="none" stroke="#3aa7b0" stroke-width="2" stroke-opacity="0.48"/>
+        <path d="M 22 72 Q 31 64 40 58 Q 46 44 49 30 M 40 58 Q 57 50 74 44 L 85 65 M 40 58 Q 46 66 52 75" fill="none" stroke="#d6a856" stroke-width="0.85" stroke-dasharray="2 2" stroke-opacity="0.68"/>
       `;
     }
 
-    const ripples = punkter.map(pt =>
-      `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="none" stroke="#52d1d1" stroke-opacity="0.35" stroke-width="0.4"/>`
-    ).join('');
+    // Spelarens faktiska besöksrutt i epokvyn
+    let visitedRouteSvg = '';
+    if (isEpok && mapLayers.rutt && besoktaOrder.length > 1) {
+      const ptById = new Map(punkter.map(p => [p.id, p]));
+      const pts = besoktaOrder.map(id => ptById.get(id)).filter(Boolean);
+      if (pts.length > 1) {
+        const dStr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+        visitedRouteSvg = `<path d="${dStr}" fill="none" stroke="#4be098" stroke-width="1.35" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+    }
+
+    const gridSvg = mapLayers.rutnat ? `
+      <g stroke="#29526b" stroke-width="0.22" stroke-opacity="0.5">
+        <line x1="0" y1="20" x2="100" y2="20"/><line x1="0" y1="40" x2="100" y2="40"/>
+        <line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="80" x2="100" y2="80"/>
+        <line x1="20" y1="0" x2="20" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/>
+        <line x1="60" y1="0" x2="60" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/>
+      </g>
+      <g fill="none" stroke="#36e2e0" stroke-width="0.2" stroke-opacity="0.16">
+        <circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="48"/>
+      </g>
+    ` : '';
+
+    const sonarSvg = mapLayers.sonar ? `
+      <g class="map-sonar-sweep" opacity="0.28">
+        <path d="M 50 50 L 50 0 A 50 50 0 0 1 88 18 Z" fill="url(#sonarGrad)"/>
+      </g>
+    ` : '';
+
+    const ripplesSvg = mapLayers.krusning ? punkter.map(pt => {
+      const col = isEpok ? '#36e2e0' : (BOK_ACCENTER[pt.id] || '#36e2e0');
+      const isCur = isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId;
+      return `
+        <circle cx="${pt.x}" cy="${pt.y}" r="4.2" fill="none" stroke="${col}" stroke-opacity="0.38" stroke-width="0.4"/>
+        ${isCur ? `<circle class="map-ripple-pulse" cx="${pt.x}" cy="${pt.y}" r="4.8" fill="none" stroke="#e0b354" stroke-width="0.55"/>` : ''}
+      `;
+    }).join('') : '';
 
     const pinsHtml = punkter.map((pt, idx) => {
       const isCur = isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId;
+      const isVisited = isEpok ? Boolean(besoktaCounts[pt.id]) : avklarade.includes(pt.id);
+      const pinColor = isEpok ? (isCur ? '#e0b354' : (isVisited ? '#4be098' : '#36e2e0')) : (BOK_ACCENTER[pt.id] || '#36e2e0');
       const label = isEpok ? pt.namn.split(' (')[0] : `${pt.nummer} · ${pt.epok.split(' · ')[0]}`;
+      const cls = [
+        'map-pin-btn',
+        isCur ? 'is-current' : '',
+        isVisited ? 'is-visited' : 'is-unvisited',
+        idx === mapSelectedIdx ? 'selected' : ''
+      ].filter(Boolean).join(' ');
       return `
-        <button type="button" class="map-pin-btn${isCur ? ' is-current selected' : ''}"
-          style="left:${pt.x}%;top:${pt.y}%" data-pin-idx="${idx}">
-          ${esc(label)}
+        <button type="button" class="${cls}"
+          style="left:${pt.x}%;top:${pt.y}%;--pin-accent:${pinColor}" data-pin-idx="${idx}">
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span>${esc(label)}</span>
         </button>
       `;
     }).join('');
 
-    stage.innerHTML = `
+    vp.innerHTML = `
       <svg class="hydro-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <g stroke="#29526b" stroke-width="0.25" stroke-opacity="0.45">
-          <line x1="0" y1="20" x2="100" y2="20"/><line x1="0" y1="40" x2="100" y2="40"/>
-          <line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="80" x2="100" y2="80"/>
-          <line x1="20" y1="0" x2="20" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/>
-          <line x1="60" y1="0" x2="60" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/>
-        </g>
-        ${svgPaths}
-        ${ripples}
+        <defs>
+          <radialGradient id="sonarGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#36e2e0" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#36e2e0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        ${gridSvg}
+        ${sonarSvg}
+        ${mapLayers.rutt ? basePaths : ''}
+        ${visitedRouteSvg}
+        ${ripplesSvg}
       </svg>
       ${pinsHtml}
     `;
 
-    const visaInfo = (pt) => {
+    const visaInfo = (idx) => {
+      mapSelectedIdx = ((idx % punkter.length) + punkter.length) % punkter.length;
+      const pt = punkter[mapSelectedIdx];
       if (!pt) return;
-      document.getElementById('map-info-eyebrow').textContent = isEpok
-        ? (pt.id === aktuellPlats ? 'Din nuvarande position · 1215' : 'Wychford · Juni 1215')
-        : `${pt.nummer} · ${pt.epok}`;
-      document.getElementById('map-info-namn').textContent = isEpok ? pt.namn : pt.titel;
-      document.getElementById('map-info-text').textContent = isEpok ? pt.beskrivning : pt.sammanfattning;
+
+      vp.querySelectorAll('.map-pin-btn').forEach(x => {
+        x.classList.toggle('selected', Number(x.dataset.pinIdx) === mapSelectedIdx);
+      });
+
+      const d = DiverManager.hamtaDiver();
+      const eyebrowEl = document.getElementById('map-info-eyebrow');
+      const namnEl = document.getElementById('map-info-namn');
+      const textEl = document.getElementById('map-info-text');
+      const stripEl = document.getElementById('map-telemetry-strip');
+      const cluesEl = document.getElementById('map-clues-wrap');
+      const actionsEl = document.getElementById('map-info-actions');
+
+      if (isEpok) {
+        const isCur = pt.id === aktuellPlats;
+        const visits = besoktaCounts[pt.id] || 0;
+        eyebrowEl.textContent = isCur
+          ? `◎ Din nuvarande position · ${bokMeta.bok.epok}`
+          : `${bokMeta.bok.nummer} · ${bokMeta.bok.epok}`;
+        namnEl.textContent = pt.namn;
+        textEl.textContent = pt.beskrivning;
+
+        const statusChip = isCur
+          ? '<span class="map-metric-chip warn">◎ AKTIV POSITION</span>'
+          : (visits > 0
+            ? `<span class="map-metric-chip ok">✓ UTFORSKAD (${visits} ${visits === 1 ? 'SCEN' : 'SCENER'})</span>`
+            : '<span class="map-metric-chip">○ OUTFORSKAD SEKTOR</span>');
+        stripEl.innerHTML = `
+          ${statusChip}
+          <span class="map-metric-chip teal">SEKTOR ${mapSelectedIdx + 1} / ${punkter.length}</span>
+          <span class="map-metric-chip">VEKTOR ${pt.x}° · ${pt.y}°</span>
+        `;
+
+        // Visa eventuella ledtrådar upptäckta på just denna kartpunkt
+        const paraIdsOnPoint = new Set((allaParagrafer || []).filter(p => p.kartpunkt === pt.id).map(p => p.id));
+        const localClues = (d?.ledtradar || []).filter(l => paraIdsOnPoint.has(l.paragrafId));
+        cluesEl.innerHTML = localClues.length
+          ? localClues.map(l => `<div class="map-clue-mini"><strong>Ledtråd (§ ${l.paragrafId}):</strong> ${esc(l.text)}</div>`).join('')
+          : '';
+
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-sm" id="btn-map-focus-selected">◎ Zooma in på sektor</button>
+        `;
+        actionsEl.querySelector('#btn-map-focus-selected')?.addEventListener('click', () => centerMapOnPoint(pt));
+      } else {
+        const upplast = arBokUpplast(pt);
+        const klar = avklarade.includes(pt.id);
+        const sparad = (upplast && pt.spelbar) ? hamtaSparadBokInfo(pt.id) : null;
+        eyebrowEl.textContent = `${pt.nummer} · ${pt.epok} · ${pt.djup}`;
+        namnEl.textContent = pt.titel;
+        textEl.textContent = pt.uppdrag || pt.sammanfattning;
+
+        const statusChip = klar
+          ? '<span class="map-metric-chip ok">✓ KRUSNING FÖRSEGLAD</span>'
+          : (sparad
+            ? `<span class="map-metric-chip warn">◎ PÅGÅENDE (§ ${sparad.paragrafId})</span>`
+            : (upplast && pt.spelbar
+              ? '<span class="map-metric-chip teal">◎ REDO FÖR NEDSTIGNING</span>'
+              : `<span class="map-metric-chip">LÅST · KRÄVER ${esc(pt.kraverNamn || 'FÖREGÅENDE')}</span>`));
+        stripEl.innerHTML = `
+          ${statusChip}
+          <span class="map-metric-chip">${esc(pt.meta)}</span>
+          <span class="map-metric-chip">KOORD ${pt.x}° · ${pt.y}°</span>
+        `;
+        cluesEl.innerHTML = '';
+
+        if (upplast && pt.spelbar) {
+          actionsEl.innerHTML = `
+            <button type="button" class="btn btn-primary btn-sm" id="btn-map-open-book">
+              ${sparad ? `› Fortsätt som ${esc(sparad.namn)}` : `◎ Starta ${esc(pt.nummer)}`}
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-map-focus-selected">◎ Zooma in</button>
+          `;
+          actionsEl.querySelector('#btn-map-open-book')?.addEventListener('click', async () => {
+            document.getElementById('dialog-tidskarta')?.close();
+            await valjBok(pt.id);
+            if (sparad) {
+              const dv = DiverManager.laddaDiver();
+              const st = laddaSpelState();
+              if (dv && st) {
+                spelState = st;
+                visaSida('spel');
+                gaTillParagraf(st.paragrafId, false);
+                return;
+              }
+            }
+            visaProlog(false);
+          });
+        } else {
+          actionsEl.innerHTML = `
+            <button type="button" class="btn btn-sm" id="btn-map-preview-book">◎ Granska epokbriefing</button>
+            <button type="button" class="btn btn-sm" id="btn-map-focus-selected">◎ Zooma in</button>
+          `;
+          actionsEl.querySelector('#btn-map-preview-book')?.addEventListener('click', () => {
+            document.getElementById('dialog-tidskarta')?.close();
+            oppnaBokPreview(pt.id);
+          });
+        }
+        actionsEl.querySelector('#btn-map-focus-selected')?.addEventListener('click', () => centerMapOnPoint(pt));
+      }
     };
 
-    stage.querySelectorAll('[data-pin-idx]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        stage.querySelectorAll('.map-pin-btn').forEach(x => x.classList.remove('selected'));
-        btn.classList.add('selected');
-        visaInfo(punkter[Number(btn.dataset.pinIdx)]);
-      });
+    vp.querySelectorAll('[data-pin-idx]').forEach(btn => {
+      btn.addEventListener('click', () => visaInfo(Number(btn.dataset.pinIdx)));
     });
 
-    const initial = punkter.find(pt => (isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId)) || punkter[0];
-    visaInfo(initial);
+    const prevBtn = document.getElementById('btn-map-prev');
+    const nextBtn = document.getElementById('btn-map-next');
+    const centerBtn = document.getElementById('btn-map-center');
+    if (prevBtn) prevBtn.onclick = () => visaInfo(mapSelectedIdx - 1);
+    if (nextBtn) nextBtn.onclick = () => visaInfo(mapSelectedIdx + 1);
+    if (centerBtn) {
+      centerBtn.onclick = () => {
+        const curIdx = punkter.findIndex(pt => (isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId));
+        const idx = curIdx >= 0 ? curIdx : 0;
+        visaInfo(idx);
+        centerMapOnPoint(punkter[idx]);
+      };
+    }
+
+    const initialIdx = punkter.findIndex(pt => (isEpok ? pt.id === aktuellPlats : pt.id === aktivBokId));
+    visaInfo(initialIdx >= 0 ? initialIdx : 0);
+    applyMapTransform();
   }
 
   // ============================================================
@@ -1151,7 +1523,7 @@ const Spelbok = (() => {
     try {
       const cfg = DiverManager.hamtaAktivBokKonfig();
       localStorage.setItem(cfg.bookmarksKey, JSON.stringify(arr));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function oppnaBokmarken() {
@@ -1371,7 +1743,12 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('NEDSTIGNING IV') || txt.includes('KRUSNING_04')) {
+      if (txt.includes('NEDSTIGNING V') || txt.includes('KRUSNING_05')) {
+        ['bok1', 'bok2', 'bok3', 'bok4', 'bok5'].forEach(markeraBokAvklarad);
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Nedstigning VI · Molnet och oceanen (Seriens final) är nu upplåst!', 'teal');
+      } else if (txt.includes('NEDSTIGNING IV') || txt.includes('KRUSNING_04')) {
         ['bok1', 'bok2', 'bok3', 'bok4'].forEach(markeraBokAvklarad);
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
@@ -1404,10 +1781,10 @@ const Spelbok = (() => {
     });
 
     document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
-      ['bok1', 'bok2', 'bok3', 'bok4'].forEach(markeraBokAvklarad);
+      ['bok1', 'bok2', 'bok3', 'bok4', 'bok5'].forEach(markeraBokAvklarad);
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
-      visaToast('Alla spelbara böcker (Nedstigning I–V) är nu upplåsta!', 'teal');
+      visaToast('Alla sex böcker i serien (Nedstigning I–VI) är nu upplåsta!', 'teal');
     });
   }
 

@@ -1,55 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Nedstigning II: Bronsförmörkelsen (48 f.Kr.)">
   <defs>
-    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b1824"/>
-      <stop offset="55%" stop-color="#173447"/>
-      <stop offset="100%" stop-color="#2b1e16"/>
-    </linearGradient>
-    <radialGradient id="glow2" cx="50%" cy="42%" r="44%">
-      <stop offset="0%" stop-color="#d49b4b" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#3c8d94" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0b1824" stop-opacity="0"/>
+    <radialGradient id="g2" cx="50%" cy="36%" r="56%">
+      <stop offset="0%" stop-color="#2a2219"/>
+      <stop offset="48%" stop-color="#132230"/>
+      <stop offset="100%" stop-color="#091119"/>
     </radialGradient>
+    <linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d89f4c" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#52d1d1" stop-opacity="0.06"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#sky2)"/>
-  <rect width="600" height="800" fill="url(#glow2)"/>
-  <!-- Concentric dark-matter ripples -->
-  <g fill="none" stroke="#5cc4c6" stroke-opacity="0.28">
-    <circle cx="300" cy="310" r="85" stroke-width="1.5"/>
-    <circle cx="300" cy="310" r="145" stroke-width="1.2" stroke-dasharray="6 8"/>
-    <circle cx="300" cy="310" r="215" stroke-width="1"/>
-    <circle cx="300" cy="310" r="285" stroke-width="0.8" stroke-opacity="0.16"/>
+
+  <!-- Ground -->
+  <rect width="600" height="800" fill="url(#g2)"/>
+
+  <!-- Inner archival frame -->
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#d89f4c" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top coordinates -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#d89f4c" fill-opacity="0.75">
+    <text x="58" y="72">II</text>
+    <text x="542" y="72" text-anchor="end">48 F.KR. · ALEXANDRIA</text>
   </g>
-  <!-- Eclipse disk -->
-  <circle cx="300" cy="310" r="56" fill="#0a1219" stroke="#d4a253" stroke-width="4"/>
-  <circle cx="300" cy="310" r="64" fill="none" stroke="#d4a253" stroke-opacity="0.45" stroke-width="1.2"/>
-  <!-- Great Library colonnade silhouette -->
-  <path d="M0 590 L600 590 L600 800 L0 800 Z" fill="#09131c"/>
-  <g fill="#122433" stroke="#b98a42" stroke-opacity="0.45" stroke-width="1.2">
-    <polygon points="80,530 300,455 520,530"/>
-    <rect x="95" y="530" width="410" height="18"/>
-    <rect x="118" y="548" width="22" height="115"/>
-    <rect x="176" y="548" width="22" height="115"/>
-    <rect x="234" y="548" width="22" height="115"/>
-    <rect x="292" y="548" width="22" height="115"/>
-    <rect x="350" y="548" width="22" height="115"/>
-    <rect x="408" y="548" width="22" height="115"/>
-    <rect x="462" y="548" width="22" height="115"/>
+  <line x1="58" y1="90" x2="542" y2="90" stroke="#d89f4c" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Abstracted Pharos lighthouse beam descending from the eclipse -->
+  <polygon points="300,326 138,672 462,672" fill="url(#beam2)"/>
+  <line x1="300" y1="118" x2="300" y2="690" stroke="#d89f4c" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Bronze Solar Eclipse (pure overlapping circles) -->
+  <circle cx="300" cy="316" r="146" fill="none" stroke="#d89f4c" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 6"/>
+  <circle cx="300" cy="316" r="102" fill="#d89f4c"/>
+  <circle cx="300" cy="316" r="95" fill="#091119"/>
+  <!-- Offset crescent glow -->
+  <circle cx="300" cy="316" r="106" fill="none" stroke="#efe4cf" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="300" cy="316" r="12" fill="none" stroke="#52d1d1" stroke-opacity="0.75" stroke-width="1.5"/>
+
+  <!-- Horizon & abstracted Great Library scroll strata -->
+  <line x1="58" y1="540" x2="542" y2="540" stroke="#d89f4c" stroke-opacity="0.58" stroke-width="1.4"/>
+  <g stroke="#efe4cf" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="158" y1="578" x2="442" y2="578"/>
+    <line x1="194" y1="606" x2="406" y2="606"/>
+    <line x1="230" y1="634" x2="370" y2="634"/>
   </g>
-  <!-- Water reflections -->
-  <g stroke="#d49b4b" stroke-opacity="0.35" stroke-width="1.5">
-    <line x1="150" y1="690" x2="450" y2="690"/>
-    <line x1="190" y1="712" x2="410" y2="712"/>
-    <line x1="230" y1="736" x2="370" y2="736"/>
-    <line x1="260" y1="758" x2="340" y2="758"/>
-  </g>
-  <!-- Upward rain streaks -->
-  <g stroke="#7be0de" stroke-opacity="0.32" stroke-width="1">
-    <line x1="90" y1="120" x2="90" y2="210"/>
-    <line x1="170" y1="70" x2="170" y2="175"/>
-    <line x1="430" y1="85" x2="430" y2="195"/>
-    <line x1="510" y1="150" x2="510" y2="260"/>
-    <line x1="250" y1="40" x2="250" y2="130"/>
-    <line x1="365" y1="55" x2="365" y2="145"/>
+  <!-- Submerged cyan anchor dot -->
+  <circle cx="300" cy="540" r="5" fill="#52d1d1"/>
+  <circle cx="300" cy="540" r="24" fill="none" stroke="#52d1d1" stroke-opacity="0.4" stroke-width="1"/>
+
+  <!-- Minimalist footer datum -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="3.5" fill="#b9a98f" fill-opacity="0.7">
+    <text x="300" y="736" text-anchor="middle">KRUSNING 02 · 31°12'N 29°54'E</text>
   </g>
 </svg>
