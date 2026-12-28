@@ -473,26 +473,33 @@ const Spelbok = (() => {
   function renderaImportPanel() {
     const sec = document.getElementById('bok-import-section');
     if (!sec) return;
-    const lista = bokMeta?.bok1_import_marken;
+    const lista = bokMeta?.import_marken || bokMeta?.bok1_import_marken;
     if (!lista || !lista.length) {
       sec.style.display = 'none';
       importeradeMarken = [];
       return;
     }
+    const prevId = bokMeta?.prev_bok_id || 'bok1';
+    const prevNamn = bokMeta?.prev_bok_namn || 'Nedstigning I';
     sec.style.display = 'block';
+    const rubrikEl = document.getElementById('bok-import-rubrik');
+    const hintEl = document.getElementById('bok-import-hint');
+    if (rubrikEl) rubrikEl.textContent = `4b. Färdloggskort från ${prevNamn} (Valfritt)`;
+    if (hintEl) hintEl.textContent = `Dina upptäckter från ${prevNamn} lever vidare i Pelagos arkiv och i ${bokMeta.bok.epok}. Hämta dem direkt från din sparade ${prevNamn}, klistra in ditt Färdloggskort eller markera manuellt.`;
+
     const checksEl = document.getElementById('bok-import-checks');
     const autoBtn = document.getElementById('btn-auto-import-prev');
-    const prevSaved = DiverManager.hamtaSparadBokData('bok1');
+    const prevSaved = DiverManager.hamtaSparadBokData(prevId);
 
     if (autoBtn) {
       if (prevSaved && Array.isArray(prevSaved.dykloggsmarken) && prevSaved.dykloggsmarken.length > 0) {
         autoBtn.style.display = 'inline-flex';
-        autoBtn.textContent = `◎ Hämta ${prevSaved.dykloggsmarken.length} Färdloggsmärken från ${prevSaved.namn} (Nedstigning I)`;
+        autoBtn.textContent = `◎ Hämta Färdloggsmärken från ${prevSaved.namn} (${prevNamn})`;
         autoBtn.onclick = () => {
           const kanda = new Set(lista.map(m => m.id));
           importeradeMarken = prevSaved.dykloggsmarken.filter(m => kanda.has(m));
           synkaImportCheckboxar();
-          visaToast(`Hämtade ${importeradeMarken.length} Färdloggsmärken från Nedstigning I!`, 'teal');
+          visaToast(`Hämtade ${importeradeMarken.length} Färdloggsmärken från ${prevNamn}!`, 'teal');
         };
       } else {
         autoBtn.style.display = 'none';
@@ -524,6 +531,7 @@ const Spelbok = (() => {
     const pasteIn = document.getElementById('input-import-kort');
     if (parseBtn && pasteIn) {
       pasteIn.value = '';
+      pasteIn.placeholder = `Klistra in kopierat Färdloggskort från ${prevNamn} (valfritt)...`;
       parseBtn.onclick = () => {
         const txt = (pasteIn.value || '').toUpperCase();
         const kanda = lista.map(m => m.id);
@@ -956,9 +964,11 @@ const Spelbok = (() => {
       ? '◎ Uppstigning genomförd — Färdloggskort'
       : '✕ Avbruten nedstigning — Färdloggsrapport';
 
-    const nastaText = aktivBokId === 'bok2'
-      ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
-      : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
+    const nastaText = aktivBokId === 'bok3'
+      ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
+      : aktivBokId === 'bok2'
+        ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+        : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
 
     return `
       <div class="ending-card">
@@ -1004,6 +1014,12 @@ const Spelbok = (() => {
     let svgPaths = '';
     if (!isEpok) {
       svgPaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>`;
+    } else if (aktivBokId === 'bok3') {
+      svgPaths = `
+        <path d="M 10 18 Q 14 52 22 76" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 82 Q 30 74 58 84 T 100 72" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.5"/>
+        <path d="M 22 76 L 38 68 L 52 76 M 38 68 L 48 54 L 66 40 L 85 24" fill="none" stroke="#d9aa52" stroke-width="0.95" stroke-dasharray="2 2" stroke-opacity="0.75"/>
+      `;
     } else if (aktivBokId === 'bok2') {
       svgPaths = `
         <path d="M 10 18 Q 16 34 22 46" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
@@ -1340,7 +1356,13 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('NEDSTIGNING I') || txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
+      if (txt.includes('NEDSTIGNING II') || txt.includes('KRUSNING_02')) {
+        markeraBokAvklarad('bok1');
+        markeraBokAvklarad('bok2');
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Nedstigning III · Urverkets skugga (1599 Venedig & Prag) är nu upplåst!', 'teal');
+      } else if (txt.includes('NEDSTIGNING I') || txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
         markeraBokAvklarad('bok1');
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
@@ -1355,6 +1377,14 @@ const Spelbok = (() => {
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
       visaToast('Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria) är nu upplåst!', 'teal');
+    });
+
+    document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
+      markeraBokAvklarad('bok1');
+      markeraBokAvklarad('bok2');
+      renderaBokhylla();
+      document.getElementById('dialog-las-upp')?.close();
+      visaToast('Alla spelbara böcker (Nedstigning I–III) är nu upplåsta!', 'teal');
     });
   }
 
