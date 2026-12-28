@@ -964,11 +964,13 @@ const Spelbok = (() => {
       ? '◎ Uppstigning genomförd — Färdloggskort'
       : '✕ Avbruten nedstigning — Färdloggsrapport';
 
-    const nastaText = aktivBokId === 'bok3'
-      ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
-      : aktivBokId === 'bok2'
-        ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
-        : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
+    const nastaText = aktivBokId === 'bok4'
+      ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
+      : aktivBokId === 'bok3'
+        ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
+        : aktivBokId === 'bok2'
+          ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+          : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
 
     return `
       <div class="ending-card">
@@ -1014,6 +1016,12 @@ const Spelbok = (() => {
     let svgPaths = '';
     if (!isEpok) {
       svgPaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>`;
+    } else if (aktivBokId === 'bok4') {
+      svgPaths = `
+        <path d="M 10 18 Q 16 44 24 64" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 68 Q 28 60 58 64 T 100 52" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
+        <path d="M 24 64 L 38 48 L 46 28 M 24 64 L 58 60 L 76 50 L 88 76" fill="none" stroke="#d9aa52" stroke-width="0.95" stroke-dasharray="2 2" stroke-opacity="0.75"/>
+      `;
     } else if (aktivBokId === 'bok3') {
       svgPaths = `
         <path d="M 10 18 Q 14 52 22 76" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
@@ -1356,7 +1364,14 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('NEDSTIGNING II') || txt.includes('KRUSNING_02')) {
+      if (txt.includes('NEDSTIGNING III') || txt.includes('KRUSNING_03')) {
+        markeraBokAvklarad('bok1');
+        markeraBokAvklarad('bok2');
+        markeraBokAvklarad('bok3');
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Nedstigning IV · Linjen i djupet (1866 London & Nordatlanten) är nu upplåst!', 'teal');
+      } else if (txt.includes('NEDSTIGNING II') || txt.includes('KRUSNING_02')) {
         markeraBokAvklarad('bok1');
         markeraBokAvklarad('bok2');
         renderaBokhylla();
@@ -1382,9 +1397,10 @@ const Spelbok = (() => {
     document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
       markeraBokAvklarad('bok1');
       markeraBokAvklarad('bok2');
+      markeraBokAvklarad('bok3');
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
-      visaToast('Alla spelbara böcker (Nedstigning I–III) är nu upplåsta!', 'teal');
+      visaToast('Alla spelbara böcker (Nedstigning I–IV) är nu upplåsta!', 'teal');
     });
   }
 
