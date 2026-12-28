@@ -1,8 +1,8 @@
 /**
  * diver.js
- * Hanterar Dykarens dossier, 11 Aspekter, 8 Traits (20 poäng, 1–4T6),
+ * Hanterar Resenärens dossier, 11 Aspekter, 8 Traits (20 poäng, 1–4T6),
  * 99 Personlighetsdrag, Viljestyrka (WP), Utmattning (0–5), Tur (2T6),
- * Kaostärning/Obalans (Clumsy), Utrustning, Ledtrådar och Dykloggsmärken.
+ * Kaostärning/Obalans (Clumsy), Utrustning, Ledtrådar och Färdloggsmärken.
  */
 
 const DiverManager = (() => {
@@ -17,8 +17,8 @@ const DiverManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      metaUrl: 'data/bok1_meta.json?v=3',
-      paragraferUrl: 'data/bok1_paragrafer.json?v=3',
+      metaUrl: 'data/bok1_meta.json?v=4',
+      paragraferUrl: 'data/bok1_paragrafer.json?v=4',
       storageKey: 'tat_bok1_diver',
       stateKey: 'tat_bok1_state',
       bookmarksKey: 'tat_bok1_bokmarken'
@@ -45,7 +45,7 @@ const DiverManager = (() => {
 
   async function laddaReglerBas() {
     if (reglerBas) return reglerBas;
-    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=3', 'regler_bas');
+    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=4', 'regler_bas');
     return reglerBas;
   }
 
@@ -160,7 +160,7 @@ const DiverManager = (() => {
         setTimeout(() => pill.classList.remove('saved-pulse'), 600);
       }
     } catch (e) {
-      console.warn('Kunde inte spara Dykare:', e);
+      console.warn('Kunde inte spara Resenär:', e);
     }
   }
 
@@ -260,7 +260,7 @@ const DiverManager = (() => {
   }
 
   // ============================================================
-  // UTRUSTNING, LEDTRÅDAR & DYKLOGGSMÄRKEN
+  // UTRUSTNING, LEDTRÅDAR & FÄRDLOGGSMÄRKEN
   // ============================================================
 
   function harForemal(namn) {
@@ -378,7 +378,7 @@ const DiverManager = (() => {
   }
 
   // ============================================================
-  // RENDERING AV DYKARDOSSIER & MOBIL-HUD
+  // RENDERING AV RESENÄRSDOSSIER & MOBIL-HUD
   // ============================================================
 
   function esc(str) {
@@ -468,7 +468,7 @@ const DiverManager = (() => {
       let html = '';
       for (let i = 1; i <= totLuck; i++) {
         const aktiv = i <= (diver.luckKvar || 0);
-        html += `<span class="luck-die-token${aktiv ? ' available' : ' spent'}" title="${aktiv ? 'Tillgänglig Tur-tärning (1T6)' : 'Förbrukad för detta dyk'}">T6</span>`;
+        html += `<span class="luck-die-token${aktiv ? ' available' : ' spent'}" title="${aktiv ? 'Tillgänglig Tur-tärning (1T6)' : 'Förbrukad för denna nedstigning'}">T6</span>`;
       }
       luckEl.innerHTML = html;
     }
@@ -547,7 +547,7 @@ const DiverManager = (() => {
     renderItems('inv-lista', diver.utrustning, true);
     renderItems('sarskilt-lista', diver.sarskilt, false);
 
-    // Dykloggsmärken
+    // Färdloggsmärken
     const markEl = document.getElementById('sid-marken');
     if (markEl) {
       if (!diver.dykloggsmarken?.length) {

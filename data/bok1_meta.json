@@ -1,24 +1,24 @@
 {
   "bok": {
     "id": "bok1",
-    "nummer": "Dyk I",
+    "nummer": "Nedstigning I",
     "titel": "Den normandiska krusningen",
     "epok": "1215 · Normandiska England",
     "plats_kort": "Ankarstationen Pelagos → Wychford → Klostret S:t Jude",
     "djup": "Krusning 01 · Juni 1215",
-    "tagline": "Ett konstant regn över Mörk materia-oceanen. En droppe som vägrar sluta sig.\nBörja din vakt bland kollegorna på Ankarstationen Pelagos, stäng kupolvisiret på din Baty-dräkt Mk VII\noch dyk genom seklerna ned i 1215 års regnpiskade England.",
+    "tagline": "Ett konstant regn över Mörk materia-oceanen. En droppe som vägrar sluta sig.\nBörja din vakt bland kollegorna på Ankarstationen Pelagos, stäng kupolvisiret på din Baty-dräkt Mk VII\noch stig ned genom seklerna ned i 1215 års regnpiskade England.",
     "start_paragraf": 1
   },
   "prolog": {
-    "eyebrow": "TIME AFTER TIME • DYK I • ANKARSTATIONEN PELAGOS",
+    "eyebrow": "TIME AFTER TIME • NEDSTIGNING I • ANKARSTATIONEN PELAGOS",
     "titel": "Regn över en ocean av mörk materia",
-    "undertitel": "Ur Dykarkårens instruktionsbok — och larmet om Krusning 01",
+    "undertitel": "Ur Resenärskårens instruktionsbok — och larmet om Krusning 01",
     "stycken": [
       "Det bästa sättet att förklara tidsresandets fysik för någon från en annan tidsålder är genom en bild som varje människa kan förstå: föreställ dig **Tid, Materia och Rum** som ett tungt, oupphörligt regn över en oändlig ocean. Om vi själva är en av dessa droppar som slår ned i havet kommer ytan under oss tillfälligt att brytas, röras upp — och därefter snabbt sluta sig och absorbera oss i sin helhet. På samma sätt *läker* tidslinjen runt varje besök vi gör.",
       "Denna ocean — eller **mörk materia**, som fysikerna på **Ankarstationen Pelagos** kallar den — är konstant. Tid är inte en rak linje; den är ständigt närvarande. Universum är inte ett tomt mörker, som forntidens människor en gång trodde, utan ett ofantligt, bärande hav. Genom att kondensera styrda droppar av mörk materia kan vi bestämma exakt var och när en droppe skall landa i oceanen tillsammans med partiklarna i den. Och när vi återvänder till vår egen tid är det som när havsvatten stiger till moln: vår massa dras bort, men förblir en del av det eviga kretsloppet.",
-      "Vi kallar våra resenärer **Dykare**. Inuti en kondenserad tidsdroppe skiftar både densitet och gravitation våldsamt jämfört med jordens yta. Därför kräver varje överfart en högteknologisk **Baty-dräkt Mk VII** — ett slutet system av gravitationsdämpande metamaterial, magnetiska tryckförseglingar, inre tröghetsfält och ett tjockt kupolvisir med projicerad telemetri. Det är bara den runda tryckhjälmen, de blytunga stabiliseringsstövlarna och det massiva kragoket som till det yttre påminner om gamla världens djuphavsdykare. Väl nere i epoken avtrycksätts dräkten och fälls samman i en diskret kamouflagekapsel medan Dykaren kliver ut i tidsenliga kläder.",
-      "Hemma på Pelagos — en halvt nedsänkt djuphavsstation långt fram i en era där 2000-talets basket redan räknas som en forntida sport — arbetar du sida vid sida med ett sammansvetsat lag: chefshistorikern **Dr. Clara Lind**, chefsteknikern **Henrik Ek**, mörk materia-fysikern **Dr. Aris Thorne** samt dina fältkollegor **Ed** och **John**. Under fyrtio år har varje tidsdyk läkt inom timmar efter uppstigning.",
-      "Fram till i går. Då slog hydrografisensorerna i Pelagos djuphall ut i ett skarpt, koralrött larm: **sex punkter i människans historia vägrar läka**. Sex oläkta krusningar skär som öppna sår genom mörk materia-oceanen. Din kollega Ed har nyss återvänt utmattad från ett första, panikartat spaningsdyk i **England i juni 1215** — fem dagar före Magna Carta vid Runnymede — med vittnesmål om en sjungande bronsartefakt i en översvämmad krypta och en främmande Dykare som inte tillhör Pelagos. Nu är det din tur att kliva ned i Djuphall 4."
+      "Vi kallar våra tidsfarare **Resenärer**. Inuti en kondenserad tidsdroppe skiftar både densitet och gravitation våldsamt jämfört med jordens yta. Därför kräver varje överfart en högteknologisk **Baty-dräkt Mk VII** — ett slutet system av gravitationsdämpande metamaterial, magnetiska tryckförseglingar, inre tröghetsfält och ett tjockt kupolvisir med projicerad telemetri. Det är bara den runda tryckhjälmen, de blytunga stabiliseringsstövlarna och det massiva kragoket som till det yttre påminner om gamla världens djuphavsdykare. Väl nere i epoken avtrycksätts dräkten och fälls samman i en diskret kamouflagekapsel medan Resenären kliver ut i tidsenliga kläder.",
+      "Hemma på Pelagos — en halvt nedsänkt djuphavsstation långt fram i en era där 2000-talets basket redan räknas som en forntida sport — arbetar du sida vid sida med ett sammansvetsat lag: chefshistorikern **Dr. Clara Lind**, chefsteknikern **Henrik Ek**, mörk materia-fysikern **Dr. Aris Thorne** samt dina fältkollegor **Ed** och **John**. Under fyrtio år har varje nedstigning läkt inom timmar efter uppstigning.",
+      "Fram till i går. Då slog hydrografisensorerna i Pelagos djuphall ut i ett skarpt, koralrött larm: **sex punkter i människans historia vägrar läka**. Sex oläkta krusningar skär som öppna sår genom mörk materia-oceanen. Din kollega Ed har nyss återvänt utmattad från en första, panikartad spaningsnedstigning i **England i juni 1215** — fem dagar före Magna Carta vid Runnymede — med vittnesmål om en sjungande bronsartefakt i en översvämmad krypta och en främmande Resenär som inte tillhör Pelagos. Nu är det din tur att kliva ned i Djuphall 4."
     ]
   },
   "namnforslag": ["Linnea", "Tomas", "Astrid", "Viktor", "Nora", "Markus"],
@@ -28,10 +28,10 @@
     "Lång och senig i mörk klädesrock som en skrivare från Oxford, med bläck på fingrarna och stadiga steg",
     "Väderbiten blick, grova ridstövlar och ett diskret silverkors som del av din 1200-talstäckmantel"
   ],
-  "dykloggsmarken": {
+  "färdloggsmarken": {
     "PELAGOS_FORBEREDD": "Du tog dig tid att briefing-samordna med Pelagos-teamet innan nedstigningen i Djuphall 4.",
-    "EDS_VARNING": "Du besökte din utmattade kollega Ed i sjukstugan och fick hans personliga varning om värdshuset och den grå Dykaren.",
-    "JOHNS_BASKETSKOTT": "Du mötte John i rekreationshallen och testade ödet med den uråldriga sporten basket före dyket.",
+    "EDS_VARNING": "Du besökte din utmattade kollega Ed i sjukstugan och fick hans personliga varning om värdshuset och den grå Resenären.",
+    "JOHNS_BASKETSKOTT": "Du mötte John i rekreationshallen och testade ödet med den uråldriga sporten basket före nedstigningen.",
     "CLARAS_KODEX": "Chefshistorikern Dr. Clara Lind försåg dig med fördjupad kunskap om juni 1215 och Runnymede-intrigen.",
     "ARIS_KALIBRERING": "Mörk materia-fysikern Dr. Aris Thorne finjusterade din dropps faskoordinater i kondensorkammaren.",
     "REN_LANDNING": "Du genomförde en knivskarp dropp-landning i Wychfords utkant utan slitage på Baty-dräkten eller tidsfästet.",
@@ -43,19 +43,19 @@
     "MARENS_HJÄLP": "Smeden Maren vid flodkröken hjälpte dig med kofot, nycklar och flodvägen — efter att du stod vid hennes sida.",
     "FOGDENS_LEJD": "Du vann eller förfalskade ett sigillbrev från den normandiske fogden Sir Guy de Varenne.",
     "BORGENS_HEMLIGHET": "Du fann den beslagtagna komponenten och kartan över den romerska dräneringstunneln i borgens arkiv.",
-    "FRÄMMANDE_SIGNATUR": "Du identifierade tillverkningsmärket på bronsartefakten: den härstammar från en avhoppad Dykare utanför Pelagos.",
-    "SKUGGDYKARENS_IDENTITET": "Du avslöjade att Skuggdykaren i grå mantel är den försvunne f.d. Pelagos-dykaren Kaelen Vesper.",
-    "SKUGGDYKARENS_SPÅR": "Du fann det etsade metallbladet som pekar rakt mot Krusning 02 i Alexandria, år 48 f.Kr.",
+    "FRÄMMANDE_SIGNATUR": "Du identifierade tillverkningsmärket på bronsartefakten: den härstammar från en avhoppad Resenär utanför Pelagos.",
+    "SKUGGRESENÄRENS_IDENTITET": "Du avslöjade att Skuggresenären i grå mantel är den försvunne f.d. Pelagos-resenären Kaelen Vesper.",
+    "SKUGGRESENÄRENS_SPÅR": "Du fann det etsade metallbladet som pekar rakt mot Krusning 02 i Alexandria, år 48 f.Kr.",
     "KRUSNING_01_FÖRSEGLAD": "Du förseglade Krusning 01 i kryptan under S:t Jude och återställde 1215 års tidslinje innan uppstigningen.",
     "KRUSNING_01_KOMPROMISSAD": "Krusningen stängdes i sista sekunden, men lämnade ett svagt ärr i mörk materia-oceanen.",
-    "TIDENS_FÅNGE": "Ankarfönstret stängdes och du blev kvar i 1215 års England i väntan på en räddningsdykare."
+    "TIDENS_FÅNGE": "Ankarfönstret stängdes och du blev kvar i 1215 års England i väntan på en räddningsresenär."
   },
   "foremal_katalog": {
     "Biometrisk kronometer": { "kategori": "utrustning", "info": "Förklädd som ett enkelt mässingsfodral. Visar epokens timme, din Utmattning och tiden kvar till uppstigningsfönstret." },
     "Mässingskronometer": { "kategori": "utrustning", "info": "Visar både epokens timme och återstående fönster för uppstigning till Pelagos." },
     "Ankarboj (ihopfälld)": { "kategori": "sarskilt", "info": "Aktiv mörk materia-sändare som kondenserar din uppstigningsdroppe hem till Pelagos." },
-    "Baty-dräkt Mk VII (kamouflagekapsel)": { "kategori": "sarskilt", "info": "Högteknologisk tidsdykardräkt i tryckkompenserande metamaterial, hopfälld i en stengrå kamouflagekapsel vid landningsplatsen." },
-    "Dykardräkt (gömd vid ankarplatsen)": { "kategori": "sarskilt", "info": "Högteknologisk Baty-dräkt Mk VII hopfälld i kamouflagekapsel vid ankarplatsen." },
+    "Baty-dräkt Mk VII (kamouflagekapsel)": { "kategori": "sarskilt", "info": "Högteknologisk tidsnedstigningardräkt i tryckkompenserande metamaterial, hopfälld i en stengrå kamouflagekapsel vid landningsplatsen." },
+    "Baty-dräkt (gömd vid ankarplatsen)": { "kategori": "sarskilt", "info": "Högteknologisk Baty-dräkt Mk VII hopfälld i kamouflagekapsel vid ankarplatsen." },
     "Krypterad epokkodex": { "kategori": "utrustning", "info": "Tunn pergamentliknande minnesremsa med 1215 års normandiska titlar, mynt och lagar." },
     "Tidsenlig myntpung": { "kategori": "utrustning", "info": "Silverpennies präglade under kung Johan. Öppnar dörrar på värdshus och färjelägen." },
     "Förstoringslins i mässing": { "kategori": "utrustning", "info": "Avslöjar fina gravyrer, sigill och främmande legeringar." },
@@ -95,12 +95,12 @@
     "Marens smidda kofot": { "kategori": "utrustning", "info": "Stark järnbygel smidd för att bända upp vattensvällda stenluckor och lås." },
     "Romersk dräneringskarta": { "kategori": "sarskilt", "info": "Gammalt pergament ur borgens arkiv som visar en torr, bortglömd tunnel rakt in under S:t Jude." },
     "Bronsresonatorn (Krusning 01)": { "kategori": "sarskilt", "info": "En handstor, omöjligt bearbetad bronscylinder som sjunger svagt mot mörk materia. Bär en ingraverad grekisk kod från Alexandria." },
-    "Skuggdykarens lapp": { "kategori": "sarskilt", "info": "Vattentätt metallfolieblad gömt i kryptan: koordinaterna 31°12'N 29°54'E · 48 f.Kr." },
+    "Skuggresenärens lapp": { "kategori": "sarskilt", "info": "Vattentätt metallfolieblad gömt i kryptan: koordinaterna 31°12'N 29°54'E · 48 f.Kr." },
     "Varm kryddmjöd (flaska)": { "kategori": "utrustning", "info": "Lindrar kylan från regnet och ger en kort andhämtning (−1 Utmattning, engångsbruk).", "anvand": "minska_fatigue" },
     "Apotekarens örtdryck": { "kategori": "utrustning", "info": "Stärkande avkok mot feber och utmattning (−1 Utmattning, engångsbruk).", "anvand": "minska_fatigue" }
   },
   "platser": [
-    { "id": "pelagos", "namn": "Ankarstationen Pelagos (Hemmaera)", "x": 10, "y": 24, "beskrivning": "Din halvt nedsänkta djuphavsstation långt fram i tiden — hem för Djuphall 4, kondensortanken och ditt dykarteam." },
+    { "id": "pelagos", "namn": "Ankarstationen Pelagos (Hemmaera)", "x": 10, "y": 24, "beskrivning": "Din halvt nedsänkta djuphavsstation långt fram i tiden — hem för Djuphall 4, kondensortanken och din nedstigningarteam." },
     { "id": "ankarplats", "namn": "Videhultet (Landningszon)", "x": 22, "y": 72, "beskrivning": "Regndränkt skogsbryn öster om Wychford där tidsdroppen slår ned och Baty-dräktens kamouflagekapsel göms." },
     { "id": "vardshus", "namn": "Den Drunknade Hjorten & Torget", "x": 40, "y": 58, "beskrivning": "Wychfords rökiga värdshus, marknadsgränder och apotekare — där normandiska knektar och baronkurirer trängs." },
     { "id": "smedja", "namn": "Marens smedja vid flodkröken", "x": 52, "y": 75, "beskrivning": "En enslig smedja intill kvarndammen där smeden Maren lagar borgens lås och granskar omöjlig brons." },

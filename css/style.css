@@ -561,7 +561,7 @@ code {
 }
 
 /* ============================================================
-   DYKARSKAPARE
+   RESENÄRSSKAPARE
    ============================================================ */
 .creation-wrap {
   max-width: 960px;
@@ -969,7 +969,7 @@ code {
 }
 
 /* ============================================================
-   SPELVY — LÄSARK + DYKARDOSSIER
+   SPELVY — LÄSARK + RESENÄRSDOSSIER
    ============================================================ */
 .mobile-hud { display: none; }
 .drawer-mobile-header { display: none; }
@@ -1336,7 +1336,7 @@ code {
 }
 
 /* ============================================================
-   DYKARDOSSIER (SIDOPANEL)
+   RESENÄRSDOSSIER (SIDOPANEL)
    ============================================================ */
 .spel-sidebar {
   position: sticky;

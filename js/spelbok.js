@@ -1,7 +1,7 @@
 /**
  * spelbok.js
  * Huvudmotor för TIME AFTER TIME — Interaktiv tidsresespelbok.
- * Hanterar seriehylla, prolog, Dykarskapare (11 Aspekter, 20p/8 Traits, 99 Drag),
+ * Hanterar seriehylla, prolog, Resenärsskapare (11 Aspekter, 20p/8 Traits, 99 Drag),
  * paragrafnavigering, interaktiva tärningsutmaningar, tidskarta, fältbok,
  * bokmärken/sparfil och modernt ljust/mörkt tema.
  */
@@ -76,11 +76,11 @@ const Spelbok = (() => {
       if (target === sys) {
         localStorage.removeItem(THEME_KEY);
         applyThemeMeta(null);
-        visaToast(`Läsläge: Följer systemet (${target === 'dark' ? 'Mörkt djupdyk' : 'Ljust arkiv'})`, 'teal');
+        visaToast(`Läsläge: Följer systemet (${target === 'dark' ? 'Mörkt djuphavsläge' : 'Ljust arkiv'})`, 'teal');
       } else {
         localStorage.setItem(THEME_KEY, target);
         applyThemeMeta(target);
-        visaToast(`Läsläge: ${target === 'dark' ? 'Mörkt djupdyk' : 'Ljust arkiv'}`, 'teal');
+        visaToast(`Läsläge: ${target === 'dark' ? 'Mörkt djuphavsläge' : 'Ljust arkiv'}`, 'teal');
       }
     } catch (e) {
       applyThemeMeta(target);
@@ -89,7 +89,7 @@ const Spelbok = (() => {
 
   function uppdateraTemaKnappar() {
     const cur = getRenderedScheme();
-    const label = cur === 'dark' ? '☀ Ljust arkiv' : '☾ Djupdyk';
+    const label = cur === 'dark' ? '☀ Ljust arkiv' : '☾ Djuphavsläge';
     ['btn-theme-toggle-home', 'btn-theme-toggle-sid'].forEach(id => {
       const b = document.getElementById(id);
       if (b) b.textContent = label;
@@ -151,7 +151,7 @@ const Spelbok = (() => {
     } catch (e) {}
     renderaBokhylla();
     if (visaNotis) {
-      visaToast(aktiv ? 'Admin-läge aktiverat — alla sex dyk är synliga.' : 'Admin-läge avstängt.', 'brass');
+      visaToast(aktiv ? 'Admin-läge aktiverat — alla sex nedstigningar är synliga.' : 'Admin-läge avstängt.', 'brass');
     }
   }
 
@@ -222,7 +222,7 @@ const Spelbok = (() => {
         grid.parentElement?.insertBefore(adminBar, grid);
       }
       adminBar.innerHTML = `
-        <span>◎ <strong>Admin-läge aktivt</strong> &middot; Författarvy för alla sex tidsdyk.</span>
+        <span>◎ <strong>Admin-läge aktivt</strong> &middot; Författarvy för alla sex nedstigningar.</span>
         <button type="button" class="btn btn-sm" id="btn-stang-admin">Stäng av admin-läge</button>
       `;
       adminBar.querySelector('#btn-stang-admin')?.addEventListener('click', () => sattAdminLage(false, true));
@@ -248,7 +248,7 @@ const Spelbok = (() => {
           <div class="cover-actions">
             ${sparad
               ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${esc(sparad.namn)}</button>
-                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Starta nytt dyk</button>`
+                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">◎ Starta ny nedstigning</button>`
               : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">◎ Öppna ${esc(bok.nummer)}</button>`}
           </div>
         `;
@@ -347,7 +347,7 @@ const Spelbok = (() => {
     if (statusEl) {
       statusEl.textContent = b.spelbar
         ? 'Spelbar nu!'
-        : `Planerad kommande utgåva i serien — kopplas till ditt Dykloggskort från ${b.kraverNamn || 'tidigare dyk'}.`;
+        : `Planerad kommande utgåva i serien — kopplas till ditt Färdloggskort från ${b.kraverNamn || 'tidigare nedstigningar'}.`;
     }
     dlg.showModal();
   }
@@ -421,7 +421,7 @@ const Spelbok = (() => {
   }
 
   // ============================================================
-  // DYKARSKAPARE (11 ASPEKTER, 20 POÄNG / 8 TRAITS, 99 DRAG)
+  // RESENÄRSSKAPARE (11 ASPEKTER, 20 POÄNG / 8 TRAITS, 99 DRAG)
   // ============================================================
   function visaDykarskapare() {
     if (!reglerBas || !bokMeta) return;
@@ -654,7 +654,7 @@ const Spelbok = (() => {
 
   function startaNyttDyk() {
     if (summaTraitPoang() !== 20) {
-      visaToast('Fördela exakt 20 poäng över dina 8 Traits innan dyket kan starta.', 'danger');
+      visaToast('Fördela exakt 20 poäng över dina 8 Traits innan nedstigningen kan starta.', 'danger');
       return;
     }
     const namn = document.getElementById('input-namn').value.trim() || 'Edvard';
@@ -735,7 +735,7 @@ const Spelbok = (() => {
       if (e.dykloggsmarke) {
         DiverManager.laggTillMarke(e.dykloggsmarke);
         const arr = Array.isArray(e.dykloggsmarke) ? e.dykloggsmarke : [e.dykloggsmarke];
-        effektNotiser.push(`Dykloggsmärke: ${arr.map(x => x.replace(/_/g, ' ')).join(', ')}`);
+        effektNotiser.push(`Färdloggsmärke: ${arr.map(x => x.replace(/_/g, ' ')).join(', ')}`);
       }
       if (e.ge_ledtrad) {
         DiverManager.laggTillLedtrad(e.ge_ledtrad);
@@ -851,7 +851,7 @@ const Spelbok = (() => {
     container.querySelector('#btn-kopiera-dyklogg')?.addEventListener('click', () => {
       const kod = container.querySelector('#dyklogg-code-input')?.value || '';
       navigator.clipboard?.writeText(kod).then(
-        () => visaToast('Dykloggskortet kopierat till urklipp!', 'teal'),
+        () => visaToast('Färdloggskortet kopierat till urklipp!', 'teal'),
         () => visaToast('Markera och kopiera texten manuellt.', 'brass')
       );
     });
@@ -867,19 +867,19 @@ const Spelbok = (() => {
   function byggSlutKort(p) {
     const d = DiverManager.hamtaDiver();
     const marken = (d?.dykloggsmarken || []).join(', ') || 'INGA';
-    const kortKod = `TIME AFTER TIME · ${bokMeta.bok.nummer.toUpperCase()} · ${d?.namn || 'Dykare'} (${d?.aspektNamn || ''}) · Utfall: ${p.titel} · Märken: ${marken}`;
+    const kortKod = `TIME AFTER TIME · ${bokMeta.bok.nummer.toUpperCase()} · ${d?.namn || 'Resenär'} (${d?.aspektNamn || ''}) · Utfall: ${p.titel} · Märken: ${marken}`;
     const rubrik = p.slut_typ === 'seger'
-      ? '◎ Uppstigning genomförd — Dykloggskort'
-      : '✕ Avbrutet dyk — Dykloggsrapport';
+      ? '◎ Uppstigning genomförd — Färdloggskort'
+      : '✕ Avbruten nedstigning — Färdloggsrapport';
 
     return `
       <div class="ending-card">
         <h3>${esc(rubrik)}</h3>
-        <p>Spara detta Dykloggskort inför <strong>Dyk II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>.</p>
+        <p>Spara detta Färdloggskort inför <strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>.</p>
         <textarea id="dyklogg-code-input" class="dyklogg-code" rows="3" readonly>${esc(kortKod)}</textarea>
         <div class="bookmark-backup-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-kopiera-dyklogg">Kopiera Dykloggskort</button>
-          <button type="button" class="btn btn-sm" id="btn-slut-spela-om">Dyka igen med ny Dykare</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-kopiera-dyklogg">Kopiera Färdloggskort</button>
+          <button type="button" class="btn btn-sm" id="btn-slut-spela-om">Starta ny nedstigning med ny Resenär</button>
           <button type="button" class="btn btn-sm" id="btn-slut-hylla">Till seriehyllan</button>
         </div>
       </div>
@@ -995,7 +995,7 @@ const Spelbok = (() => {
 
     if (markEl) {
       if (!d?.dykloggsmarken?.length) {
-        markEl.innerHTML = '<p class="muted-note">Inga dykloggsmärken registrerade ännu.</p>';
+        markEl.innerHTML = '<p class="muted-note">Inga färdloggsmärken registrerade ännu.</p>';
       } else {
         markEl.innerHTML = d.dykloggsmarken.map(m => `
           <div class="ledtrad-kort">
@@ -1175,7 +1175,7 @@ const Spelbok = (() => {
       visaSida('titel');
     });
 
-    // Dykarskapare
+    // Resenärsskapare
     document.getElementById('btn-reset-traits')?.addEventListener('click', () => {
       laddaAspektMall(valdAspektId);
       renderaTraitsAllokator();
@@ -1239,16 +1239,16 @@ const Spelbok = (() => {
       e.target.value = '';
     });
 
-    // Upplåsning via Dykloggskort
+    // Upplåsning via Färdloggskort
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
+      if (txt.includes('NEDSTIGNING I') || txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
         markeraBokAvklarad('bok1');
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
-        visaToast('Dyk I markerat som fullbordat! Dyk II låses upp så snart det är utgivet.', 'teal');
+        visaToast('Nedstigning I markerat som fullbordat! Nedstigning II låses upp så snart det är utgivet.', 'teal');
       } else {
-        visaToast('Kände inte igen något giltigt Dykloggskort i texten.', 'danger');
+        visaToast('Kände inte igen något giltigt Färdloggskort i texten.', 'danger');
       }
     });
   }

@@ -1,7 +1,7 @@
 {
   "system": {
     "namn": "TIME AFTER TIME",
-    "undertitel": "En interaktiv spelboksserie om tidsdykare i Mörk materia-oceanen",
+    "undertitel": "En interaktiv spelboksserie om tidsnedstigningare i Mörk materia-oceanen",
     "poang_totalt": 20,
     "trait_min": 1,
     "trait_max": 4,
@@ -88,7 +88,7 @@
       "id": "TEK",
       "namn": "Teknik",
       "orig": "Technical",
-      "beskrivning": "Dykardräkt, kronometrar, lås, mekanik, datorer och fältreparationer."
+      "beskrivning": "Baty-dräkt, kronometrar, lås, mekanik, datorer och fältreparationer."
     }
   ],
   "aspekter": [
@@ -96,7 +96,7 @@
       "id": "historiker",
       "namn": "Historiker",
       "orig": "Historian",
-      "citat": "”Jag har minst erfarenhet — och ärligt talat minst intresse — av naturlagarna mina kollegor lyder under. Men det är jag som sätter reglerna för uppdraget, för det är i mitt ämnesområde vi dyker ned.”",
+      "citat": "”Jag har minst erfarenhet — och ärligt talat minst intresse — av naturlagarna mina kollegor lyder under. Men det är jag som sätter reglerna för uppdraget, för det är i mitt ämnesområde vi stiger ned.”",
       "beskrivning": "Epokexpert och arkivkännare. Vet hur man undviker historiska blundrar och känner igen nyckelpersoner, symboler och seder.",
       "preset": {
         "KOM": 2,
@@ -162,7 +162,7 @@
       "id": "kommunikator",
       "namn": "Kommunikatör",
       "orig": "Communicator",
-      "citat": "”En bruten dialekt eller fel hälsning på ett värdshus dödar en Dykare snabbare än felaktigt dropptryck.”",
+      "citat": "”En bruten dialekt eller fel hälsning på ett värdshus dödar en Resenär snabbare än felaktigt dropptryck.”",
       "beskrivning": "Språkgeni och social kameleont. Vinner förtroende, avväpnar misstänksamma lokalbor och räddar bristande täckmantlar.",
       "preset": {
         "KOM": 4,
@@ -185,7 +185,7 @@
       "namn": "Tekniker",
       "orig": "Technician",
       "citat": "”Densiteten och gravitationen inne i en tidsdroppe skiljer sig kraftigt från jordens egen. Våra Baty-dräkter i gravitationsdämpande metamaterial bara påminner till formen om gamla djuphavsdykare — under skalet är varje ventil, fältspole och tryckkrage ren spjutspetsteknik. Och jag håller reda på varenda skruv.”",
-      "beskrivning": "Håller dykardräkter, ankarbojar och lokal teknik vid liv — från medeltida låsverk till 70-talets kretskort.",
+      "beskrivning": "Håller Baty-dräkter, ankarbojar och lokal teknik vid liv — från medeltida låsverk till 70-talets kretskort.",
       "preset": {
         "KOM": 2,
         "KRE": 3,
@@ -250,7 +250,7 @@
       "id": "lakare",
       "namn": "Läkare",
       "orig": "Physician",
-      "citat": "”Ett felaktigt dyk sliter lika hårt på lungor och nerver som en medeltida feber. Håll pulsen låg så lever du nog för att ta dig hem.”",
+      "citat": "”En felaktig nedstigning sliter lika hårt på lungor och nerver som en medeltida feber. Håll pulsen låg så lever du nog för att ta dig hem.”",
       "beskrivning": "Fältmedicinare med djup kunskap om människokroppen, gifter, tidschock och överlevnad i fientliga epoker.",
       "preset": {
         "KOM": 2,
@@ -273,7 +273,7 @@
       "namn": "Säkerhet",
       "orig": "Security",
       "citat": "”Akademikerna stirrar på ekvationerna tills någon drar kniv i gränden. Mitt jobb är att se dörren, skuggan och utvägen först.”",
-      "beskrivning": "Fältvakt och eskort för tidsdyk. Tränad i närkamp, flyktvägar, spaning och kallblodigt agerande under hot.",
+      "beskrivning": "Fältvakt och eskort för tidsnedstigning. Tränad i närkamp, flyktvägar, spaning och kallblodigt agerande under hot.",
       "preset": {
         "KOM": 2,
         "KRE": 2,
@@ -781,7 +781,7 @@
   "serie_bocker": [
     {
       "id": "bok1",
-      "nummer": "Dyk I",
+      "nummer": "Nedstigning I",
       "titel": "Den normandiska krusningen",
       "epok": "1215 · England",
       "djup": "Krusning 01 · Medeltid",
@@ -802,19 +802,19 @@
     },
     {
       "id": "bok2",
-      "nummer": "Dyk II",
+      "nummer": "Nedstigning II",
       "titel": "Bronsförmörkelsen",
       "epok": "48 f.Kr. · Alexandria",
       "djup": "Krusning 02 · Antiken",
       "meta": "Kommande utgåva",
       "omslag": "assets/bilder/omslag_bok2.svg",
       "kraver": "bok1",
-      "kraverNamn": "Dyk I",
+      "kraverNamn": "Nedstigning I",
       "spelbar": false,
       "x": 12,
       "y": 54,
       "sammanfattning": "Hamnen brinner kring Stora biblioteket medan en hemlig kult hör det mörka regnet falla över Medelhavet.",
-      "uppdrag": "Följ Skuggdykarens koordinater (31°12'N 29°54'E) in i det brinnande Alexandria, rädda de hotade arkiven och stoppa en kult som lärt sig lyssna till mörk materia-oceanen.",
+      "uppdrag": "Följ Skuggresenärens koordinater (31°12'N 29°54'E) in i det brinnande Alexandria, rädda de hotade arkiven och stoppa en kult som lärt sig lyssna till mörk materia-oceanen.",
       "nyckelaspekter": [
         "Mystiker",
         "Historiker",
@@ -824,18 +824,18 @@
     },
     {
       "id": "bok3",
-      "nummer": "Dyk III",
+      "nummer": "Nedstigning III",
       "titel": "Urverkets skugga",
       "epok": "1599 · Venedig & Prag",
       "djup": "Krusning 03 · Renässans",
       "meta": "Kommande utgåva",
       "omslag": "assets/bilder/omslag_bok3.svg",
       "kraver": "bok2",
-      "kraverNamn": "Dyk II",
+      "kraverNamn": "Nedstigning II",
       "spelbar": false,
       "x": 38,
       "y": 42,
-      "sammanfattning": "Pestmasker som speglar Dykarnas hjälmar och en astronom vars mässingsastrolabium kartlagt Mörk materia-oceanen.",
+      "sammanfattning": "Pestmasker som speglar Resenärernas hjälmar och en astronom vars mässingsastrolabium kartlagt Mörk materia-oceanen.",
       "uppdrag": "Navigera renässansens kanaler och observatorier innan ett förbjudet urverksastrolabium fäster en ny tidsrepa över Europa.",
       "nyckelaspekter": [
         "Matematiker",
@@ -846,19 +846,19 @@
     },
     {
       "id": "bok4",
-      "nummer": "Dyk IV",
+      "nummer": "Nedstigning IV",
       "titel": "Linjen i djupet",
       "epok": "1866 · London & Nordatlanten",
       "djup": "Krusning 04 · Ångålder",
       "meta": "Kommande utgåva",
       "omslag": "assets/bilder/omslag_bok4.svg",
       "kraver": "bok3",
-      "kraverNamn": "Dyk III",
+      "kraverNamn": "Nedstigning III",
       "spelbar": false,
       "x": 55,
       "y": 60,
       "sammanfattning": "Dimmiga Themsenkajer, gamla kopparhjälmar och den transatlantiska telegrafkabeln som tar emot pulser från framtiden.",
-      "uppdrag": "Spåra de omöjliga morsesignalerna längs den nya atlantkabeln och möt sanningen om varför Dykarnas dräkter bär 1800-talets form.",
+      "uppdrag": "Spåra de omöjliga morsesignalerna längs den nya atlantkabeln och möt sanningen om varför Resenärernas dräkter bär 1800-talets form.",
       "nyckelaspekter": [
         "Tekniker",
         "Säkerhet",
@@ -868,14 +868,14 @@
     },
     {
       "id": "bok5",
-      "nummer": "Dyk V",
+      "nummer": "Nedstigning V",
       "titel": "Spöket i kiselkretsen",
       "epok": "1977 · Silicon Valley",
       "djup": "Krusning 05 · Elektronikens gryning",
       "meta": "Kommande utgåva",
       "omslag": "assets/bilder/omslag_bok5.svg",
       "kraver": "bok4",
-      "kraverNamn": "Dyk IV",
+      "kraverNamn": "Nedstigning IV",
       "spelbar": false,
       "x": 72,
       "y": 36,
@@ -890,19 +890,19 @@
     },
     {
       "id": "bok6",
-      "nummer": "Dyk VI",
+      "nummer": "Nedstigning VI",
       "titel": "Molnet och oceanen",
       "epok": "Okänt år · Ankarstationen Pelagos",
       "djup": "Krusning 06 · Konvergens",
       "meta": "Kommande final",
       "omslag": "assets/bilder/omslag_bok6.svg",
       "kraver": "bok5",
-      "kraverNamn": "Dyk V",
+      "kraverNamn": "Nedstigning V",
       "spelbar": false,
       "x": 88,
       "y": 24,
       "sammanfattning": "Oceanen hotar att avdunsta i ett enda fruset moln. Alla fem krusningar möts i seriens stora final.",
-      "uppdrag": "Dyka mellan sammanflätade fragment av alla tidigare epoker — inklusive ett förflutet 2000-tal — och rädda kretsloppet mellan regn, ocean och moln.",
+      "uppdrag": "Stig ned mellan sammanflätade fragment av alla tidigare epoker — inklusive ett förflutet 2000-tal — och rädda kretsloppet mellan regn, ocean och moln.",
       "nyckelaspekter": [
         "Alla 11 Aspekter"
       ]

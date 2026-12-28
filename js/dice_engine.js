@@ -183,7 +183,7 @@ const DiceEngine = (() => {
 
             <div class="tactical-card">
               <div class="tactical-head">
-                <strong>3. Tur (2T6 / dyk)</strong>
+                <strong>3. Tur (2T6 / nedstigning)</strong>
                 <span class="tactical-meta">Kvar: ${luckKvar}T6</span>
               </div>
               <p>Lägg till <strong>1T6</strong> (eller 2T6) i förväg — eller spara för att rädda ett misslyckat slag efteråt.</p>
