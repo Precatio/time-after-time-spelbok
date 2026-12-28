@@ -73,11 +73,19 @@ const DiverManager = (() => {
     },
     bok8: {
       id: 'bok8',
-      metaUrl: 'data/bok8_meta.json?v=11',
-      paragraferUrl: 'data/bok8_paragrafer.json?v=11',
+      metaUrl: 'data/bok8_meta.json?v=12',
+      paragraferUrl: 'data/bok8_paragrafer.json?v=12',
       storageKey: 'tat_bok8_diver',
       stateKey: 'tat_bok8_state',
       bookmarksKey: 'tat_bok8_bokmarken'
+    },
+    bok9: {
+      id: 'bok9',
+      metaUrl: 'data/bok9_meta.json?v=12',
+      paragraferUrl: 'data/bok9_paragrafer.json?v=12',
+      storageKey: 'tat_bok9_diver',
+      stateKey: 'tat_bok9_state',
+      bookmarksKey: 'tat_bok9_bokmarken'
     }
   };
 
@@ -101,7 +109,7 @@ const DiverManager = (() => {
 
   async function laddaReglerBas() {
     if (reglerBas) return reglerBas;
-    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=11', 'regler_bas');
+    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=12', 'regler_bas');
     return reglerBas;
   }
 

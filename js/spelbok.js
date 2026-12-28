@@ -1026,17 +1026,23 @@ const Spelbok = (() => {
     const d = DiverManager.hamtaDiver();
     const marken = (d?.dykloggsmarken || []).join(', ') || 'INGA';
     const kortKod = `TIME AFTER TIME · ${bokMeta.bok.nummer.toUpperCase()} · ${d?.namn || 'Resenär'} (${d?.aspektNamn || ''}) · Utfall: ${p.titel} · Märken: ${marken}`;
-    const rubrik = aktivBokId === 'bok6'
+    const rubrik = aktivBokId === 'bok9'
       ? (p.slut_typ === 'seger'
-        ? '◎ Seriefinal genomförd — Slutgiltigt Färdloggskort'
-        : '✕ Konvergensen brast — Färdloggsrapport')
-      : (p.slut_typ === 'seger'
-        ? '◎ Uppstigning genomförd — Färdloggskort'
-        : '✕ Avbruten nedstigning — Färdloggsrapport');
+        ? '◎ Hela nioboksserien genomförd — Den Sista Fyrbåkens Färdloggskort'
+        : '✕ Horisonten slocknade — Färdloggsrapport')
+      : aktivBokId === 'bok6'
+        ? (p.slut_typ === 'seger'
+          ? '◎ Cykel I genomförd — Färdloggskort'
+          : '✕ Konvergensen brast — Färdloggsrapport')
+        : (p.slut_typ === 'seger'
+          ? '◎ Resa genomförd — Färdloggskort'
+          : '✕ Avbruten resa — Färdloggsrapport');
 
-    const introRad = aktivBokId === 'bok6'
-      ? 'Du har nått slutet av <strong>Cykel I</strong>! Spara detta Färdloggskort — du kan importera det rakt in i <strong>Cykel II · Uppstigning I: Glasstädernas tidvatten (2284)</strong>.'
-      : `Spara detta Färdloggskort inför ${aktivBokId === 'bok8'
+    const introRad = aktivBokId === 'bok9'
+      ? 'Du har nått slutet av hela <strong>TIME AFTER TIME</strong> — alla nio böcker från 1215 års England ända ut till 4120 års Den Sista Fyrbåken! Spara detta slutgiltiga Färdloggskort som minne av din Resenärs resa genom tidens ocean.'
+      : aktivBokId === 'bok6'
+        ? 'Du har nått slutet av <strong>Cykel I</strong>! Spara detta Färdloggskort — du kan importera det rakt in i <strong>Cykel II · Uppstigning I: Glasstädernas tidvatten (2284)</strong>.'
+        : `Spara detta Färdloggskort inför ${aktivBokId === 'bok8'
         ? '<strong>Uppstigning III · Den sista fyrbåken (4120 · Tidens yttersta horisont)</strong>'
         : aktivBokId === 'bok7'
           ? '<strong>Uppstigning II · Europas ishav (2640 · Omloppsringen &amp; Europa)</strong>'
@@ -1295,6 +1301,13 @@ const Spelbok = (() => {
       basePaths = aktivBoksCykel === 2
         ? `<path d="M 22 64 Q 38 54 54 44 T 84 24" fill="none" stroke="#5ce8e5" stroke-width="1.2" stroke-dasharray="2.4 1.8" stroke-opacity="0.78"/>`
         : `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#36e2e0" stroke-width="1.15" stroke-dasharray="2.4 1.8" stroke-opacity="0.72"/>`;
+    } else if (aktivBokId === 'bok9') {
+      basePaths = `
+        <circle cx="90" cy="46" r="16" fill="none" stroke="#f0d290" stroke-width="0.85" stroke-dasharray="2 2" stroke-opacity="0.5"/>
+        <circle cx="90" cy="46" r="8" fill="none" stroke="#5ce8e5" stroke-width="1.1" stroke-opacity="0.78"/>
+        <path d="M 10 20 Q 16 46 22 68" fill="none" stroke="#f0d290" stroke-width="1.05" stroke-dasharray="1.6 1.5" stroke-opacity="0.78"/>
+        <path d="M 22 68 L 38 44 L 62 30 L 76 56 L 90 46 M 38 44 L 48 72 L 76 56" fill="none" stroke="#5ce8e5" stroke-width="0.95" stroke-dasharray="2 1.8" stroke-opacity="0.78"/>
+      `;
     } else if (aktivBokId === 'bok8') {
       basePaths = `
         <path d="M 10 18 Q 16 26 24 34" fill="none" stroke="#9adcf2" stroke-width="1.05" stroke-dasharray="1.6 1.5" stroke-opacity="0.8"/>
@@ -1843,7 +1856,13 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('UPPSTIGNING I') || txt.includes('HORISONT_01')) {
+      if (txt.includes('UPPSTIGNING II') || txt.includes('HORISONT_02')) {
+        ['bok7', 'bok8'].forEach(markeraBokAvklarad);
+        aktivCykel = 2;
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Uppstigning III · Den sista fyrbåken (4120 · Final) är nu upplåst i Cykel II!', 'teal');
+      } else if (txt.includes('UPPSTIGNING I') || txt.includes('HORISONT_01')) {
         markeraBokAvklarad('bok7');
         aktivCykel = 2;
         renderaBokhylla();
@@ -1887,10 +1906,10 @@ const Spelbok = (() => {
     });
 
     document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
-      ['bok1', 'bok2', 'bok3', 'bok4', 'bok5', 'bok6', 'bok7'].forEach(markeraBokAvklarad);
+      ['bok1', 'bok2', 'bok3', 'bok4', 'bok5', 'bok6', 'bok7', 'bok8'].forEach(markeraBokAvklarad);
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
-      visaToast('Alla spelbara böcker i Cykel I & II är nu upplåsta!', 'teal');
+      visaToast('Alla nio böcker i Cykel I & II är nu upplåsta!', 'teal');
     });
   }
 
