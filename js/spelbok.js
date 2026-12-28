@@ -964,13 +964,15 @@ const Spelbok = (() => {
       ? '◎ Uppstigning genomförd — Färdloggskort'
       : '✕ Avbruten nedstigning — Färdloggsrapport';
 
-    const nastaText = aktivBokId === 'bok4'
-      ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
-      : aktivBokId === 'bok3'
-        ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
-        : aktivBokId === 'bok2'
-          ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
-          : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
+    const nastaText = aktivBokId === 'bok5'
+      ? '<strong>Nedstigning VI · Molnet och oceanen (Ankarstationen Pelagos · Final)</strong>'
+      : aktivBokId === 'bok4'
+        ? '<strong>Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley)</strong>'
+        : aktivBokId === 'bok3'
+          ? '<strong>Nedstigning IV · Linjen i djupet (1866 London &amp; Nordatlanten)</strong>'
+          : aktivBokId === 'bok2'
+            ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+            : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
 
     return `
       <div class="ending-card">
@@ -1016,6 +1018,11 @@ const Spelbok = (() => {
     let svgPaths = '';
     if (!isEpok) {
       svgPaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>`;
+    } else if (aktivBokId === 'bok5') {
+      svgPaths = `
+        <path d="M 10 18 Q 16 48 22 72" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 58 L 38 58 L 58 34 M 38 58 L 46 76 M 38 58 L 74 46 L 87 66" fill="none" stroke="#4fd69c" stroke-width="1.05" stroke-dasharray="2 1.8" stroke-opacity="0.8"/>
+      `;
     } else if (aktivBokId === 'bok4') {
       svgPaths = `
         <path d="M 10 18 Q 16 44 24 64" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
@@ -1364,16 +1371,18 @@ const Spelbok = (() => {
     // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
-      if (txt.includes('NEDSTIGNING III') || txt.includes('KRUSNING_03')) {
-        markeraBokAvklarad('bok1');
-        markeraBokAvklarad('bok2');
-        markeraBokAvklarad('bok3');
+      if (txt.includes('NEDSTIGNING IV') || txt.includes('KRUSNING_04')) {
+        ['bok1', 'bok2', 'bok3', 'bok4'].forEach(markeraBokAvklarad);
+        renderaBokhylla();
+        document.getElementById('dialog-las-upp')?.close();
+        visaToast('Nedstigning V · Spöket i kiselkretsen (1977 Silicon Valley) är nu upplåst!', 'teal');
+      } else if (txt.includes('NEDSTIGNING III') || txt.includes('KRUSNING_03')) {
+        ['bok1', 'bok2', 'bok3'].forEach(markeraBokAvklarad);
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
         visaToast('Nedstigning IV · Linjen i djupet (1866 London & Nordatlanten) är nu upplåst!', 'teal');
       } else if (txt.includes('NEDSTIGNING II') || txt.includes('KRUSNING_02')) {
-        markeraBokAvklarad('bok1');
-        markeraBokAvklarad('bok2');
+        ['bok1', 'bok2'].forEach(markeraBokAvklarad);
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
         visaToast('Nedstigning III · Urverkets skugga (1599 Venedig & Prag) är nu upplåst!', 'teal');
@@ -1395,12 +1404,10 @@ const Spelbok = (() => {
     });
 
     document.getElementById('btn-unlock-all-direct')?.addEventListener('click', () => {
-      markeraBokAvklarad('bok1');
-      markeraBokAvklarad('bok2');
-      markeraBokAvklarad('bok3');
+      ['bok1', 'bok2', 'bok3', 'bok4'].forEach(markeraBokAvklarad);
       renderaBokhylla();
       document.getElementById('dialog-las-upp')?.close();
-      visaToast('Alla spelbara böcker (Nedstigning I–IV) är nu upplåsta!', 'teal');
+      visaToast('Alla spelbara böcker (Nedstigning I–V) är nu upplåsta!', 'teal');
     });
   }
 
