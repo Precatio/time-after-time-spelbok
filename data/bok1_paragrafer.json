@@ -500,7 +500,7 @@
           "id": "eds_gra_dykare",
           "rubrik": "Främlingen i grå mantel",
           "plats": "Sjukstugan",
-          "text": "Ed såg en okänd tidsnedstigningare i grå mantel på värdshuset Den Drunknade Hjorten i Wychford, med tydliga tryckärr från en Baty-krage."
+          "text": "Ed såg en okänd tidsresenär i grå mantel på värdshuset Den Drunknade Hjorten i Wychford, med tydliga tryckärr från en Baty-krage."
         }
       },
       "val": [
@@ -6849,7 +6849,7 @@
       "plats": "Wychfords borg · Skrivkammaren",
       "tid": "14 juni 1215 · Natt",
       "kartpunkt": "borg",
-      "text": "Det enkla skrinlåset ger vika för ett försiktigt tryck, och locket fälls upp utan ett knarr. Inlindad i en oljig linnetrasa vilar en handstor, bågformad metallring i matt, nästan ljusabsorberande mörk bronslegering. När du håller din biometriska kronometer två tum ovanför metallen slår displayen ut i ett dämpat bärnstenssken och en tät, pulserande kyla kittlar i dina fingertoppar.\n\nDet råder inget tvivel: detta är en **beslagtagen mörk materia-stabilisator**, en trasig del från en främmande tidsnedstigningares utrustning som Sir Guys ryttare måste ha konfiskerat i närheten av klostret. Längs insidan löper mikroskopiska kalibreringsspår vars frekvensmönster inte tillhör Ankarstationen Pelagos! Du dokumenterar dess exakta fassignatur i kronometerns minne innan du försiktigt lägger tillbaka metallen så att ingen omedelbart märker intrånget.",
+      "text": "Det enkla skrinlåset ger vika för ett försiktigt tryck, och locket fälls upp utan ett knarr. Inlindad i en oljig linnetrasa vilar en handstor, bågformad metallring i matt, nästan ljusabsorberande mörk bronslegering. När du håller din biometriska kronometer två tum ovanför metallen slår displayen ut i ett dämpat bärnstenssken och en tät, pulserande kyla kittlar i dina fingertoppar.\n\nDet råder inget tvivel: detta är en **beslagtagen mörk materia-stabilisator**, en trasig del från en främmande tidsresenärs utrustning som Sir Guys ryttare måste ha konfiskerat i närheten av klostret. Längs insidan löper mikroskopiska kalibreringsspår vars frekvensmönster inte tillhör Ankarstationen Pelagos! Du dokumenterar dess exakta fassignatur i kronometerns minne innan du försiktigt lägger tillbaka metallen så att ingen omedelbart märker intrånget.",
       "effekter": {
         "färdloggsmarke": [
           "BORGENS_HEMLIGHET",
@@ -7120,7 +7120,7 @@
       "plats": "Wychfords borg · Fängelsecellen",
       "tid": "14 juni 1215 · Natt",
       "kartpunkt": "borg",
-      "text": "Du tvingar pulsen ned och betraktar fängelsehålan med en tidsnedstigningares kalla blick. 1200-talets stenmurar är tjocka, men dess lås, rutiner och vidskepliga vakter är långt ifrån felfria. Inom två minuter urskiljer du fyra tydliga möjligheter.\n\nUtanför gallret muttrar fångvaktaren — en orolig stackare som de andra kallade **Watkin** — skrämt för sig själv om *”munkarnas djävulsklocka”* och dricker girigt ur sitt krus. Celldörrens klumpiga järnlås är gammalt och kraftigt anfrätt av fukt och rost. Längst in i cellens bakre hörn porlar kallt grundvatten ned genom ett mossigt järngaller i stengolvet där nattluft från vallgraven drar uppåt. Och precis bakom den fuktiga skiljeväggen till vänster hörs ett svagt, målmedvetet skrapande — någon annan sitter fången i granncellen.",
+      "text": "Du tvingar pulsen ned och betraktar fängelsehålan med en tidsresenärs kalla blick. 1200-talets stenmurar är tjocka, men dess lås, rutiner och vidskepliga vakter är långt ifrån felfria. Inom två minuter urskiljer du fyra tydliga möjligheter.\n\nUtanför gallret muttrar fångvaktaren — en orolig stackare som de andra kallade **Watkin** — skrämt för sig själv om *”munkarnas djävulsklocka”* och dricker girigt ur sitt krus. Celldörrens klumpiga järnlås är gammalt och kraftigt anfrätt av fukt och rost. Längst in i cellens bakre hörn porlar kallt grundvatten ned genom ett mossigt järngaller i stengolvet där nattluft från vallgraven drar uppåt. Och precis bakom den fuktiga skiljeväggen till vänster hörs ett svagt, målmedvetet skrapande — någon annan sitter fången i granncellen.",
       "val": [
         {
           "text": "Tala lågmält genom gallret till den skrockfulle fångvaktaren Watkin",
@@ -9783,7 +9783,7 @@
     },
     {
       "id": 272,
-      "titel": "Spår av en annan tidsnedstigningare",
+      "titel": "Spår av en annan tidsresenär",
       "plats": "Kryptan under S:t Jude · Romerska dräneringen",
       "tid": "14 juni 1215 · Strax före klockan ett",
       "kartpunkt": "krypta",

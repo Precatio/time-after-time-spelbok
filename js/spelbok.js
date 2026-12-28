@@ -19,6 +19,7 @@ const Spelbok = (() => {
   let valdAspektId = 'historiker';
   let traitPoang = {};
   let valdaDragNr = [];
+  let importeradeMarken = [];
 
   const UNLOCK_KEY = 'tat_avklarade_bocker';
   const ADMIN_KEY  = 'tat_admin_mode';
@@ -455,11 +456,93 @@ const Spelbok = (() => {
     valdAspektId = 'historiker';
     laddaAspektMall(valdAspektId);
     valdaDragNr = [];
+    importeradeMarken = [];
+
+    const startBtn = document.getElementById('btn-starta-spel');
+    if (startBtn && bokMeta?.bok) {
+      startBtn.textContent = `◎ Inled nedstigningen (${bokMeta.bok.epok})`;
+    }
 
     renderaAspekter();
     renderaTraitsAllokator();
     renderaPersonlighetsdrag();
+    renderaImportPanel();
     uppdateraSkaparSammanfattning();
+  }
+
+  function renderaImportPanel() {
+    const sec = document.getElementById('bok-import-section');
+    if (!sec) return;
+    const lista = bokMeta?.bok1_import_marken;
+    if (!lista || !lista.length) {
+      sec.style.display = 'none';
+      importeradeMarken = [];
+      return;
+    }
+    sec.style.display = 'block';
+    const checksEl = document.getElementById('bok-import-checks');
+    const autoBtn = document.getElementById('btn-auto-import-prev');
+    const prevSaved = DiverManager.hamtaSparadBokData('bok1');
+
+    if (autoBtn) {
+      if (prevSaved && Array.isArray(prevSaved.dykloggsmarken) && prevSaved.dykloggsmarken.length > 0) {
+        autoBtn.style.display = 'inline-flex';
+        autoBtn.textContent = `◎ Hämta ${prevSaved.dykloggsmarken.length} Färdloggsmärken från ${prevSaved.namn} (Nedstigning I)`;
+        autoBtn.onclick = () => {
+          const kanda = new Set(lista.map(m => m.id));
+          importeradeMarken = prevSaved.dykloggsmarken.filter(m => kanda.has(m));
+          synkaImportCheckboxar();
+          visaToast(`Hämtade ${importeradeMarken.length} Färdloggsmärken från Nedstigning I!`, 'teal');
+        };
+      } else {
+        autoBtn.style.display = 'none';
+      }
+    }
+
+    if (checksEl) {
+      checksEl.innerHTML = lista.map(m => `
+        <label class="import-check-card">
+          <input type="checkbox" value="${esc(m.id)}">
+          <div>
+            <strong>${esc(m.namn)}</strong>
+            <span>${esc(m.effekt)}</span>
+          </div>
+        </label>
+      `).join('');
+      checksEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!importeradeMarken.includes(cb.value)) importeradeMarken.push(cb.value);
+          } else {
+            importeradeMarken = importeradeMarken.filter(x => x !== cb.value);
+          }
+        });
+      });
+    }
+
+    const parseBtn = document.getElementById('btn-parse-import-kort');
+    const pasteIn = document.getElementById('input-import-kort');
+    if (parseBtn && pasteIn) {
+      pasteIn.value = '';
+      parseBtn.onclick = () => {
+        const txt = (pasteIn.value || '').toUpperCase();
+        const kanda = lista.map(m => m.id);
+        const funna = kanda.filter(id => txt.includes(id.toUpperCase()));
+        if (!funna.length) {
+          visaToast('Hittade inga överförbara Färdloggsmärken i texten.', 'danger');
+          return;
+        }
+        importeradeMarken = Array.from(new Set([...importeradeMarken, ...funna]));
+        synkaImportCheckboxar();
+        visaToast(`Läste in ${funna.length} Färdloggsmärken från Färdloggskortet!`, 'teal');
+      };
+    }
+  }
+
+  function synkaImportCheckboxar() {
+    document.querySelectorAll('#bok-import-checks input[type="checkbox"]').forEach(cb => {
+      cb.checked = importeradeMarken.includes(cb.value);
+    });
   }
 
   function laddaAspektMall(aspektId) {
@@ -665,7 +748,8 @@ const Spelbok = (() => {
       utseende,
       aspektId: valdAspektId,
       traits: { ...traitPoang },
-      personlighetsdragNr: [...valdaDragNr]
+      personlighetsdragNr: [...valdaDragNr],
+      importeradeMarken: [...importeradeMarken]
     });
 
     const startId = bokMeta.bok.start_paragraf || 1;
@@ -872,10 +956,14 @@ const Spelbok = (() => {
       ? '◎ Uppstigning genomförd — Färdloggskort'
       : '✕ Avbruten nedstigning — Färdloggsrapport';
 
+    const nastaText = aktivBokId === 'bok2'
+      ? '<strong>Nedstigning III · Urverkets skugga (1599 Venedig &amp; Prag)</strong>'
+      : '<strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>';
+
     return `
       <div class="ending-card">
         <h3>${esc(rubrik)}</h3>
-        <p>Spara detta Färdloggskort inför <strong>Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria)</strong>.</p>
+        <p>Spara detta Färdloggskort inför ${nastaText}.</p>
         <textarea id="dyklogg-code-input" class="dyklogg-code" rows="3" readonly>${esc(kortKod)}</textarea>
         <div class="bookmark-backup-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btn-kopiera-dyklogg">Kopiera Färdloggskort</button>
@@ -903,22 +991,32 @@ const Spelbok = (() => {
 
     document.querySelectorAll('.map-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mapTab === aktivKartFlik);
+      if (b.dataset.mapTab === 'epok' && bokMeta?.bok) {
+        b.textContent = `${bokMeta.bok.nummer} · ${bokMeta.bok.epok}`;
+      }
     });
 
     const isEpok = aktivKartFlik === 'epok';
     const punkter = isEpok ? (bokMeta.platser || []) : (reglerBas.serie_bocker || []);
-    const aktuellPlats = aktuellParagraf?.kartpunkt || 'ankarplats';
+    const aktuellPlats = aktuellParagraf?.kartpunkt || (punkter[0]?.id || 'pelagos');
 
-    // Hydrografisk SVG-bakgrund (djupkonturer & flod/tidslinjer)
-    const svgPaths = isEpok
-      ? `
+    // Hydrografisk SVG-bakgrund (djupkonturer & flod/hamn/tidslinjer)
+    let svgPaths = '';
+    if (!isEpok) {
+      svgPaths = `<path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>`;
+    } else if (aktivBokId === 'bok2') {
+      svgPaths = `
+        <path d="M 10 18 Q 16 34 22 46" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
+        <path d="M 0 54 Q 25 32 52 38 T 100 28" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
+        <path d="M 22 46 L 38 42 L 36 74 M 38 42 L 64 36 L 68 56 L 85 72 M 36 74 L 85 72" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
+      `;
+    } else {
+      svgPaths = `
         <path d="M 10 24 Q 14 52 22 72" fill="none" stroke="#52d1d1" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-opacity="0.8"/>
         <path d="M 0 74 Q 28 70 50 76 T 100 62" fill="none" stroke="#3aa7b0" stroke-width="2.2" stroke-opacity="0.55"/>
         <path d="M 22 72 Q 31 64 40 58 Q 46 44 49 30 M 40 58 Q 57 50 74 44 L 85 65 M 40 58 Q 46 66 52 75" fill="none" stroke="#d9aa52" stroke-width="0.9" stroke-dasharray="2 2" stroke-opacity="0.7"/>
-      `
-      : `
-        <path d="M 12 54 Q 22 72 38 42 T 55 60 T 72 36 T 88 24" fill="none" stroke="#52d1d1" stroke-width="1.2" stroke-dasharray="2.5 2" stroke-opacity="0.7"/>
       `;
+    }
 
     const ripples = punkter.map(pt =>
       `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="none" stroke="#52d1d1" stroke-opacity="0.35" stroke-width="0.4"/>`
@@ -1239,17 +1337,24 @@ const Spelbok = (() => {
       e.target.value = '';
     });
 
-    // Upplåsning via Färdloggskort
+    // Upplåsning via Färdloggskort eller direkt speltest
     document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
       const txt = (document.getElementById('input-unlock-kort')?.value || '').toUpperCase();
       if (txt.includes('NEDSTIGNING I') || txt.includes('DYK I') || txt.includes('KRUSNING_01')) {
         markeraBokAvklarad('bok1');
         renderaBokhylla();
         document.getElementById('dialog-las-upp')?.close();
-        visaToast('Nedstigning I markerat som fullbordat! Nedstigning II låses upp så snart det är utgivet.', 'teal');
+        visaToast('Nedstigning II · Bronsförmörkelsen är nu upplåst på bokhyllan!', 'teal');
       } else {
         visaToast('Kände inte igen något giltigt Färdloggskort i texten.', 'danger');
       }
+    });
+
+    document.getElementById('btn-unlock-bok2-direct')?.addEventListener('click', () => {
+      markeraBokAvklarad('bok1');
+      renderaBokhylla();
+      document.getElementById('dialog-las-upp')?.close();
+      visaToast('Nedstigning II · Bronsförmörkelsen (48 f.Kr. Alexandria) är nu upplåst!', 'teal');
     });
   }
 

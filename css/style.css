@@ -925,6 +925,27 @@ code {
 }
 .personality-chip .p-mod.neg { color: var(--accent-chaos); }
 
+.import-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+.import-check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-faint);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.import-check-card:hover { border-color: var(--accent-teal); }
+.import-check-card input { margin-top: 0.25rem; accent-color: var(--accent-teal); }
+.import-check-card strong { display: block; font-family: var(--font-display); color: var(--ink-strong); }
+.import-check-card span { color: var(--ink-muted); font-size: 0.78rem; line-height: 1.35; }
+
 .summary-stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));

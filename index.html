@@ -13,7 +13,7 @@
     } catch (e) {}
   </script>
   <title>TIME AFTER TIME · Nedstigning I: Den normandiska krusningen</title>
-  <meta name="description" content="En interaktiv spelboksserie om tidsnedstigningare i Mörk materia-oceanen. Skapa din Resenär med 11 Aspekter, 8 Traits, 99 Personlighetsdrag och spela med 1–4T6, Kaostärning, Chansslag, Viljestyrka och 2T6 Tur.">
+  <meta name="description" content="En interaktiv spelboksserie om tidsresenärer i Mörk materia-oceanen. Skapa din Resenär med 11 Aspekter, 8 Traits, 99 Personlighetsdrag och spela med 1–4T6, Kaostärning, Chansslag, Viljestyrka och 2T6 Tur.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,6 +139,20 @@
           </label>
         </div>
         <div class="personality-grid" id="personality-grid"></div>
+      </section>
+
+      <!-- 4b. Färdloggskort-import från tidigare Nedstigning (visas i Nedstigning II+) -->
+      <section class="creation-section" id="bok-import-section" style="display:none">
+        <h2 id="bok-import-rubrik">4b. Färdloggskort från Nedstigning I (Valfritt)</h2>
+        <p class="section-hint" id="bok-import-hint">Dina upptäckter i 1215 års England lever vidare i Pelagos arkiv och i 48 f.Kr. Alexandria. Hämta dem direkt från din sparade Nedstigning I, klistra in ditt Färdloggskort eller markera manuellt.</p>
+        <div class="import-actions-row" style="margin-bottom:0.75rem">
+          <button type="button" class="btn btn-sm" id="btn-auto-import-prev" style="display:none">◎ Hämta Färdloggsmärken från Nedstigning I</button>
+        </div>
+        <div class="import-paste-row" style="margin-bottom:0.85rem">
+          <input type="text" id="input-import-kort" class="text-input" placeholder="Klistra in kopierat Färdloggskort från Nedstigning I (valfritt)...">
+          <button type="button" class="btn btn-sm" id="btn-parse-import-kort">Läs in kort</button>
+        </div>
+        <div class="import-checks-grid" id="bok-import-checks"></div>
       </section>
 
       <!-- 5. Sammanfattning av grundresurser -->
@@ -464,6 +478,10 @@
       <input type="text" id="input-unlock-kort" class="text-input" placeholder="TIME AFTER TIME · NEDSTIGNING I · ... · Märken: ...">
       <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-med-kort">Läs in kort</button>
     </div>
+    <div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--rule-faint);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
+      <span class="notebook-hint" style="margin:0">Vill du provspela Nedstigning II direkt utan att spela klart Nedstigning I först?</span>
+      <button type="button" class="btn btn-sm" id="btn-unlock-bok2-direct">◎ Lås upp Nedstigning II nu</button>
+    </div>
   </div>
 </dialog>
 
@@ -502,10 +520,10 @@
 
 <div class="toast" id="toast-global" role="status" aria-live="polite"></div>
 
-<script src="data/bundle_data.js?v=4"></script>
-<script src="js/diver.js?v=4"></script>
-<script src="js/dice_engine.js?v=4"></script>
-<script src="js/spelbok.js?v=4"></script>
+<script src="data/bundle_data.js?v=5"></script>
+<script src="js/diver.js?v=5"></script>
+<script src="js/dice_engine.js?v=5"></script>
+<script src="js/spelbok.js?v=5"></script>
 
 </body>
 </html>

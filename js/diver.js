@@ -17,11 +17,19 @@ const DiverManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      metaUrl: 'data/bok1_meta.json?v=4',
-      paragraferUrl: 'data/bok1_paragrafer.json?v=4',
+      metaUrl: 'data/bok1_meta.json?v=5',
+      paragraferUrl: 'data/bok1_paragrafer.json?v=5',
       storageKey: 'tat_bok1_diver',
       stateKey: 'tat_bok1_state',
       bookmarksKey: 'tat_bok1_bokmarken'
+    },
+    bok2: {
+      id: 'bok2',
+      metaUrl: 'data/bok2_meta.json?v=5',
+      paragraferUrl: 'data/bok2_paragrafer.json?v=5',
+      storageKey: 'tat_bok2_diver',
+      stateKey: 'tat_bok2_state',
+      bookmarksKey: 'tat_bok2_bokmarken'
     }
   };
 
@@ -45,7 +53,7 @@ const DiverManager = (() => {
 
   async function laddaReglerBas() {
     if (reglerBas) return reglerBas;
-    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=4', 'regler_bas');
+    reglerBas = await laddaJsonMedFallback('data/regler_bas.json?v=5', 'regler_bas');
     return reglerBas;
   }
 
@@ -573,11 +581,21 @@ const DiverManager = (() => {
     if (mobClumsy) mobClumsy.style.display = diver.clumsyChaos > 0 ? 'inline-flex' : 'none';
   }
 
+  function hamtaSparadBokData(bokId) {
+    try {
+      const raw = localStorage.getItem(`tat_${bokId}_diver`);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   return {
     laddaReglerBas,
     laddaBokMeta,
     sattAktivBok,
     hamtaAktivBokKonfig,
+    hamtaSparadBokData,
     hamtaReglerBas,
     hamtaBokMeta,
     hamtaAspekt,

@@ -1,7 +1,7 @@
 {
   "system": {
     "namn": "TIME AFTER TIME",
-    "undertitel": "En interaktiv spelboksserie om tidsnedstigningare i Mörk materia-oceanen",
+    "undertitel": "En interaktiv spelboksserie om tidsresenärer i Mörk materia-oceanen",
     "poang_totalt": 20,
     "trait_min": 1,
     "trait_max": 4,
@@ -806,11 +806,11 @@
       "titel": "Bronsförmörkelsen",
       "epok": "48 f.Kr. · Alexandria",
       "djup": "Krusning 02 · Antiken",
-      "meta": "Kommande utgåva",
+      "meta": "350 paragrafer · Ensamma Vargen-utgåva",
       "omslag": "assets/bilder/omslag_bok2.svg",
       "kraver": "bok1",
       "kraverNamn": "Nedstigning I",
-      "spelbar": false,
+      "spelbar": true,
       "x": 12,
       "y": 54,
       "sammanfattning": "Hamnen brinner kring Stora biblioteket medan en hemlig kult hör det mörka regnet falla över Medelhavet.",
